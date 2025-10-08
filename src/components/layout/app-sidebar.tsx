@@ -12,8 +12,9 @@ import {
   Settings,
   Truck,
   Users,
+  Warehouse,
+  ShieldCheck,
 } from 'lucide-react';
-import Image from 'next/image';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import * as React from 'react';
@@ -49,6 +50,8 @@ const navItems = {
     { href: '/logistik', icon: Truck, label: 'Logistik' },
     { href: '/bisdev', icon: LineChart, label: 'Bisdev' },
     { href: '/inventory', icon: BrainCircuit, label: 'Inventory AI' },
+    { href: '/warehouse', icon: Warehouse, label: 'Warehouse' },
+    { href: '/quality-control', icon: ShieldCheck, label: 'Quality Control' },
   ],
   Produksi: [
     { href: '/produksi', icon: Boxes, label: 'Produksi' },
@@ -61,6 +64,12 @@ const navItems = {
   Bisdev: [
     { href: '/bisdev', icon: LineChart, label: 'Bisdev' },
   ],
+  Warehouse: [
+      { href: '/warehouse', icon: Warehouse, label: 'Warehouse' },
+  ],
+  'Quality Control': [
+      { href: '/quality-control', icon: ShieldCheck, label: 'Quality Control' },
+  ]
 };
 
 export function AppSidebar() {
