@@ -7,7 +7,7 @@ import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from '
 import { Textarea } from '@/components/ui/textarea';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { BrainCircuit, Loader2, Sparkles, ThumbsDown } from 'lucide-react';
-import { useFormState } from 'react-dom';
+import React, { useActionState } from 'react';
 import { useForm } from 'react-hook-form';
 import { z } from 'zod';
 import { Alert, AlertDescription, AlertTitle } from '../ui/alert';
@@ -41,7 +41,7 @@ Kancing Baju: 50000 pcs.`,
 }
 
 export default function RecommendationClient() {
-  const [state, formAction] = useFormState(getRecommendations, initialState);
+  const [state, formAction, isPending] = useActionState(getRecommendations, initialState);
   
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
@@ -87,7 +87,7 @@ export default function RecommendationClient() {
             )} />
           </CardContent>
           <CardFooter>
-            <SubmitButton />
+            <SubmitButton isPending={isPending} />
           </CardFooter>
         </form>
       </Card>
@@ -146,22 +146,10 @@ export default function RecommendationClient() {
   );
 }
 
-function SubmitButton() {
-    // pending is not available in useFormState for server components
-    // so we can't use it.
-    // We'll have to find another way to show a loading indicator.
-    // For now we'll just show the button.
-    const [pending, setPending] = React.useState(false);
-
-    React.useEffect(() => {
-        if (document.forms[0]) {
-            document.forms[0].addEventListener('submit', () => setPending(true));
-        }
-    }, [])
-
+function SubmitButton({ isPending }: { isPending: boolean }) {
     return (
-        <Button type="submit" className="w-full" disabled={pending}>
-            {pending ? (
+        <Button type="submit" className="w-full" disabled={isPending}>
+            {isPending ? (
                 <>
                     <Loader2 className="mr-2 h-4 w-4 animate-spin" />
                     Generating...
