@@ -132,9 +132,9 @@ export function AppSidebar() {
               {open.settings && (
                 <SidebarMenuSub>
                   <SidebarMenuSubItem>
-                    <SidebarMenuSubButton asChild icon={<Users />}>
-                        <Link href="#">
-                            Users
+                    <SidebarMenuSubButton asChild icon={<Users />} isActive={pathname.startsWith('/settings/permissions')}>
+                        <Link href="/settings/permissions">
+                            Permissions
                         </Link>
                     </SidebarMenuSubButton>
                   </SidebarMenuSubItem>
