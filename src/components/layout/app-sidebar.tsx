@@ -54,7 +54,6 @@ const navItems = {
     { href: '/inventory', icon: BrainCircuit, label: 'Inventory AI' },
     { href: '/warehouse', icon: Warehouse, label: 'Warehouse' },
     { href: '/quality-control', icon: ShieldCheck, label: 'Quality Control' },
-    { href: '/mitra', icon: Handshake, label: 'Mitra' },
     { href: '/trainer', icon: BookUser, label: 'Trainer' },
   ],
   Produksi: [
@@ -73,9 +72,6 @@ const navItems = {
   ],
   'Quality Control': [
       { href: '/quality-control', icon: ShieldCheck, label: 'Quality Control' },
-  ],
-  Mitra: [
-      { href: '/mitra', icon: Handshake, label: 'Mitra Pre-order' },
   ],
   Trainer: [
       { href: '/trainer', icon: BookUser, label: 'Training Schedule' },

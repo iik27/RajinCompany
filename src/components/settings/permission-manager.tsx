@@ -15,20 +15,18 @@ const pages = [
     { id: 'inventory', label: 'Inventory AI' },
     { id: 'warehouse', label: 'Warehouse' },
     { id: 'quality-control', label: 'Quality Control' },
-    { id: 'mitra', label: 'Mitra' },
     { id: 'trainer', label: 'Trainer' },
     { id: 'settings', label: 'Settings' },
 ]
 
 // In a real app, this would come from a database
 const initialPermissions: Record<UserRole, string[]> = {
-    'Master Admin': ['dashboard', 'produksi', 'logistik', 'bisdev', 'inventory', 'warehouse', 'quality-control', 'mitra', 'trainer', 'settings'],
+    'Master Admin': ['dashboard', 'produksi', 'logistik', 'bisdev', 'inventory', 'warehouse', 'quality-control', 'trainer', 'settings'],
     'Produksi': ['produksi', 'inventory'],
     'Logistik': ['logistik', 'inventory'],
     'Bisdev': ['bisdev'],
     'Warehouse': ['warehouse'],
     'Quality Control': ['quality-control'],
-    'Mitra': ['mitra'],
     'Trainer': ['trainer'],
 }
 
@@ -55,7 +53,7 @@ export default function PermissionManager() {
                                 <div key={page.id} className="flex items-center space-x-2">
                                     <Checkbox
                                         id={`${role.role}-${page.id}`}
-                                        defaultChecked={initialPermissions[role.role]?.includes(page.id)}
+                                        defaultChecked={initialPermissions[role.role as Exclude<UserRole, 'Mitra'>]?.includes(page.id)}
                                         disabled={role.role === 'Master Admin'}
                                     />
                                     <Label htmlFor={`${role.role}-${page.id}`} className="font-normal">

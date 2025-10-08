@@ -41,9 +41,6 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
         case 'Quality Control':
           router.push('/quality-control');
           break;
-        case 'Mitra':
-          router.push('/mitra');
-          break;
         case 'Trainer':
           router.push('/trainer');
           break;
