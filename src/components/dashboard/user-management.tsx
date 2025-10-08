@@ -1,10 +1,45 @@
+'use client';
+
+import { zodResolver } from "@hookform/resolvers/zod"
+import { useForm } from "react-hook-form"
+import { z } from "zod"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
-import { users } from '@/lib/auth';
+import { users, type UserRole } from '@/lib/auth';
 import { Button } from '@/components/ui/button';
 import { UserPlus } from 'lucide-react';
+import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, DialogTrigger, DialogFooter, DialogClose } from "@/components/ui/dialog";
+import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "../ui/form";
+import { Input } from "../ui/input";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "../ui/select";
+import React from "react";
+
+const formSchema = z.object({
+    name: z.string().min(3, "Name must be at least 3 characters."),
+    role: z.string().nonempty({ message: 'Please select a role.' }),
+})
 
 export default function UserManagement() {
+    const [isOpen, setIsOpen] = React.useState(false);
+    
+    const form = useForm<z.infer<typeof formSchema>>({
+        resolver: zodResolver(formSchema),
+        defaultValues: {
+            name: "",
+            role: "",
+        },
+    });
+
+    function onSubmit(values: z.infer<typeof formSchema>) {
+        console.log("New User:", values);
+        // Here you would typically call an API to create the new user
+        // For now, we just log it and close the dialog
+        form.reset();
+        setIsOpen(false);
+    }
+    
+    const availableRoles = users.map(u => u.role);
+
     return (
         <Card className="shadow-sm">
             <CardHeader className="flex flex-row items-center justify-between">
@@ -12,10 +47,69 @@ export default function UserManagement() {
                     <CardTitle>User Management</CardTitle>
                     <CardDescription>Manage system users.</CardDescription>
                 </div>
-                <Button size="sm" variant="outline">
-                    <UserPlus className="mr-2 h-4 w-4"/>
-                    Add User
-                </Button>
+                <Dialog open={isOpen} onOpenChange={setIsOpen}>
+                    <DialogTrigger asChild>
+                        <Button size="sm" variant="outline">
+                            <UserPlus className="mr-2 h-4 w-4"/>
+                            Add User
+                        </Button>
+                    </DialogTrigger>
+                    <DialogContent>
+                        <DialogHeader>
+                            <DialogTitle>Add New User</DialogTitle>
+                            <DialogDescription>
+                                Fill in the details to create a new user account. Permissions are based on the selected role.
+                            </DialogDescription>
+                        </DialogHeader>
+                        <Form {...form}>
+                            <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4">
+                                <FormField
+                                    control={form.control}
+                                    name="name"
+                                    render={({ field }) => (
+                                        <FormItem>
+                                            <FormLabel>User Name</FormLabel>
+                                            <FormControl>
+                                                <Input placeholder="e.g., Jane Doe" {...field} />
+                                            </FormControl>
+                                            <FormMessage />
+                                        </FormItem>
+                                    )}
+                                />
+                                <FormField
+                                    control={form.control}
+                                    name="role"
+                                    render={({ field }) => (
+                                        <FormItem>
+                                        <FormLabel>User Role</FormLabel>
+                                        <Select onValueChange={field.onChange} defaultValue={field.value}>
+                                            <FormControl>
+                                            <SelectTrigger>
+                                                <SelectValue placeholder="Select a role..." />
+                                            </SelectTrigger>
+                                            </FormControl>
+                                            <SelectContent>
+                                            {availableRoles.map((role) => (
+                                                <SelectItem key={role} value={role}>
+                                                {role}
+                                                </SelectItem>
+                                            ))}
+                                            </SelectContent>
+                                        </Select>
+                                        <FormMessage />
+                                        </FormItem>
+                                    )}
+                                />
+                                <DialogFooter>
+                                    <DialogClose asChild>
+                                        <Button type="button" variant="secondary">Cancel</Button>
+                                    </DialogClose>
+                                    <Button type="submit">Create User</Button>
+                                </DialogFooter>
+                            </form>
+                        </Form>
+                    </DialogContent>
+                </Dialog>
             </CardHeader>
             <CardContent>
                 <div className="space-y-4">
