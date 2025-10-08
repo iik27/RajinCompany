@@ -5,11 +5,11 @@ import { FileDown } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 
 const reports = [
-    { id: 'PROD-001', item: 'Kemeja Lengan Panjang', quantity: 150, date: '2023-10-26', status: 'Completed' },
-    { id: 'PUR-005', item: 'Kain Katun', quantity: 500, date: '2023-10-25', status: 'Purchased' },
-    { id: 'PROD-002', item: 'Celana Chino', quantity: 200, date: '2023-10-24', status: 'Completed' },
-    { id: 'PUR-006', item: 'Benang Jahit', quantity: 1000, date: '2023-10-23', status: 'Purchased' },
-    { id: 'PROD-003', item: 'Kaos Polos', quantity: 500, date: '2023-10-22', status: 'Completed' },
+    { id: 'PROD-001', item: 'Roti Coklat (+ Keju)', quantity: 150, date: '2023-10-26', status: 'Completed' },
+    { id: 'PUR-005', item: 'Tepung Terigu', quantity: 100, date: '2023-10-25', status: 'Purchased' },
+    { id: 'PROD-002', item: 'Ice Cream Vanilla', quantity: 200, date: '2023-10-24', status: 'Completed' },
+    { id: 'PUR-006', item: 'Gula Pasir', quantity: 50, date: '2023-10-23', status: 'Purchased' },
+    { id: 'PROD-003', item: 'Roti Original', quantity: 500, date: '2023-10-22', status: 'Completed' },
 ];
 
 export default function ProductionReport() {

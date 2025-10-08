@@ -44,21 +44,21 @@ export default function MaterialPurchaseForm() {
                         <FormField control={form.control} name="materialName" render={({ field }) => (
                             <FormItem>
                                 <FormLabel>Material Name</FormLabel>
-                                <FormControl><Input placeholder="e.g., Kain Katun" {...field} /></FormControl>
+                                <FormControl><Input placeholder="e.g., Tepung Terigu" {...field} /></FormControl>
                                 <FormMessage />
                             </FormItem>
                         )} />
                         <FormField control={form.control} name="supplier" render={({ field }) => (
                             <FormItem>
                                 <FormLabel>Supplier</FormLabel>
-                                <FormControl><Input placeholder="e.g., CV. Benang Indah" {...field} /></FormControl>
+                                <FormControl><Input placeholder="e.g., PT. Bogasari" {...field} /></FormControl>
                                 <FormMessage />
                             </FormItem>
                         )} />
                         <div className="grid grid-cols-2 gap-4">
                             <FormField control={form.control} name="quantity" render={({ field }) => (
                                 <FormItem>
-                                    <FormLabel>Quantity (meter)</FormLabel>
+                                    <FormLabel>Quantity (kg/liter)</FormLabel>
                                     <FormControl><Input type="number" {...field} /></FormControl>
                                     <FormMessage />
                                 </FormItem>

@@ -7,28 +7,65 @@ import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle }
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form"
 import { Input } from "@/components/ui/input"
 import { Button } from "@/components/ui/button"
-import { CheckCircle } from "lucide-react"
+import { CheckCircle, Plus } from "lucide-react"
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "../ui/select"
+import { Checkbox } from "../ui/checkbox"
+
+const productTypes = [
+    { id: 'roti', label: 'Roti' },
+    { id: 'ice-cream', label: 'Ice Cream' },
+]
+
+const rotiVariants = [
+    { id: 'roti-coklat', label: 'Roti Coklat' },
+    { id: 'roti-original', label: 'Roti Original' },
+    { id: 'roti-keju', label: 'Roti Keju' },
+    { id: 'roti-pandan-butter', label: 'Roti Pandan Butter' },
+    { id: 'roti-pandan-coklat', label: 'Roti Pandan Coklat' },
+    { id: 'roti-vanila', label: 'Roti Vanila' },
+    { id: 'roti-pisang', label: 'Roti Pisang' },
+]
+
+const iceCreamVariants = [
+    { id: 'ice-cream-coklat', label: 'Ice Cream Coklat' },
+    { id: 'ice-cream-vanila', label: 'Ice Cream Vanila' },
+]
+
+const addons = [
+    { id: 'keju', label: 'Extra Keju' },
+    { id: 'coklat-chip', label: 'Choco Chip Topping' },
+    { id: 'kacang', label: 'Taburan Kacang' },
+    { id: 'sprinkle', label: 'Sprinkle Warna-warni' },
+]
 
 const formSchema = z.object({
-  productName: z.string().min(2, "Product name is too short"),
+  productType: z.string().nonempty({ message: 'Product type is required' }),
+  productVariant: z.string().nonempty({ message: 'Product variant is required' }),
   batchNumber: z.string().min(1, "Batch number is required"),
   quantity: z.coerce.number().positive("Quantity must be positive"),
+  addons: z.array(z.string()).optional(),
 })
 
 export default function ProductionOutputForm() {
     const form = useForm<z.infer<typeof formSchema>>({
         resolver: zodResolver(formSchema),
         defaultValues: {
-            productName: "",
+            productType: "",
+            productVariant: "",
             batchNumber: "",
             quantity: 0,
+            addons: [],
         },
     })
+
+    const productType = form.watch("productType");
 
     function onSubmit(values: z.infer<typeof formSchema>) {
         console.log(values)
         // Handle form submission
     }
+
+    const variants = productType === 'roti' ? rotiVariants : productType === 'ice-cream' ? iceCreamVariants : [];
 
     return (
         <Card className="shadow-sm">
@@ -39,13 +76,48 @@ export default function ProductionOutputForm() {
             <Form {...form}>
                 <form onSubmit={form.handleSubmit(onSubmit)}>
                     <CardContent className="grid gap-4">
-                        <FormField control={form.control} name="productName" render={({ field }) => (
-                            <FormItem>
-                                <FormLabel>Product Name</FormLabel>
-                                <FormControl><Input placeholder="e.g., Kemeja Lengan Panjang" {...field} /></FormControl>
-                                <FormMessage />
-                            </FormItem>
-                        )} />
+                        <FormField
+                            control={form.control}
+                            name="productType"
+                            render={({ field }) => (
+                                <FormItem>
+                                    <FormLabel>Product Type</FormLabel>
+                                    <Select onValueChange={field.onChange} defaultValue={field.value}>
+                                        <FormControl>
+                                            <SelectTrigger><SelectValue placeholder="Select a product type..." /></SelectTrigger>
+                                        </FormControl>
+                                        <SelectContent>
+                                            {productTypes.map(type => (
+                                                <SelectItem key={type.id} value={type.id}>{type.label}</SelectItem>
+                                            ))}
+                                        </SelectContent>
+                                    </Select>
+                                    <FormMessage />
+                                </FormItem>
+                            )}
+                        />
+                        {productType && (
+                             <FormField
+                                control={form.control}
+                                name="productVariant"
+                                render={({ field }) => (
+                                    <FormItem>
+                                        <FormLabel>Product Variant</FormLabel>
+                                        <Select onValueChange={field.onChange} defaultValue={field.value}>
+                                            <FormControl>
+                                                <SelectTrigger><SelectValue placeholder="Select a variant..." /></SelectTrigger>
+                                            </FormControl>
+                                            <SelectContent>
+                                                {variants.map(variant => (
+                                                    <SelectItem key={variant.id} value={variant.id}>{variant.label}</SelectItem>
+                                                ))}
+                                            </SelectContent>
+                                        </Select>
+                                        <FormMessage />
+                                    </FormItem>
+                                )}
+                            />
+                        )}
                         <div className="grid grid-cols-2 gap-4">
                             <FormField control={form.control} name="batchNumber" render={({ field }) => (
                                 <FormItem>
@@ -62,6 +134,53 @@ export default function ProductionOutputForm() {
                                 </FormItem>
                             )} />
                         </div>
+                         <FormField
+                            control={form.control}
+                            name="addons"
+                            render={() => (
+                                <FormItem>
+                                    <div className="mb-4">
+                                        <FormLabel className="text-base">Add-ons</FormLabel>
+                                    </div>
+                                    <div className="grid grid-cols-2 gap-4">
+                                    {addons.map((item) => (
+                                        <FormField
+                                        key={item.id}
+                                        control={form.control}
+                                        name="addons"
+                                        render={({ field }) => {
+                                            return (
+                                            <FormItem
+                                                key={item.id}
+                                                className="flex flex-row items-start space-x-3 space-y-0"
+                                            >
+                                                <FormControl>
+                                                <Checkbox
+                                                    checked={field.value?.includes(item.id)}
+                                                    onCheckedChange={(checked) => {
+                                                    return checked
+                                                        ? field.onChange([...(field.value ?? []), item.id])
+                                                        : field.onChange(
+                                                            field.value?.filter(
+                                                            (value) => value !== item.id
+                                                            )
+                                                        )
+                                                    }}
+                                                />
+                                                </FormControl>
+                                                <FormLabel className="font-normal">
+                                                {item.label}
+                                                </FormLabel>
+                                            </FormItem>
+                                            )
+                                        }}
+                                        />
+                                    ))}
+                                    </div>
+                                    <FormMessage />
+                                </FormItem>
+                            )}
+                        />
                     </CardContent>
                     <CardFooter>
                         <Button type="submit" className="w-full">

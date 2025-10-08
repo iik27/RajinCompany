@@ -4,12 +4,12 @@ import { Badge } from '@/components/ui/badge';
 import { ScrollArea } from '@/components/ui/scroll-area';
 
 const activities = [
-    { user: 'Produksi User', action: 'Added 500 units of "Kain Katun"', type: 'Produksi', time: '2m ago' },
-    { user: 'Logistik User', action: 'Shipped order #8291 to PT. Maju Mundur', type: 'Logistik', time: '15m ago' },
-    { user: 'Admin User', action: 'Added new supplier "CV. Benang Indah"', type: 'Admin', time: '1h ago' },
+    { user: 'Produksi User', action: 'Added 100 pcs of "Roti Coklat"', type: 'Produksi', time: '2m ago' },
+    { user: 'Logistik User', action: 'Shipped order #8291 to Cafe Bahagia', type: 'Logistik', time: '15m ago' },
+    { user: 'Admin User', action: 'Added new supplier "PT. Gula Manis"', type: 'Admin', time: '1h ago' },
     { user: 'Bisdev User', action: 'Generated Q3 sales report', type: 'Bisdev', time: '3h ago' },
-    { user: 'Produksi User', action: 'Reported low stock on "Benang Merah"', type: 'Produksi', time: '5h ago' },
-    { user: 'Logistik User', action: 'Delivery to "Toko Serasi" completed', type: 'Logistik', time: 'yesterday' },
+    { user: 'Produksi User', action: 'Reported low stock on "Tepung Terigu"', type: 'Produksi', time: '5h ago' },
+    { user: 'Logistik User', action: 'Delivery to "Kopi Kenangan" completed', type: 'Logistik', time: 'yesterday' },
     { user: 'Admin User', action: 'Deactivated user "John Doe"', type: 'Admin', time: 'yesterday' },
 ];
 

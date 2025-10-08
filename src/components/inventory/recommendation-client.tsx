@@ -26,18 +26,20 @@ const initialState = {
 };
 
 const defaultValues = {
-  historicalData: `Kain Katun: 5000m/month avg sales, peak sales in June-July.
-Benang Jahit: 2000 spools/month avg.
-Kancing Baju: 10000 pcs/month avg.`,
-  currentStockLevels: `Kain Katun: 2000m (50m expires in 1 week).
-Benang Jahit: 500 spools.
-Kancing Baju: 15000 pcs.`,
-  leadTimes: `Kain Katun: 2 weeks.
-Benang Jahit: 1 week.
-Kancing Baju: 3 days.`,
-  storageCapacities: `Kain Katun: 10000m.
-Benang Jahit: 5000 spools.
-Kancing Baju: 50000 pcs.`,
+  historicalData: `Roti Coklat: 1000 pcs/minggu avg sales, peak sales di akhir pekan.
+Ice Cream Vanilla: 500 liter/minggu avg.
+Bahan Tambahan Keju: 200 pesanan/minggu.`,
+  currentStockLevels: `Tepung Terigu: 50kg (5kg mendekati kadaluarsa).
+Gula: 20kg.
+Coklat Batang: 30kg.
+Susu Bubuk: 15kg.`,
+  leadTimes: `Tepung Terigu: 3 hari.
+Gula: 2 hari.
+Coklat Batang: 4 hari.
+Susu Bubuk: 3 hari.`,
+  storageCapacities: `Area Kering: 500kg.
+Chiller: 200kg.
+Freezer: 1000 liter.`,
 }
 
 export default function RecommendationClient() {
@@ -51,49 +53,73 @@ export default function RecommendationClient() {
   return (
     <div className="grid grid-cols-1 gap-8 lg:grid-cols-2">
       <Card className="shadow-sm">
-        <form action={formAction} className="h-full flex flex-col">
-          <CardHeader>
-            <CardTitle>Generate Recommendations</CardTitle>
-            <CardDescription>Provide inventory data to get AI-powered stock level suggestions.</CardDescription>
-          </CardHeader>
-          <CardContent className="grid gap-4 flex-1">
-            <FormField control={form.control} name="historicalData" render={({ field }) => (
-              <FormItem>
-                <FormLabel>Historical Data</FormLabel>
-                <FormControl><Textarea placeholder="Enter historical production and sales data" {...field} className="min-h-[100px]" /></FormControl>
-                <FormMessage />
-              </FormItem>
-            )} />
-             <FormField control={form.control} name="currentStockLevels" render={({ field }) => (
-              <FormItem>
-                <FormLabel>Current Stock Levels</FormLabel>
-                <FormControl><Textarea placeholder="Enter current raw material stock levels" {...field} className="min-h-[100px]" /></FormControl>
-                <FormMessage />
-              </FormItem>
-            )} />
-             <FormField control={form.control} name="leadTimes" render={({ field }) => (
-              <FormItem>
-                <FormLabel>Procurement Lead Times</FormLabel>
-                <FormControl><Textarea placeholder="Enter lead times for each material" {...field} className="min-h-[100px]" /></FormControl>
-                <FormMessage />
-              </FormItem>
-            )} />
-             <FormField control={form.control} name="storageCapacities" render={({ field }) => (
-              <FormItem>
-                <FormLabel>Storage Capacities</FormLabel>
-                <FormControl><Textarea placeholder="Enter storage capacity for each material" {...field} className="min-h-[100px]" /></FormControl>
-                <FormMessage />
-              </FormItem>
-            )} />
-          </CardContent>
-          <CardFooter>
-            <SubmitButton isPending={isPending} />
-          </CardFooter>
-        </form>
+        <Form {...form}>
+          <form action={formAction} className="h-full flex flex-col">
+            <CardHeader>
+              <CardTitle>Generate Recommendations</CardTitle>
+              <CardDescription>Provide inventory data to get AI-powered stock level suggestions.</CardDescription>
+            </CardHeader>
+            <CardContent className="grid gap-4 flex-1">
+              <FormField control={form.control} name="historicalData" render={({ field }) => (
+                <FormItem>
+                  <FormLabel>Historical Data</FormLabel>
+                  <FormControl><Textarea placeholder="Enter historical production and sales data" {...field} className="min-h-[100px]" /></FormControl>
+                  <FormMessage />
+                </FormItem>
+              )} />
+              <FormField control={form.control} name="currentStockLevels" render={({ field }) => (
+                <FormItem>
+                  <FormLabel>Current Stock Levels</FormLabel>
+                  <FormControl><Textarea placeholder="Enter current raw material stock levels" {...field} className="min-h-[100px]" /></FormControl>
+                  <FormMessage />
+                </FormItem>
+              )} />
+              <FormField control={form.control} name="leadTimes" render={({ field }) => (
+                <FormItem>
+                  <FormLabel>Procurement Lead Times</FormLabel>
+                  <FormControl><Textarea placeholder="Enter lead times for each material" {...field} className="min-h-[100px]" /></FormControl>
+                  <FormMessage />
+                </FormItem>
+              )} />
+              <FormField control={form.control} name="storageCapacities" render={({ field }) => (
+                <FormItem>
+                  <FormLabel>Storage Capacities</FormLabel>
+                  <FormControl><Textarea placeholder="Enter storage capacity for each material" {...field} className="min-h-[100px]" /></FormControl>
+                  <FormMessage />
+                </FormItem>
+              )} />
+            </CardContent>
+            <CardFooter>
+              <Button type="submit" className="w-full" disabled={isPending}>
+                  {isPending ? (
+                      <>
+                          <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+                          Generating...
+                      </>
+                  ) : (
+                      <>
+                          <BrainCircuit className="mr-2 h-4 w-4" />
+                          Generate Recommendations
+                      </>
+                  )}
+              </Button>
+            </CardFooter>
+          </form>
+        </Form>
       </Card>
       
       <div className="space-y-8">
-        {state.error && (
+        {isPending && !state.data && (
+             <Card className="shadow-sm flex flex-col items-center justify-center min-h-[300px] text-center">
+                <CardContent className="flex flex-col items-center justify-center gap-4 p-6">
+                    <Loader2 className="h-12 w-12 text-primary animate-spin" />
+                    <h3 className="text-xl font-semibold mt-4">Generating Insights...</h3>
+                    <p className="text-muted-foreground">The AI is analyzing your data. Please wait a moment.</p>
+                </CardContent>
+            </Card>
+        )}
+        
+        {!isPending && state.error && (
             <Alert variant="destructive">
                 <ThumbsDown className="h-4 w-4" />
                 <AlertTitle>Error</AlertTitle>
@@ -101,7 +127,7 @@ export default function RecommendationClient() {
             </Alert>
         )}
 
-        {!state.data && !state.error && (
+        {!isPending && !state.data && !state.error && (
             <Card className="shadow-sm flex flex-col items-center justify-center min-h-[300px] text-center">
                 <CardContent className="flex flex-col items-center justify-center gap-4 p-6">
                     <div className="p-4 rounded-full bg-primary/10">
@@ -113,7 +139,7 @@ export default function RecommendationClient() {
             </Card>
         )}
 
-        {state.data && (
+        {!isPending && state.data && (
             <>
                 <Card className="shadow-sm">
                     <CardHeader>
@@ -144,22 +170,4 @@ export default function RecommendationClient() {
       </div>
     </div>
   );
-}
-
-function SubmitButton({ isPending }: { isPending: boolean }) {
-    return (
-        <Button type="submit" className="w-full" disabled={isPending}>
-            {isPending ? (
-                <>
-                    <Loader2 className="mr-2 h-4 w-4 animate-spin" />
-                    Generating...
-                </>
-            ) : (
-                <>
-                    <BrainCircuit className="mr-2 h-4 w-4" />
-                    Generate Recommendations
-                </>
-            )}
-        </Button>
-    )
 }

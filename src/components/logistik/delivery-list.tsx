@@ -6,11 +6,11 @@ import { MoreHorizontal, PlusCircle, FileText } from 'lucide-react';
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuLabel, DropdownMenuTrigger } from '@/components/ui/dropdown-menu';
 
 const deliveries = [
-    { id: '#8291', customer: 'PT. Maju Mundur', date: '2023-10-26', status: 'In Transit' },
-    { id: '#8290', customer: 'Toko Serasi', date: '2023-10-25', status: 'Delivered' },
-    { id: '#8289', customer: 'Distro Keren', date: '2023-10-25', status: 'Preparing' },
-    { id: '#8288', customer: 'Butik Elegan', date: '2023-10-24', status: 'Delivered' },
-    { id: '#8287', customer: 'Online Store ID', date: '2023-10-23', status: 'Canceled' },
+    { id: '#8291', customer: 'Cafe Bahagia', date: '2023-10-26', status: 'In Transit' },
+    { id: '#8290', customer: 'Kopi Kenangan', date: '2023-10-25', status: 'Delivered' },
+    { id: '#8289', customer: 'Supermarket Sejahtera', date: '2023-10-25', status: 'Preparing' },
+    { id: '#8288', customer: 'Warung Pojok', date: '2023-10-24', status: 'Delivered' },
+    { id: '#8287', customer: 'Toko Roti Enak', date: '2023-10-23', status: 'Canceled' },
 ];
 
 export default function DeliveryList() {
