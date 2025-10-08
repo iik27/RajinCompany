@@ -35,6 +35,9 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
         case 'Bisdev':
           router.push('/bisdev');
           break;
+        case 'Admin Penjualan':
+          router.push('/admin-penjualan');
+          break;
         case 'Warehouse':
           router.push('/warehouse');
           break;

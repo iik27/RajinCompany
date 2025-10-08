@@ -16,6 +16,7 @@ import {
   ShieldCheck,
   Handshake,
   BookUser,
+  ShoppingCart,
 } from 'lucide-react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
@@ -51,6 +52,7 @@ const navItems = {
     { href: '/produksi', icon: Boxes, label: 'Produksi' },
     { href: '/logistik', icon: Truck, label: 'Logistik' },
     { href: '/bisdev', icon: LineChart, label: 'Bisdev' },
+    { href: '/admin-penjualan', icon: ShoppingCart, label: 'Admin Penjualan' },
     { href: '/inventory', icon: BrainCircuit, label: 'Inventory AI' },
     { href: '/warehouse', icon: Warehouse, label: 'Warehouse' },
     { href: '/quality-control', icon: ShieldCheck, label: 'Quality Control' },
@@ -66,6 +68,9 @@ const navItems = {
   ],
   Bisdev: [
     { href: '/bisdev', icon: LineChart, label: 'Bisdev' },
+  ],
+  'Admin Penjualan': [
+      { href: '/admin-penjualan', icon: ShoppingCart, label: 'Manajemen Order' },
   ],
   Warehouse: [
       { href: '/warehouse', icon: Warehouse, label: 'Warehouse' },
