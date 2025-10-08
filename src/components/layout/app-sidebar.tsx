@@ -87,15 +87,16 @@ export function AppSidebar() {
         <SidebarMenu>
           {userNavItems.map((item) => (
             <SidebarMenuItem key={item.href}>
-              <Link href={item.href} passHref legacyBehavior>
-                <SidebarMenuButton
-                  isActive={pathname === item.href}
-                  icon={<item.icon />}
-                  tooltip={item.label}
-                >
+              <SidebarMenuButton
+                asChild
+                isActive={pathname === item.href}
+                icon={<item.icon />}
+                tooltip={item.label}
+              >
+                <Link href={item.href}>
                   {item.label}
-                </SidebarMenuButton>
-              </Link>
+                </Link>
+              </SidebarMenuButton>
             </SidebarMenuItem>
           ))}
 
@@ -112,18 +113,18 @@ export function AppSidebar() {
               {open.settings && (
                 <SidebarMenuSub>
                   <SidebarMenuSubItem>
-                    <Link href="#" passHref legacyBehavior>
-                      <SidebarMenuSubButton icon={<Users />}>
-                        Users
-                      </SidebarMenuSubButton>
-                    </Link>
+                    <SidebarMenuSubButton asChild icon={<Users />}>
+                        <Link href="#">
+                            Users
+                        </Link>
+                    </SidebarMenuSubButton>
                   </SidebarMenuSubItem>
                   <SidebarMenuSubItem>
-                    <Link href="#" passHref legacyBehavior>
-                      <SidebarMenuSubButton icon={<Bell />}>
-                        Notifications
-                      </SidebarMenuSubButton>
-                    </Link>
+                    <SidebarMenuSubButton asChild icon={<Bell />}>
+                        <Link href="#">
+                            Notifications
+                        </Link>
+                    </SidebarMenuSubButton>
                   </SidebarMenuSubItem>
                 </SidebarMenuSub>
               )}
