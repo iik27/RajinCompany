@@ -4,6 +4,7 @@ import RecentActivity from '@/components/dashboard/recent-activity';
 import UserManagement from '@/components/dashboard/user-management';
 import MitraOrderApproval from '@/components/dashboard/mitra-order-approval';
 import { Separator } from '@/components/ui/separator';
+import ProductionReport from '@/components/produksi/production-report';
 
 export default function DashboardPage() {
   return (
@@ -20,6 +21,8 @@ export default function DashboardPage() {
             <UserManagement />
           </div>
         </div>
+        <Separator />
+        <ProductionReport />
       </div>
     </DashboardLayout>
   );

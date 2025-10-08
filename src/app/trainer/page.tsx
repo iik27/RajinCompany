@@ -2,6 +2,7 @@ import { DashboardLayout } from '@/components/layout/dashboard-layout';
 import FranchiseOutlets from '@/components/bisdev/franchise-outlets';
 import FutureOpenings from '@/components/bisdev/future-openings';
 import { Separator } from '@/components/ui/separator';
+import ProductionReport from '@/components/produksi/production-report';
 
 export default function TrainerPage() {
   return (
@@ -12,6 +13,8 @@ export default function TrainerPage() {
         <Separator />
         <h2 className="text-2xl font-semibold">Existing Outlet Data</h2>
         <FranchiseOutlets />
+        <Separator />
+        <ProductionReport />
       </div>
     </DashboardLayout>
   );

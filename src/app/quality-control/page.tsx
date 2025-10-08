@@ -1,5 +1,7 @@
 import { DashboardLayout } from '@/components/layout/dashboard-layout';
 import { Card, CardHeader, CardTitle, CardDescription, CardContent } from '@/components/ui/card';
+import ProductionReport from '@/components/produksi/production-report';
+import { Separator } from '@/components/ui/separator';
 
 export default function QualityControlPage() {
   return (
@@ -14,6 +16,8 @@ export default function QualityControlPage() {
             <p>Quality control inspection details will be displayed here.</p>
           </CardContent>
         </Card>
+        <Separator />
+        <ProductionReport />
       </div>
     </DashboardLayout>
   );

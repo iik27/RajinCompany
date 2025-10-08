@@ -4,6 +4,7 @@ import FranchiseOutlets from '@/components/bisdev/franchise-outlets';
 import FutureOpenings from '@/components/bisdev/future-openings';
 import { Separator } from '@/components/ui/separator';
 import AddOutletForm from '@/components/bisdev/add-outlet-form';
+import ProductionReport from '@/components/produksi/production-report';
 
 export default function BisdevPage() {
   return (
@@ -17,6 +18,8 @@ export default function BisdevPage() {
           <FranchiseOutlets />
           <FutureOpenings />
         </div>
+        <Separator />
+        <ProductionReport />
       </div>
     </DashboardLayout>
   );

@@ -4,6 +4,7 @@ import ProductionOutputForm from '@/components/produksi/production-output-form';
 import IncomingOrders from '@/components/produksi/incoming-orders';
 import SupplierList from '@/components/produksi/supplier-list';
 import { Separator } from '@/components/ui/separator';
+import ProductionReport from '@/components/produksi/production-report';
 
 export default function ProduksiPage() {
   return (
@@ -18,6 +19,8 @@ export default function ProduksiPage() {
           <IncomingOrders />
           <SupplierList />
         </div>
+        <Separator />
+        <ProductionReport />
       </div>
     </DashboardLayout>
   );

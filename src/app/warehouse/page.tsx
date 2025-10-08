@@ -2,6 +2,7 @@ import { DashboardLayout } from '@/components/layout/dashboard-layout';
 import FutureOpenings from '@/components/bisdev/future-openings';
 import { Card, CardHeader, CardTitle, CardDescription, CardContent } from '@/components/ui/card';
 import { Separator } from '@/components/ui/separator';
+import ProductionReport from '@/components/produksi/production-report';
 
 export default function WarehousePage() {
   return (
@@ -23,6 +24,8 @@ export default function WarehousePage() {
           <h2 className="text-2xl font-semibold">Upcoming Openings for Equipment Preparation</h2>
           <FutureOpenings />
         </div>
+        <Separator />
+        <ProductionReport />
       </div>
     </DashboardLayout>
   );

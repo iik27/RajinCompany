@@ -5,6 +5,7 @@ import { Separator } from '@/components/ui/separator';
 import { Card, CardHeader, CardTitle, CardDescription, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { FileText } from 'lucide-react';
+import ProductionReport from '@/components/produksi/production-report';
 
 export default function AdminPenjualanPage() {
   return (
@@ -30,6 +31,8 @@ export default function AdminPenjualanPage() {
                 </Button>
             </CardContent>
         </Card>
+        <Separator />
+        <ProductionReport />
       </div>
     </DashboardLayout>
   );
