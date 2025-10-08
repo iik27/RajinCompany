@@ -9,6 +9,7 @@ import { Input } from "@/components/ui/input"
 import { Button } from "@/components/ui/button"
 import { CalendarIcon, PlusCircle } from "lucide-react"
 import { DatePicker } from "../ui/date-picker"
+import { useToast } from "@/hooks/use-toast"
 
 const formSchema = z.object({
   outletName: z.string().min(3, "Outlet name must be at least 3 characters"),
@@ -20,6 +21,7 @@ const formSchema = z.object({
 })
 
 export default function AddOutletForm() {
+    const { toast } = useToast();
     const form = useForm<z.infer<typeof formSchema>>({
         resolver: zodResolver(formSchema),
         defaultValues: {
@@ -30,8 +32,13 @@ export default function AddOutletForm() {
     })
 
     function onSubmit(values: z.infer<typeof formSchema>) {
-        console.log(values)
+        console.log("New Outlet Data:", values)
         // Handle form submission, e.g., send to an API
+        toast({
+            title: "Outlet Added!",
+            description: `New outlet "${values.outletName}" has been successfully registered.`,
+        })
+        form.reset();
     }
 
     return (

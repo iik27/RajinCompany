@@ -14,6 +14,7 @@ import { Textarea } from "../ui/textarea"
 import React from "react"
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "../ui/table"
 import { Badge } from "../ui/badge"
+import { useToast } from "@/hooks/use-toast"
 
 const productTypes = [
     { id: 'roti', label: 'Roti' },
@@ -54,6 +55,7 @@ type OrderItem = z.infer<typeof formSchema> & { id: string };
 
 export default function PreOrderForm() {
     const [cart, setCart] = React.useState<OrderItem[]>([]);
+    const { toast } = useToast();
     
     const form = useForm<z.infer<typeof formSchema>>({
         resolver: zodResolver(formSchema),
@@ -85,8 +87,12 @@ export default function PreOrderForm() {
     }
 
     function handleFinalSubmit() {
-        console.log("Final Order:", cart);
-        // Handle final cart submission
+        console.log("Final Order Submitted:", cart);
+        // In a real app, you'd send this data to an API
+        toast({
+            title: "Pre-Order Submitted!",
+            description: `Your order with ${cart.length} item(s) has been sent for approval.`,
+        })
         setCart([]); // Clear cart after submission
     }
     
