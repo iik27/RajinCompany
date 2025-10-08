@@ -15,6 +15,7 @@ import {
   Warehouse,
   ShieldCheck,
   Handshake,
+  BookUser,
 } from 'lucide-react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
@@ -54,6 +55,7 @@ const navItems = {
     { href: '/warehouse', icon: Warehouse, label: 'Warehouse' },
     { href: '/quality-control', icon: ShieldCheck, label: 'Quality Control' },
     { href: '/mitra', icon: Handshake, label: 'Mitra' },
+    { href: '/trainer', icon: BookUser, label: 'Trainer' },
   ],
   Produksi: [
     { href: '/produksi', icon: Boxes, label: 'Produksi' },
@@ -74,6 +76,9 @@ const navItems = {
   ],
   Mitra: [
       { href: '/mitra', icon: Handshake, label: 'Mitra Pre-order' },
+  ],
+  Trainer: [
+      { href: '/trainer', icon: BookUser, label: 'Training Schedule' },
   ]
 };
 

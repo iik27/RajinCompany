@@ -1,13 +1,19 @@
 import { DashboardLayout } from '@/components/layout/dashboard-layout';
 import DataAnalysisCharts from '@/components/bisdev/data-analysis-charts';
-import OverviewStats from '@/components/dashboard/overview-stats'; // Re-using for consistency
+import FranchiseOutlets from '@/components/bisdev/franchise-outlets';
+import FutureOpenings from '@/components/bisdev/future-openings';
+import { Separator } from '@/components/ui/separator';
 
 export default function BisdevPage() {
   return (
     <DashboardLayout pageTitle="Business Development Dashboard">
       <div className="grid gap-8">
-        <OverviewStats />
         <DataAnalysisCharts />
+        <Separator />
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
+          <FranchiseOutlets />
+          <FutureOpenings />
+        </div>
       </div>
     </DashboardLayout>
   );
