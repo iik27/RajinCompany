@@ -36,7 +36,7 @@ export function LoginForm() {
   }
 
   return (
-    <Card className="shadow-lg">
+    <Card>
       <CardHeader>
         <CardTitle>Sign In</CardTitle>
         <CardDescription>Choose a user role to continue.</CardDescription>
@@ -70,7 +70,7 @@ export function LoginForm() {
             />
           </CardContent>
           <CardFooter>
-            <Button type="submit" className="w-full bg-accent hover:bg-accent/90">
+            <Button type="submit" className="w-full">
               <LogIn className="mr-2 h-4 w-4" />
               Sign In
             </Button>
