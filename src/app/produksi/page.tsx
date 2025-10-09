@@ -11,16 +11,26 @@ export default function ProduksiPage() {
     <DashboardLayout pageTitle="Produksi Dashboard">
       <div className="grid gap-8">
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-2">
-            <MaterialPurchaseForm />
-            <ProductionOutputForm />
+            <div id="material-purchase" data-section>
+              <MaterialPurchaseForm />
+            </div>
+            <div id="production-output" data-section>
+              <ProductionOutputForm />
+            </div>
         </div>
         <Separator />
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-2">
-          <IncomingOrders />
-          <SupplierList />
+          <div id="incoming-orders" data-section>
+            <IncomingOrders />
+          </div>
+          <div id="supplier-list" data-section>
+            <SupplierList />
+          </div>
         </div>
         <Separator />
-        <ProductionReport />
+        <div id="production-report" data-section>
+          <ProductionReport />
+        </div>
       </div>
     </DashboardLayout>
   );

@@ -7,7 +7,7 @@ export default function QualityControlPage() {
   return (
     <DashboardLayout pageTitle="Quality Control Dashboard">
       <div className="grid gap-8">
-        <Card>
+        <Card id="product-inspection" data-section>
           <CardHeader>
             <CardTitle>Product Inspection</CardTitle>
             <CardDescription>Recent quality control checks.</CardDescription>
@@ -17,7 +17,9 @@ export default function QualityControlPage() {
           </CardContent>
         </Card>
         <Separator />
-        <ProductionReport />
+        <div id="production-report" data-section>
+          <ProductionReport />
+        </div>
       </div>
     </DashboardLayout>
   );

@@ -14,9 +14,14 @@ import {
   Users,
   Warehouse,
   ShieldCheck,
-  Handshake,
   BookUser,
   ShoppingCart,
+  FileText,
+  Building,
+  UserPlus,
+  ClipboardList,
+  Calendar,
+  PackageSearch,
 } from 'lucide-react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
@@ -45,47 +50,143 @@ import {
   SidebarMenuSubItem,
   SidebarSeparator,
 } from '@/components/ui/sidebar';
+import { cn } from '@/lib/utils';
+import { useSidebar } from './dashboard-layout';
 
-const navItems = {
+type NavItem = {
+  href: string;
+  icon: React.ElementType;
+  label: string;
+  subItems?: {
+    href: string;
+    label: string;
+  }[];
+};
+
+const navItems: Record<string, NavItem[]> = {
   'Master Admin': [
-    { href: '/dashboard', icon: LayoutDashboard, label: 'Dashboard' },
-    { href: '/produksi', icon: Boxes, label: 'Produksi' },
-    { href: '/logistik', icon: Truck, label: 'Logistik' },
-    { href: '/bisdev', icon: LineChart, label: 'Bisdev' },
-    { href: '/admin-penjualan', icon: ShoppingCart, label: 'Admin Penjualan' },
+    { 
+      href: '/dashboard', 
+      icon: LayoutDashboard, 
+      label: 'Dashboard',
+      subItems: [
+        { href: '#overview-stats', label: 'Overview' },
+        { href: '#order-approval', label: 'Order Approval' },
+        { href: '#recent-activity', label: 'Recent Activity' },
+        { href: '#user-management', label: 'User Management' },
+        { href: '#production-report', label: 'Production Report' },
+      ]
+    },
+    { 
+      href: '/produksi', 
+      icon: Boxes, 
+      label: 'Produksi',
+      subItems: [
+        { href: '#material-purchase', label: 'Material Purchase' },
+        { href: '#production-output', label: 'Production Output' },
+        { href: '#incoming-orders', label: 'Incoming Orders' },
+        { href: '#supplier-list', label: 'Supplier List' },
+        { href: '#production-report', label: 'Production Report' },
+      ]
+    },
+    { href: '/logistik', icon: Truck, label: 'Logistik', subItems: [
+        { href: '#delivery-list', label: 'Delivery List' },
+        { href: '#production-report', label: 'Production Report' },
+    ] },
+    { href: '/bisdev', icon: LineChart, label: 'Bisdev', subItems: [
+        { href: '#add-outlet', label: 'Add New Outlet' },
+        { href: '#data-analysis', label: 'Data Analysis' },
+        { href: '#franchise-outlets', label: 'Franchise Outlets' },
+        { href: '#future-openings', label: 'Future Openings' },
+        { href: '#production-report', label: 'Production Report' },
+    ] },
+    { href: '/admin-penjualan', icon: ShoppingCart, label: 'Admin Penjualan', subItems: [
+        { href: '#pre-order', label: 'Pre-Order Form' },
+        { href: '#order-history', label: 'Order History' },
+        { href: '#document-printing', label: 'Print Documents' },
+        { href: '#production-report', label: 'Production Report' },
+    ] },
     { href: '/inventory', icon: BrainCircuit, label: 'Inventory AI' },
-    { href: '/warehouse', icon: Warehouse, label: 'Warehouse' },
-    { href: '/quality-control', icon: ShieldCheck, label: 'Quality Control' },
-    { href: '/trainer', icon: BookUser, label: 'Trainer' },
+    { href: '/warehouse', icon: Warehouse, label: 'Warehouse', subItems: [
+        { href: '#inventory-status', label: 'Inventory Status' },
+        { href: '#upcoming-openings', label: 'Upcoming Openings' },
+        { href: '#production-report', label: 'Production Report' },
+    ] },
+    { href: '/quality-control', icon: ShieldCheck, label: 'Quality Control', subItems: [
+        { href: '#product-inspection', label: 'Product Inspection' },
+        { href: '#production-report', label: 'Production Report' },
+    ] },
+    { href: '/trainer', icon: BookUser, label: 'Trainer', subItems: [
+        { href: '#upcoming-trainings', label: 'Upcoming Trainings' },
+        { href: '#existing-outlets', label: 'Existing Outlets' },
+        { href: '#production-report', label: 'Production Report' },
+    ] },
   ],
   Produksi: [
-    { href: '/produksi', icon: Boxes, label: 'Produksi' },
+    { 
+      href: '/produksi', 
+      icon: Boxes, 
+      label: 'Produksi',
+      subItems: [
+        { href: '#material-purchase', label: 'Material Purchase' },
+        { href: '#production-output', label: 'Production Output' },
+        { href: '#incoming-orders', label: 'Incoming Orders' },
+        { href: '#supplier-list', label: 'Supplier List' },
+        { href: '#production-report', label: 'Production Report' },
+      ]
+    },
     { href: '/inventory', icon: BrainCircuit, label: 'Inventory AI' },
   ],
   Logistik: [
-    { href: '/logistik', icon: Truck, label: 'Logistik' },
+    { href: '/logistik', icon: Truck, label: 'Logistik', subItems: [
+        { href: '#delivery-list', label: 'Delivery List' },
+        { href: '#production-report', label: 'Production Report' },
+    ] },
     { href: '/inventory', icon: BrainCircuit, label: 'Inventory AI' },
   ],
   Bisdev: [
-    { href: '/bisdev', icon: LineChart, label: 'Bisdev' },
+    { href: '/bisdev', icon: LineChart, label: 'Bisdev', subItems: [
+        { href: '#add-outlet', label: 'Add New Outlet' },
+        { href: '#data-analysis', label: 'Data Analysis' },
+        { href: '#franchise-outlets', label: 'Franchise Outlets' },
+        { href: '#future-openings', label: 'Future Openings' },
+        { href: '#production-report', label: 'Production Report' },
+    ] },
   ],
   'Admin Penjualan': [
-      { href: '/admin-penjualan', icon: ShoppingCart, label: 'Manajemen Order' },
+      { href: '/admin-penjualan', icon: ShoppingCart, label: 'Manajemen Order', subItems: [
+        { href: '#pre-order', label: 'Pre-Order Form' },
+        { href: '#order-history', label: 'Order History' },
+        { href: '#document-printing', label: 'Print Documents' },
+        { href: '#production-report', label: 'Production Report' },
+    ] },
   ],
   Warehouse: [
-      { href: '/warehouse', icon: Warehouse, label: 'Warehouse' },
+      { href: '/warehouse', icon: Warehouse, label: 'Warehouse', subItems: [
+        { href: '#inventory-status', label: 'Inventory Status' },
+        { href: '#upcoming-openings', label: 'Upcoming Openings' },
+        { href: '#production-report', label: 'Production Report' },
+    ] },
   ],
   'Quality Control': [
-      { href: '/quality-control', icon: ShieldCheck, label: 'Quality Control' },
+      { href: '/quality-control', icon: ShieldCheck, label: 'Quality Control', subItems: [
+        { href: '#product-inspection', label: 'Product Inspection' },
+        { href: '#production-report', label: 'Production Report' },
+    ] },
   ],
   Trainer: [
-      { href: '/trainer', icon: BookUser, label: 'Training Schedule' },
+      { href: '/trainer', icon: BookUser, label: 'Training Schedule', subItems: [
+        { href: '#upcoming-trainings', label: 'Upcoming Trainings' },
+        { href: '#existing-outlets', label: 'Existing Outlets' },
+        { href: '#production-report', label: 'Production Report' },
+    ] },
   ]
 };
 
 export function AppSidebar() {
   const { user, logout } = useAuth();
   const pathname = usePathname();
+  const { activeSection } = useSidebar();
   const [open, setOpen] = React.useState({ settings: false });
 
   if (!user) return null;
@@ -105,20 +206,39 @@ export function AppSidebar() {
 
       <SidebarContent>
         <SidebarMenu>
-          {userNavItems.map((item) => (
-            <SidebarMenuItem key={item.href}>
-              <SidebarMenuButton
-                asChild
-                isActive={pathname === item.href}
-                icon={<item.icon />}
-                tooltip={item.label}
-              >
-                <Link href={item.href}>
-                  {item.label}
-                </Link>
-              </SidebarMenuButton>
-            </SidebarMenuItem>
-          ))}
+          {userNavItems.map((item) => {
+            const isPageActive = pathname === item.href;
+            return (
+              <SidebarMenuItem key={item.href}>
+                <SidebarMenuButton
+                  asChild
+                  isActive={isPageActive}
+                  icon={<item.icon />}
+                  tooltip={item.label}
+                >
+                  <Link href={item.href}>
+                    {item.label}
+                  </Link>
+                </SidebarMenuButton>
+                {isPageActive && item.subItems && (
+                  <SidebarMenuSub>
+                    {item.subItems.map(subItem => (
+                      <SidebarMenuSubItem key={subItem.href}>
+                         <SidebarMenuSubButton 
+                            asChild
+                            isActive={activeSection === subItem.href.substring(1)}
+                          >
+                           <Link href={subItem.href}>
+                             {subItem.label}
+                           </Link>
+                         </SidebarMenuSubButton>
+                      </SidebarMenuSubItem>
+                    ))}
+                  </SidebarMenuSub>
+                )}
+              </SidebarMenuItem>
+            )
+          })}
 
           {user.role === 'Master Admin' && (
             <SidebarMenuItem>
@@ -126,11 +246,12 @@ export function AppSidebar() {
                 icon={<Settings />}
                 onClick={() => setOpen((p) => ({ ...p, settings: !p.settings }))}
                 data-state={open.settings ? 'open' : 'closed'}
+                isActive={pathname.startsWith('/settings')}
               >
                 Settings
                 <ChevronDown className="ml-auto size-4 transition-transform group-data-[collapsible=icon]:hidden" />
               </SidebarMenuButton>
-              {open.settings && (
+              {(open.settings || pathname.startsWith('/settings')) && (
                 <SidebarMenuSub>
                   <SidebarMenuSubItem>
                     <SidebarMenuSubButton asChild icon={<Users />} isActive={pathname.startsWith('/settings/permissions')}>

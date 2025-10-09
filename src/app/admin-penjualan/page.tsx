@@ -11,11 +11,15 @@ export default function AdminPenjualanPage() {
   return (
     <DashboardLayout pageTitle="Admin Penjualan Dashboard">
       <div className="grid gap-8">
-        <PreOrderForm />
+        <div id="pre-order" data-section>
+          <PreOrderForm />
+        </div>
         <Separator />
-        <OrderHistory />
+        <div id="order-history" data-section>
+          <OrderHistory />
+        </div>
         <Separator />
-        <Card>
+        <Card id="document-printing" data-section>
             <CardHeader>
                 <CardTitle>Cetak Dokumen</CardTitle>
                 <CardDescription>Buat dan cetak invoice atau surat jalan untuk pengiriman.</CardDescription>
@@ -32,7 +36,9 @@ export default function AdminPenjualanPage() {
             </CardContent>
         </Card>
         <Separator />
-        <ProductionReport />
+        <div id="production-report" data-section>
+          <ProductionReport />
+        </div>
       </div>
     </DashboardLayout>
   );

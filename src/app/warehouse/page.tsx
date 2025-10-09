@@ -8,7 +8,7 @@ export default function WarehousePage() {
   return (
     <DashboardLayout pageTitle="Warehouse Dashboard">
       <div className="grid gap-8">
-        <Card>
+        <Card id="inventory-status" data-section>
           <CardHeader>
             <CardTitle>Inventory Status</CardTitle>
             <CardDescription>Current stock levels in the warehouse.</CardDescription>
@@ -20,12 +20,14 @@ export default function WarehousePage() {
 
         <Separator />
 
-        <div className="grid gap-4">
+        <div className="grid gap-4" id="upcoming-openings" data-section>
           <h2 className="text-2xl font-semibold">Upcoming Openings for Equipment Preparation</h2>
           <FutureOpenings />
         </div>
         <Separator />
-        <ProductionReport />
+        <div id="production-report" data-section>
+          <ProductionReport />
+        </div>
       </div>
     </DashboardLayout>
   );

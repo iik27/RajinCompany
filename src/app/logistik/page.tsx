@@ -7,9 +7,13 @@ export default function LogistikPage() {
   return (
     <DashboardLayout pageTitle="Logistik Dashboard">
       <div className="grid gap-8">
-        <DeliveryList />
+        <div id="delivery-list" data-section>
+          <DeliveryList />
+        </div>
         <Separator />
-        <ProductionReport />
+        <div id="production-report" data-section>
+          <ProductionReport />
+        </div>
       </div>
     </DashboardLayout>
   );

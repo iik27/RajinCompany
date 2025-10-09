@@ -8,13 +8,19 @@ export default function TrainerPage() {
   return (
     <DashboardLayout pageTitle="Trainer Dashboard">
       <div className="grid gap-8">
-        <h2 className="text-2xl font-semibold">Upcoming Openings for Training</h2>
-        <FutureOpenings />
+        <div id="upcoming-trainings" data-section>
+            <h2 className="text-2xl font-semibold">Upcoming Openings for Training</h2>
+            <FutureOpenings />
+        </div>
         <Separator />
-        <h2 className="text-2xl font-semibold">Existing Outlet Data</h2>
-        <FranchiseOutlets />
+        <div id="existing-outlets" data-section>
+            <h2 className="text-2xl font-semibold">Existing Outlet Data</h2>
+            <FranchiseOutlets />
+        </div>
         <Separator />
-        <ProductionReport />
+        <div id="production-report" data-section>
+            <ProductionReport />
+        </div>
       </div>
     </DashboardLayout>
   );
