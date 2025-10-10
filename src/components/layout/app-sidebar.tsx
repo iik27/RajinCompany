@@ -23,6 +23,7 @@ import {
   Calendar,
   PackageSearch,
   Landmark,
+  MonitorSmartphone,
 } from 'lucide-react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
@@ -118,6 +119,7 @@ const navItems: Record<string, NavItem[]> = {
     { href: '/finance', icon: Landmark, label: 'Finance', subItems: [
         { href: '#funding-requests', label: 'Funding Requests' }
     ] },
+     { href: '/it', icon: MonitorSmartphone, label: 'IT (POS)' },
     { href: '/inventory', icon: BrainCircuit, label: 'Inventory AI' },
     { href: '/warehouse', icon: Warehouse, label: 'Warehouse', subItems: [
         { href: '#inventory-status', label: 'Inventory Status' },
@@ -187,6 +189,14 @@ const navItems: Record<string, NavItem[]> = {
   Finance: [
     { href: '/finance', icon: Landmark, label: 'Finance Dashboard', subItems: [
         { href: '#funding-requests', label: 'Funding Requests' }
+    ] },
+  ],
+  IT: [
+    { href: '/it', icon: MonitorSmartphone, label: 'POS Management', subItems: [
+        { href: '#menu-management', label: 'Menu Management' },
+        { href: '#employee-management', label: 'Employee Management' },
+        { href: '#voucher-management', label: 'Voucher Management' },
+        { href: '#payment-management', label: 'Payment Methods' },
     ] },
   ],
   Warehouse: [

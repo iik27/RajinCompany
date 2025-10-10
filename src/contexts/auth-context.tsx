@@ -50,6 +50,9 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
         case 'Finance':
           router.push('/finance');
           break;
+        case 'IT':
+          router.push('/it');
+          break;
         default:
           router.push('/dashboard');
       }

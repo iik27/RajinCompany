@@ -1,4 +1,4 @@
-export type UserRole = 'Master Admin' | 'Produksi' | 'Logistik' | 'Bisdev' | 'Warehouse' | 'Quality Control' | 'Trainer' | 'Admin Penjualan' | 'Finance';
+export type UserRole = 'Master Admin' | 'Produksi' | 'Logistik' | 'Bisdev' | 'Warehouse' | 'Quality Control' | 'Trainer' | 'Admin Penjualan' | 'Finance' | 'IT';
 
 export interface User {
   name: string;
@@ -16,4 +16,5 @@ export const users: User[] = [
   { name: 'QC User', role: 'Quality Control', avatar: '/avatars/qc.jpg' },
   { name: 'Trainer User', role: 'Trainer', avatar: '/avatars/trainer.jpg' },
   { name: 'Finance User', role: 'Finance', avatar: '/avatars/finance.jpg' },
+  { name: 'IT User', role: 'IT', avatar: '/avatars/it.jpg' },
 ];
