@@ -1,3 +1,4 @@
+
 'use client';
 
 import * as React from 'react';
@@ -13,6 +14,8 @@ import {
   BreadcrumbSeparator,
 } from '@/components/ui/breadcrumb';
 import { cn } from '@/lib/utils';
+import { useAuth } from '@/contexts/auth-context';
+import type { UserRole } from '@/lib/auth';
 
 function toTitleCase(str: string) {
   return str.replace(/-/g, ' ').replace(/\w\S*/g, (txt) => {
@@ -20,31 +23,58 @@ function toTitleCase(str: string) {
   });
 }
 
+const roleToHomePath: Record<UserRole, string> = {
+    'Master Admin': '/dashboard',
+    'Produksi': '/produksi',
+    'Logistik': '/logistik',
+    'Bisdev': '/bisdev',
+    'Admin Penjualan': '/admin-penjualan',
+    'Finance': '/finance',
+    'Warehouse': '/warehouse',
+    'Quality Control': '/quality-control',
+    'Trainer': '/trainer',
+};
+
 export function AppBreadcrumb() {
   const pathname = usePathname();
+  const { user } = useAuth();
   const segments = pathname.split('/').filter(Boolean);
 
-  // Don't show breadcrumbs on root dashboard pages
-  if (segments.length <= 1 && (pathname.startsWith('/dashboard') || pathname === '/')) {
+  const homePath = user ? roleToHomePath[user.role] || '/dashboard' : '/login';
+
+  // Don't show breadcrumbs on the user's root dashboard page
+  if (pathname === homePath) {
     return null;
   }
   
-  // Or if it's not a "page"
+  // Or if it's not a "page" that should have them
   if (segments.length === 0 || pathname === '/login' || pathname === '/notifications') {
       return null;
   }
+  
+  // Don't show breadcrumbs if there is only one segment and it's the homepage for the current user
+  if (segments.length === 1 && `/${segments[0]}` === homePath) {
+    return null;
+  }
+
 
   return (
     <Breadcrumb className="hidden md:flex mt-1">
       <BreadcrumbList>
         <BreadcrumbItem>
           <BreadcrumbLink asChild>
-            <Link href="/dashboard">Home</Link>
+            <Link href={homePath}>Home</Link>
           </BreadcrumbLink>
         </BreadcrumbItem>
         {segments.map((segment, index) => {
           const href = `/${segments.slice(0, index + 1).join('/')}`;
           const isLast = index === segments.length - 1;
+          
+          // Don't show the root segment if it's the home path
+          if (`/${segment}` === homePath && segments.length > 1) {
+              return null;
+          }
+
           return (
             <React.Fragment key={href}>
               <BreadcrumbSeparator>
