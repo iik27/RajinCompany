@@ -1,18 +1,28 @@
 "use client"
 
-import Image from "next/image";
 import * as React from 'react';
 
 export function Logo(props: React.SVGProps<SVGSVGElement>) {
-  // The 'props' are spread to allow for custom className, width, height, etc.
   return (
-    <Image 
-      src="/logo.png" 
-      alt="Baker Old Logo"
-      width={props.width ? Number(props.width) : 80}
-      height={props.height ? Number(props.height) : 80}
-      className={props.className}
-      priority // Preload the logo image as it's likely LCP
-    />
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      viewBox="0 0 100 100"
+      width="100"
+      height="100"
+      {...props}
+    >
+      <rect width="100" height="100" rx="20" fill="hsl(var(--primary))" />
+      <text
+        x="50%"
+        y="50%"
+        dominantBaseline="middle"
+        textAnchor="middle"
+        fontSize="50"
+        fontWeight="bold"
+        fill="hsl(var(--primary-foreground))"
+      >
+        BO
+      </text>
+    </svg>
   );
 }
