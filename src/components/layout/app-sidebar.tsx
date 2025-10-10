@@ -201,12 +201,12 @@ export function AppSidebar() {
   return (
     <>
       <SidebarHeader className="p-4">
-        <Link href="/dashboard" className="flex items-center gap-3">
+        <div className="flex items-center gap-3">
           <Logo className="w-10 h-10" />
           <span className="text-xl font-semibold text-white group-data-[collapsible=icon]:hidden">
             Baker Old
           </span>
-        </Link>
+        </div>
       </SidebarHeader>
 
       <SidebarContent>
