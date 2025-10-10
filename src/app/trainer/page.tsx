@@ -1,6 +1,6 @@
 import { DashboardLayout } from '@/components/layout/dashboard-layout';
 import FranchiseOutlets from '@/components/bisdev/franchise-outlets';
-import FutureOpenings from '@/components/bisdev/future-openings';
+import PartnerPipeline from '@/components/bisdev/partner-pipeline';
 import { Separator } from '@/components/ui/separator';
 import ProductionReport from '@/components/produksi/production-report';
 import FundingRequestForm from '@/components/shared/funding-request-form';
@@ -12,7 +12,7 @@ export default function TrainerPage() {
         <div className="lg:col-span-2 space-y-8">
           <div id="upcoming-trainings" data-section>
               <h2 className="text-2xl font-semibold mb-4">Upcoming Openings for Training</h2>
-              <FutureOpenings />
+              <PartnerPipeline />
           </div>
            <div id="funding-request" data-section>
               <FundingRequestForm />
