@@ -31,7 +31,7 @@ export default function PosPaymentManagement() {
         <CardDescription>Enable or disable payment methods accepted at the POS.</CardDescription>
       </CardHeader>
       <CardContent>
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
           {methods.map(method => {
             const Icon = method.icon;
             return (
