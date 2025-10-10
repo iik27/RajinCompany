@@ -19,6 +19,7 @@ import {
 } from '@/components/ui/card';
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from '@/components/ui/form';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
+import { cn } from '@/lib/utils';
 
 const FormSchema = z.object({
   role: z.string().nonempty({ message: 'Please select a role.' }),
@@ -36,9 +37,12 @@ export function LoginForm() {
   }
 
   return (
-    <Card>
+    <Card className={cn(
+      "shadow-2xl transition-all",
+      "bg-card/60 backdrop-blur-xl border-card-foreground/10"
+    )}>
       <CardHeader>
-        <CardTitle>Sign In</CardTitle>
+        <CardTitle className="text-2xl text-card-foreground">Sign In</CardTitle>
         <CardDescription>Choose a user role to continue.</CardDescription>
       </CardHeader>
       <Form {...form}>
@@ -52,13 +56,13 @@ export function LoginForm() {
                   <FormLabel>User Role</FormLabel>
                   <Select onValueChange={field.onChange} defaultValue={field.value}>
                     <FormControl>
-                      <SelectTrigger>
+                      <SelectTrigger className="bg-background/70">
                         <SelectValue placeholder="Select a role..." />
                       </SelectTrigger>
                     </FormControl>
                     <SelectContent>
                       {users.map((user) => (
-                        <SelectItem key={user.role} value={user.role}>
+                        <SelectItem key={user.role} value={user.role} className="cursor-pointer">
                           {user.role}
                         </SelectItem>
                       ))}
@@ -70,8 +74,8 @@ export function LoginForm() {
             />
           </CardContent>
           <CardFooter>
-            <Button type="submit" className="w-full">
-              <LogIn className="mr-2 h-4 w-4" />
+            <Button type="submit" className="w-full text-lg py-6 bg-accent hover:bg-accent/90 text-accent-foreground shadow-lg shadow-accent/20">
+              <LogIn className="mr-2 h-5 w-5" />
               Sign In
             </Button>
           </CardFooter>
