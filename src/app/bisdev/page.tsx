@@ -9,26 +9,25 @@ import ProductionReport from '@/components/produksi/production-report';
 export default function BisdevPage() {
   return (
     <DashboardLayout pageTitle="Business Development Dashboard">
-      <div className="grid gap-8">
-        <div id="add-outlet" data-section>
-          <AddOutletForm />
-        </div>
-        <Separator />
-        <div id="data-analysis" data-section>
-          <DataAnalysisCharts />
-        </div>
-        <Separator />
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
-          <div id="franchise-outlets" data-section>
+      <div className="grid grid-cols-1 xl:grid-cols-3 gap-8">
+        <div className="xl:col-span-2 grid gap-8">
+          <div id="add-outlet" data-section>
+            <AddOutletForm />
+          </div>
+          <div id="data-analysis" data-section>
+            <DataAnalysisCharts />
+          </div>
+           <div id="franchise-outlets" data-section>
             <FranchiseOutlets />
           </div>
+        </div>
+        <div className="space-y-8">
           <div id="future-openings" data-section>
             <FutureOpenings />
           </div>
-        </div>
-        <Separator />
-        <div id="production-report" data-section>
-          <ProductionReport />
+          <div id="production-report" data-section>
+            <ProductionReport />
+          </div>
         </div>
       </div>
     </DashboardLayout>

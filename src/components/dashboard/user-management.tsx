@@ -3,7 +3,7 @@
 import { zodResolver } from "@hookform/resolvers/zod"
 import { useForm } from "react-hook-form"
 import { z } from "zod"
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
+import { Card, CardContent, CardDescription, CardHeader, CardTitle, CardFooter } from '@/components/ui/card';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { users, type UserRole } from '@/lib/auth';
 import { Button } from '@/components/ui/button';
@@ -13,6 +13,7 @@ import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "
 import { Input } from "../ui/input";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "../ui/select";
 import React from "react";
+import { ScrollArea } from "../ui/scroll-area";
 
 const formSchema = z.object({
     name: z.string().min(3, "Name must be at least 3 characters."),
@@ -32,8 +33,6 @@ export default function UserManagement() {
 
     function onSubmit(values: z.infer<typeof formSchema>) {
         console.log("New User:", values);
-        // Here you would typically call an API to create the new user
-        // For now, we just log it and close the dialog
         form.reset();
         setIsOpen(false);
     }
@@ -41,15 +40,36 @@ export default function UserManagement() {
     const availableRoles = users.map(u => u.role);
 
     return (
-        <Card className="shadow-sm">
-            <CardHeader className="flex flex-row items-center justify-between">
-                <div>
-                    <CardTitle>User Management</CardTitle>
-                    <CardDescription>Manage system users.</CardDescription>
-                </div>
-                <Dialog open={isOpen} onOpenChange={setIsOpen}>
+        <Card className="shadow-sm h-full flex flex-col">
+            <CardHeader>
+                <CardTitle>User Management</CardTitle>
+                <CardDescription>Manage system users.</CardDescription>
+            </CardHeader>
+            <CardContent className="flex-1">
+                <ScrollArea className="h-[250px] pr-4">
+                    <div className="space-y-4">
+                        {users.map((user) => (
+                            <div key={user.name} className="flex items-center justify-between">
+                                <div className="flex items-center gap-4">
+                                    <Avatar>
+                                        <AvatarImage src={user.avatar} alt={user.name} />
+                                        <AvatarFallback>{user.name.charAt(0)}</AvatarFallback>
+                                    </Avatar>
+                                    <div>
+                                        <p className="font-medium">{user.name}</p>
+                                        <p className="text-sm text-muted-foreground">{user.role}</p>
+                                    </div>
+                                </div>
+                                <Button variant="ghost" size="sm">Edit</Button>
+                            </div>
+                        ))}
+                    </div>
+                </ScrollArea>
+            </CardContent>
+            <CardFooter>
+                 <Dialog open={isOpen} onOpenChange={setIsOpen}>
                     <DialogTrigger asChild>
-                        <Button size="sm" variant="outline">
+                        <Button size="sm" variant="outline" className="w-full">
                             <UserPlus className="mr-2 h-4 w-4"/>
                             Add User
                         </Button>
@@ -58,7 +78,7 @@ export default function UserManagement() {
                         <DialogHeader>
                             <DialogTitle>Add New User</DialogTitle>
                             <DialogDescription>
-                                Fill in the details to create a new user account. Permissions are based on the selected role.
+                                Fill in the details to create a new user account.
                             </DialogDescription>
                         </DialogHeader>
                         <Form {...form}>
@@ -110,26 +130,7 @@ export default function UserManagement() {
                         </Form>
                     </DialogContent>
                 </Dialog>
-            </CardHeader>
-            <CardContent>
-                <div className="space-y-4">
-                    {users.map((user) => (
-                        <div key={user.name} className="flex items-center justify-between">
-                            <div className="flex items-center gap-4">
-                                <Avatar>
-                                    <AvatarImage src={user.avatar} alt={user.name} />
-                                    <AvatarFallback>{user.name.charAt(0)}</AvatarFallback>
-                                </Avatar>
-                                <div>
-                                    <p className="font-medium">{user.name}</p>
-                                    <p className="text-sm text-muted-foreground">{user.role}</p>
-                                </div>
-                            </div>
-                            <Button variant="ghost" size="sm">Edit</Button>
-                        </div>
-                    ))}
-                </div>
-            </CardContent>
+            </CardFooter>
         </Card>
     )
 }

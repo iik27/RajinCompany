@@ -7,19 +7,19 @@ import ProductionReport from '@/components/produksi/production-report';
 export default function TrainerPage() {
   return (
     <DashboardLayout pageTitle="Trainer Dashboard">
-      <div className="grid gap-8">
-        <div id="upcoming-trainings" data-section>
-            <h2 className="text-2xl font-semibold">Upcoming Openings for Training</h2>
-            <FutureOpenings />
+      <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
+        <div className="lg:col-span-2 space-y-8">
+          <div id="upcoming-trainings" data-section>
+              <h2 className="text-2xl font-semibold mb-4">Upcoming Openings for Training</h2>
+              <FutureOpenings />
+          </div>
+          <div id="production-report" data-section>
+              <ProductionReport />
+          </div>
         </div>
-        <Separator />
         <div id="existing-outlets" data-section>
-            <h2 className="text-2xl font-semibold">Existing Outlet Data</h2>
+            <h2 className="text-2xl font-semibold mb-4">Existing Outlet Data</h2>
             <FranchiseOutlets />
-        </div>
-        <Separator />
-        <div id="production-report" data-section>
-            <ProductionReport />
         </div>
       </div>
     </DashboardLayout>

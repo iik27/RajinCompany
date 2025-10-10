@@ -15,17 +15,16 @@ const activities = [
 
 export default function RecentActivity() {
     return (
-        <Card className="shadow-sm">
+        <Card className="shadow-sm h-full flex flex-col">
             <CardHeader>
                 <CardTitle>Recent Activity</CardTitle>
                 <CardDescription>A log of recent actions across the system.</CardDescription>
             </CardHeader>
-            <CardContent>
-                <ScrollArea className="h-[300px]">
+            <CardContent className="flex-1">
+                <ScrollArea className="h-[250px]">
                     <Table>
                         <TableHeader>
                             <TableRow>
-                                <TableHead>User</TableHead>
                                 <TableHead>Action</TableHead>
                                 <TableHead className="text-right">Time</TableHead>
                             </TableRow>
@@ -34,10 +33,9 @@ export default function RecentActivity() {
                             {activities.map((activity, index) => (
                                 <TableRow key={index}>
                                     <TableCell>
-                                        <div className="font-medium">{activity.user}</div>
-                                        <Badge variant={activity.type === 'Admin' ? 'destructive' : 'secondary'} className="text-xs">{activity.type}</Badge>
+                                        <div className="font-medium">{activity.action}</div>
+                                        <div className="text-xs text-muted-foreground">{activity.user}</div>
                                     </TableCell>
-                                    <TableCell>{activity.action}</TableCell>
                                     <TableCell className="text-right text-muted-foreground">{activity.time}</TableCell>
                                 </TableRow>
                             ))}

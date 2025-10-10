@@ -9,27 +9,25 @@ import ProductionReport from '@/components/produksi/production-report';
 export default function ProduksiPage() {
   return (
     <DashboardLayout pageTitle="Produksi Dashboard">
-      <div className="grid gap-8">
-        <div className="grid grid-cols-1 gap-8 lg:grid-cols-2">
+      <div className="grid grid-cols-1 xl:grid-cols-3 gap-8">
+        <div className="xl:col-span-2 grid gap-8">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
             <div id="material-purchase" data-section>
               <MaterialPurchaseForm />
             </div>
             <div id="production-output" data-section>
               <ProductionOutputForm />
             </div>
-        </div>
-        <Separator />
-        <div className="grid grid-cols-1 gap-8 lg:grid-cols-2">
+          </div>
           <div id="incoming-orders" data-section>
             <IncomingOrders />
           </div>
-          <div id="supplier-list" data-section>
-            <SupplierList />
+          <div id="production-report" data-section>
+            <ProductionReport />
           </div>
         </div>
-        <Separator />
-        <div id="production-report" data-section>
-          <ProductionReport />
+        <div id="supplier-list" data-section>
+          <SupplierList />
         </div>
       </div>
     </DashboardLayout>

@@ -6,11 +6,10 @@ import { Separator } from '@/components/ui/separator';
 export default function LogistikPage() {
   return (
     <DashboardLayout pageTitle="Logistik Dashboard">
-      <div className="grid gap-8">
-        <div id="delivery-list" data-section>
+      <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
+        <div id="delivery-list" data-section className="lg:col-span-2">
           <DeliveryList />
         </div>
-        <Separator />
         <div id="production-report" data-section>
           <ProductionReport />
         </div>

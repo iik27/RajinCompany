@@ -6,10 +6,13 @@ import { Separator } from '@/components/ui/separator';
 export default function MitraPage() {
   return (
     <DashboardLayout pageTitle="Mitra Pre-Order">
-      <div className="grid gap-8">
-        <PreOrderForm />
-        <Separator />
-        <OrderHistory />
+      <div className="grid grid-cols-1 xl:grid-cols-3 gap-8">
+        <div className="xl:col-span-2">
+          <PreOrderForm />
+        </div>
+        <div>
+          <OrderHistory />
+        </div>
       </div>
     </DashboardLayout>
   );

@@ -27,44 +27,40 @@ const chartConfig = {
 
 export default function DataAnalysisCharts() {
   return (
-    <div className="grid grid-cols-1 gap-8 lg:grid-cols-2">
-        <Card className="shadow-sm">
-            <CardHeader>
-                <CardTitle>Sales vs Production</CardTitle>
-                <CardDescription>Monthly comparison of sales and production units.</CardDescription>
-            </CardHeader>
-            <CardContent>
-                <ChartContainer config={chartConfig} className="h-[300px] w-full">
+    <Card className="shadow-sm">
+        <CardHeader>
+            <CardTitle>Sales & Customer Growth</CardTitle>
+            <CardDescription>Monthly comparison of key business metrics.</CardDescription>
+        </CardHeader>
+        <CardContent className="grid grid-cols-1 md:grid-cols-2 gap-8">
+            <div className='h-[250px]'>
+                <p className="text-sm font-medium mb-2 text-center">Sales vs Production</p>
+                <ChartContainer config={chartConfig} className="w-full h-full">
                     <BarChart data={salesData} margin={{ top: 5, right: 20, left: -10, bottom: 5 }}>
                         <CartesianGrid strokeDasharray="3 3" vertical={false} />
-                        <XAxis dataKey="month" tickLine={false} axisLine={false} tickMargin={8} />
-                        <YAxis tickLine={false} axisLine={false} tickMargin={8}/>
+                        <XAxis dataKey="month" tickLine={false} axisLine={false} tickMargin={8} fontSize={12} />
+                        <YAxis tickLine={false} axisLine={false} tickMargin={8} fontSize={12}/>
                         <ChartTooltip content={<ChartTooltipContent />} />
-                        <Legend />
+                        <Legend iconSize={10} />
                         <Bar dataKey="sales" fill="var(--color-sales)" radius={4} />
                         <Bar dataKey="production" fill="var(--color-production)" radius={4} />
                     </BarChart>
                 </ChartContainer>
-            </CardContent>
-        </Card>
-        <Card className="shadow-sm">
-            <CardHeader>
-                <CardTitle>Customer Growth</CardTitle>
-                <CardDescription>Customer acquisition over the last 7 months.</CardDescription>
-            </CardHeader>
-            <CardContent>
-                <ChartContainer config={chartConfig} className="h-[300px] w-full">
+            </div>
+             <div className='h-[250px]'>
+                <p className="text-sm font-medium mb-2 text-center">Customer Acquisition</p>
+                <ChartContainer config={chartConfig} className="w-full h-full">
                     <LineChart data={salesData} margin={{ top: 5, right: 20, left: -10, bottom: 5 }}>
                         <CartesianGrid strokeDasharray="3 3" vertical={false} />
-                        <XAxis dataKey="month" tickLine={false} axisLine={false} tickMargin={8}/>
-                        <YAxis domain={[0, 10000]} tickLine={false} axisLine={false} tickMargin={8}/>
+                        <XAxis dataKey="month" tickLine={false} axisLine={false} tickMargin={8} fontSize={12}/>
+                        <YAxis domain={[0, 10000]} tickLine={false} axisLine={false} tickMargin={8} fontSize={12}/>
                         <ChartTooltip content={<ChartTooltipContent />} />
-                        <Legend />
+                        <Legend iconSize={10}/>
                         <Line type="monotone" dataKey="sales" stroke="var(--color-sales)" strokeWidth={2} dot={false} />
                     </LineChart>
                 </ChartContainer>
-            </CardContent>
-        </Card>
-    </div>
+            </div>
+        </CardContent>
+    </Card>
   )
 }

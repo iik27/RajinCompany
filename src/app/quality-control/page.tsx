@@ -6,17 +6,19 @@ import { Separator } from '@/components/ui/separator';
 export default function QualityControlPage() {
   return (
     <DashboardLayout pageTitle="Quality Control Dashboard">
-      <div className="grid gap-8">
-        <Card id="product-inspection" data-section>
-          <CardHeader>
-            <CardTitle>Product Inspection</CardTitle>
-            <CardDescription>Recent quality control checks.</CardDescription>
-          </CardHeader>
-          <CardContent>
-            <p>Quality control inspection details will be displayed here.</p>
-          </CardContent>
-        </Card>
-        <Separator />
+      <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
+        <div id="product-inspection" data-section className="lg:col-span-2">
+          <Card>
+            <CardHeader>
+              <CardTitle>Product Inspection</CardTitle>
+              <CardDescription>Recent quality control checks.</CardDescription>
+            </CardHeader>
+            <CardContent>
+              <p>Quality control inspection details will be displayed here.</p>
+              {/* Placeholder for a more detailed inspection list/table */}
+            </CardContent>
+          </Card>
+        </div>
         <div id="production-report" data-section>
           <ProductionReport />
         </div>

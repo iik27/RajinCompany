@@ -7,26 +7,28 @@ import ProductionReport from '@/components/produksi/production-report';
 export default function WarehousePage() {
   return (
     <DashboardLayout pageTitle="Warehouse Dashboard">
-      <div className="grid gap-8">
-        <Card id="inventory-status" data-section>
-          <CardHeader>
-            <CardTitle>Inventory Status</CardTitle>
-            <CardDescription>Current stock levels in the warehouse.</CardDescription>
-          </CardHeader>
-          <CardContent>
-            <p>Warehouse inventory details will be displayed here.</p>
-          </CardContent>
-        </Card>
-
-        <Separator />
+      <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
+        <div className="space-y-8 lg:col-span-2">
+            <div id="inventory-status" data-section>
+                <Card>
+                  <CardHeader>
+                    <CardTitle>Inventory Status</CardTitle>
+                    <CardDescription>Current stock levels in the warehouse.</CardDescription>
+                  </CardHeader>
+                  <CardContent>
+                    <p>Warehouse inventory details will be displayed here.</p>
+                  </CardContent>
+                </Card>
+            </div>
+            <div id="production-report" data-section>
+                <ProductionReport />
+            </div>
+        </div>
 
         <div className="grid gap-4" id="upcoming-openings" data-section>
-          <h2 className="text-2xl font-semibold">Upcoming Openings for Equipment Preparation</h2>
+          <h2 className="text-2xl font-semibold">Upcoming Openings</h2>
+          <p className="text-muted-foreground">Equipment preparation schedule.</p>
           <FutureOpenings />
-        </div>
-        <Separator />
-        <div id="production-report" data-section>
-          <ProductionReport />
         </div>
       </div>
     </DashboardLayout>
