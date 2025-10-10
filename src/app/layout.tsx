@@ -7,8 +7,8 @@ import { Inter } from 'next/font/google';
 const inter = Inter({ subsets: ['latin'], variable: '--font-body' });
 
 export const metadata: Metadata = {
-  title: 'Rajin Company',
-  description: 'Internal Management System for Rajin Company',
+  title: 'Baker Old',
+  description: 'Internal Management System for Baker Old',
 };
 
 export default function RootLayout({

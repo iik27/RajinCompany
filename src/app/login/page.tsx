@@ -14,9 +14,9 @@ export default function LoginPage() {
         className="flex flex-col items-center space-y-4 text-center fade-in-slide-up"
         style={{ animationDelay: '0.2s' }}
       >
-        <Logo className="h-20 w-20 text-primary drop-shadow-[0_2px_4px_hsl(var(--primary)/0.4)]" />
+        <Logo className="h-24 w-24 drop-shadow-[0_2px_4px_hsl(var(--primary)/0.4)]" />
         <h1 className="text-4xl font-bold text-primary-foreground tracking-tight">
-          Welcome to Rajin Company
+          Welcome to Baker Old
         </h1>
         <p className="text-lg text-muted-foreground">Select a role to access your dashboard</p>
       </div>
