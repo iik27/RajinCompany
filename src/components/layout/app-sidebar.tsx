@@ -73,9 +73,9 @@ const navItems: Record<string, NavItem[]> = {
       subItems: [
         { href: '#overview-stats', label: 'Overview' },
         { href: '#order-approval', label: 'Order Approval' },
+        { href: '#production-report', label: 'Production Report' },
         { href: '#recent-activity', label: 'Recent Activity' },
         { href: '#user-management', label: 'User Management' },
-        { href: '#production-report', label: 'Production Report' },
       ]
     },
     { 
@@ -83,12 +83,13 @@ const navItems: Record<string, NavItem[]> = {
       icon: Boxes, 
       label: 'Produksi',
       subItems: [
-        { href: '#material-purchase', label: 'Material Purchase' },
-        { href: '#production-output', label: 'Production Output' },
-        { href: '#incoming-orders', label: 'Incoming Orders' },
-        { href: '#supplier-list', label: 'Supplier List' },
+        { href: '#production-output', label: 'Record Output' },
+        { href: '#material-purchase', label: 'Record Purchase' },
+        { href: '#production-plan', label: 'Production Plan' },
+        { href: '#supplier-list', label: 'Suppliers' },
+        { href: '#machine-repair', label: 'Machine Repair' },
         { href: '#funding-request', label: 'Funding Request' },
-        { href: '#production-report', label: 'Production Report' },
+        { href: '#production-monitoring', label: 'Monitoring' },
       ]
     },
     { href: '/logistik', icon: Truck, label: 'Logistik', subItems: [
@@ -106,10 +107,10 @@ const navItems: Record<string, NavItem[]> = {
     ] },
     { href: '/admin-penjualan', icon: ShoppingCart, label: 'Admin Penjualan', subItems: [
         { href: '#pre-order', label: 'Pre-Order Form' },
-        { href: '#order-history', label: 'Order History' },
         { href: '#document-printing', label: 'Print Documents' },
         { href: '#funding-request', label: 'Funding Request' },
         { href: '#production-report', label: 'Production Report' },
+        { href: '#order-history', label: 'Order History' },
     ] },
     { href: '/finance', icon: Landmark, label: 'Finance', subItems: [
         { href: '#funding-requests', label: 'Funding Requests' }
@@ -128,9 +129,9 @@ const navItems: Record<string, NavItem[]> = {
     ] },
     { href: '/trainer', icon: BookUser, label: 'Trainer', subItems: [
         { href: '#upcoming-trainings', label: 'Upcoming Trainings' },
-        { href: '#existing-outlets', label: 'Existing Outlets' },
         { href: '#funding-request', label: 'Funding Request' },
         { href: '#production-report', label: 'Production Report' },
+        { href: '#existing-outlets', label: 'Existing Outlets' },
     ] },
   ],
   Produksi: [
@@ -139,12 +140,13 @@ const navItems: Record<string, NavItem[]> = {
       icon: Boxes, 
       label: 'Produksi',
       subItems: [
-        { href: '#material-purchase', label: 'Material Purchase' },
-        { href: '#production-output', label: 'Production Output' },
-        { href: '#incoming-orders', label: 'Incoming Orders' },
-        { href: '#supplier-list', label: 'Supplier List' },
+        { href: '#production-output', label: 'Record Output' },
+        { href: '#material-purchase', label: 'Record Purchase' },
+        { href: '#production-plan', label: 'Production Plan' },
+        { href: '#supplier-list', label: 'Suppliers' },
+        { href: '#machine-repair', label: 'Machine Repair' },
         { href: '#funding-request', label: 'Funding Request' },
-        { href: '#production-report', label: 'Production Report' },
+        { href: '#production-monitoring', label: 'Monitoring' },
       ]
     },
     { href: '/inventory', icon: BrainCircuit, label: 'Inventory AI' },
@@ -170,10 +172,10 @@ const navItems: Record<string, NavItem[]> = {
   'Admin Penjualan': [
       { href: '/admin-penjualan', icon: ShoppingCart, label: 'Manajemen Order', subItems: [
         { href: '#pre-order', label: 'Pre-Order Form' },
-        { href: '#order-history', label: 'Order History' },
         { href: '#document-printing', label: 'Print Documents' },
         { href: '#funding-request', label: 'Funding Request' },
         { href: '#production-report', label: 'Production Report' },
+        { href: '#order-history', label: 'Order History' },
     ] },
   ],
   Finance: [
@@ -199,9 +201,9 @@ const navItems: Record<string, NavItem[]> = {
   Trainer: [
       { href: '/trainer', icon: BookUser, label: 'Training Schedule', subItems: [
         { href: '#upcoming-trainings', label: 'Upcoming Trainings' },
-        { href: '#existing-outlets', label: 'Existing Outlets' },
         { href: '#funding-request', label: 'Funding Request' },
         { href: '#production-report', label: 'Production Report' },
+        { href: '#existing-outlets', label: 'Existing Outlets' },
     ] },
   ]
 };
@@ -220,10 +222,12 @@ export function AppSidebar() {
     <>
       <SidebarHeader className="p-4">
         <div className="flex items-center gap-3">
-          <Logo className="w-10 h-10" />
-          <span className="text-xl font-semibold text-white group-data-[collapsible=icon]:hidden">
-            Baker Old
-          </span>
+            <div className="flex items-center gap-3">
+              <Logo className="w-10 h-10" />
+              <span className="text-xl font-semibold text-white group-data-[collapsible=icon]:hidden">
+                Baker Old
+              </span>
+            </div>
         </div>
       </SidebarHeader>
 

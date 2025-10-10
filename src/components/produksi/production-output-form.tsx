@@ -7,9 +7,9 @@ import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle }
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form"
 import { Input } from "@/components/ui/input"
 import { Button } from "@/components/ui/button"
-import { CheckCircle, Plus } from "lucide-react"
+import { CheckCircle } from "lucide-react"
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "../ui/select"
-import { Checkbox } from "../ui/checkbox"
+import { DatePicker } from "../ui/date-picker"
 
 const productTypes = [
     { id: 'roti', label: 'Roti' },
@@ -31,19 +31,12 @@ const iceCreamVariants = [
     { id: 'ice-cream-vanila', label: 'Ice Cream Vanila' },
 ]
 
-const addons = [
-    { id: 'keju', label: 'Extra Keju' },
-    { id: 'coklat-chip', label: 'Choco Chip Topping' },
-    { id: 'kacang', label: 'Taburan Kacang' },
-    { id: 'sprinkle', label: 'Sprinkle Warna-warni' },
-]
-
 const formSchema = z.object({
   productType: z.string().nonempty({ message: 'Product type is required' }),
   productVariant: z.string().nonempty({ message: 'Product variant is required' }),
   batchNumber: z.string().min(1, "Batch number is required"),
   quantity: z.coerce.number().positive("Quantity must be positive"),
-  addons: z.array(z.string()).optional(),
+  expiryDate: z.date({ required_error: "Expiry date is required."}),
 })
 
 export default function ProductionOutputForm() {
@@ -53,8 +46,7 @@ export default function ProductionOutputForm() {
             productType: "",
             productVariant: "",
             batchNumber: "",
-            quantity: 0,
-            addons: [],
+            quantity: 100,
         },
     })
 
@@ -71,45 +63,25 @@ export default function ProductionOutputForm() {
         <Card className="shadow-sm">
             <CardHeader>
                 <CardTitle>Record Production Output</CardTitle>
-                <CardDescription>Log newly finished products.</CardDescription>
+                <CardDescription>Log newly finished products with batch and expiry.</CardDescription>
             </CardHeader>
             <Form {...form}>
                 <form onSubmit={form.handleSubmit(onSubmit)}>
                     <CardContent className="grid gap-4">
-                        <FormField
-                            control={form.control}
-                            name="productType"
-                            render={({ field }) => (
-                                <FormItem>
-                                    <FormLabel>Product Type</FormLabel>
-                                    <Select onValueChange={field.onChange} defaultValue={field.value}>
-                                        <FormControl>
-                                            <SelectTrigger><SelectValue placeholder="Select a product type..." /></SelectTrigger>
-                                        </FormControl>
-                                        <SelectContent>
-                                            {productTypes.map(type => (
-                                                <SelectItem key={type.id} value={type.id}>{type.label}</SelectItem>
-                                            ))}
-                                        </SelectContent>
-                                    </Select>
-                                    <FormMessage />
-                                </FormItem>
-                            )}
-                        />
-                        {productType && (
-                             <FormField
+                         <div className="grid grid-cols-2 gap-4">
+                            <FormField
                                 control={form.control}
-                                name="productVariant"
+                                name="productType"
                                 render={({ field }) => (
                                     <FormItem>
-                                        <FormLabel>Product Variant</FormLabel>
+                                        <FormLabel>Product Type</FormLabel>
                                         <Select onValueChange={field.onChange} defaultValue={field.value}>
                                             <FormControl>
-                                                <SelectTrigger><SelectValue placeholder="Select a variant..." /></SelectTrigger>
+                                                <SelectTrigger><SelectValue placeholder="Select type..." /></SelectTrigger>
                                             </FormControl>
                                             <SelectContent>
-                                                {variants.map(variant => (
-                                                    <SelectItem key={variant.id} value={variant.id}>{variant.label}</SelectItem>
+                                                {productTypes.map(type => (
+                                                    <SelectItem key={type.id} value={type.id}>{type.label}</SelectItem>
                                                 ))}
                                             </SelectContent>
                                         </Select>
@@ -117,12 +89,34 @@ export default function ProductionOutputForm() {
                                     </FormItem>
                                 )}
                             />
-                        )}
+                            {productType && (
+                                <FormField
+                                    control={form.control}
+                                    name="productVariant"
+                                    render={({ field }) => (
+                                        <FormItem>
+                                            <FormLabel>Product Variant</FormLabel>
+                                            <Select onValueChange={field.onChange} defaultValue={field.value}>
+                                                <FormControl>
+                                                    <SelectTrigger><SelectValue placeholder="Select variant..." /></SelectTrigger>
+                                                </FormControl>
+                                                <SelectContent>
+                                                    {variants.map(variant => (
+                                                        <SelectItem key={variant.id} value={variant.id}>{variant.label}</SelectItem>
+                                                    ))}
+                                                </SelectContent>
+                                            </Select>
+                                            <FormMessage />
+                                        </FormItem>
+                                    )}
+                                />
+                            )}
+                        </div>
                         <div className="grid grid-cols-2 gap-4">
-                            <FormField control={form.control} name="batchNumber" render={({ field }) => (
+                             <FormField control={form.control} name="batchNumber" render={({ field }) => (
                                 <FormItem>
                                     <FormLabel>Batch Number</FormLabel>
-                                    <FormControl><Input placeholder="e.g., BATCH-001" {...field} /></FormControl>
+                                    <FormControl><Input placeholder="e.g., B-240715-01" {...field} /></FormControl>
                                     <FormMessage />
                                 </FormItem>
                             )} />
@@ -134,49 +128,13 @@ export default function ProductionOutputForm() {
                                 </FormItem>
                             )} />
                         </div>
-                         <FormField
+                        <FormField
                             control={form.control}
-                            name="addons"
-                            render={() => (
-                                <FormItem>
-                                    <div className="mb-4">
-                                        <FormLabel className="text-base">Add-ons</FormLabel>
-                                    </div>
-                                    <div className="grid grid-cols-2 gap-4">
-                                    {addons.map((item) => (
-                                        <FormField
-                                        key={item.id}
-                                        control={form.control}
-                                        name="addons"
-                                        render={({ field }) => {
-                                            return (
-                                            <FormItem
-                                                key={item.id}
-                                                className="flex flex-row items-start space-x-3 space-y-0"
-                                            >
-                                                <FormControl>
-                                                <Checkbox
-                                                    checked={field.value?.includes(item.id)}
-                                                    onCheckedChange={(checked) => {
-                                                    return checked
-                                                        ? field.onChange([...(field.value ?? []), item.id])
-                                                        : field.onChange(
-                                                            field.value?.filter(
-                                                            (value) => value !== item.id
-                                                            )
-                                                        )
-                                                    }}
-                                                />
-                                                </FormControl>
-                                                <FormLabel className="font-normal">
-                                                {item.label}
-                                                </FormLabel>
-                                            </FormItem>
-                                            )
-                                        }}
-                                        />
-                                    ))}
-                                    </div>
+                            name="expiryDate"
+                            render={({ field }) => (
+                                <FormItem className="flex flex-col">
+                                    <FormLabel>Expiry Date</FormLabel>
+                                    <DatePicker field={field} placeholder="Pick expiry date" />
                                     <FormMessage />
                                 </FormItem>
                             )}
