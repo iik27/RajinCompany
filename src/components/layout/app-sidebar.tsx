@@ -22,6 +22,7 @@ import {
   ClipboardList,
   Calendar,
   PackageSearch,
+  Landmark,
 } from 'lucide-react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
@@ -106,6 +107,7 @@ const navItems: Record<string, NavItem[]> = {
         { href: '#document-printing', label: 'Print Documents' },
         { href: '#production-report', label: 'Production Report' },
     ] },
+    { href: '/finance', icon: Landmark, label: 'Finance' },
     { href: '/inventory', icon: BrainCircuit, label: 'Inventory AI' },
     { href: '/warehouse', icon: Warehouse, label: 'Warehouse', subItems: [
         { href: '#inventory-status', label: 'Inventory Status' },
@@ -160,6 +162,9 @@ const navItems: Record<string, NavItem[]> = {
         { href: '#document-printing', label: 'Print Documents' },
         { href: '#production-report', label: 'Production Report' },
     ] },
+  ],
+  Finance: [
+    { href: '/finance', icon: Landmark, label: 'Finance Dashboard' },
   ],
   Warehouse: [
       { href: '/warehouse', icon: Warehouse, label: 'Warehouse', subItems: [

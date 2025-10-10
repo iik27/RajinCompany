@@ -13,6 +13,7 @@ const pages = [
     { id: 'logistik', label: 'Logistik' },
     { id: 'bisdev', label: 'Bisdev' },
     { id: 'admin-penjualan', label: 'Admin Penjualan' },
+    { id: 'finance', label: 'Finance' },
     { id: 'inventory', label: 'Inventory AI' },
     { id: 'warehouse', label: 'Warehouse' },
     { id: 'quality-control', label: 'Quality Control' },
@@ -22,11 +23,12 @@ const pages = [
 
 // In a real app, this would come from a database
 const initialPermissions: Record<UserRole, string[]> = {
-    'Master Admin': ['dashboard', 'produksi', 'logistik', 'bisdev', 'admin-penjualan', 'inventory', 'warehouse', 'quality-control', 'trainer', 'settings'],
+    'Master Admin': ['dashboard', 'produksi', 'logistik', 'bisdev', 'admin-penjualan', 'finance', 'inventory', 'warehouse', 'quality-control', 'trainer', 'settings'],
     'Produksi': ['produksi', 'inventory'],
     'Logistik': ['logistik', 'inventory'],
     'Bisdev': ['bisdev'],
     'Admin Penjualan': ['admin-penjualan'],
+    'Finance': ['finance'],
     'Warehouse': ['warehouse'],
     'Quality Control': ['quality-control'],
     'Trainer': ['trainer'],
