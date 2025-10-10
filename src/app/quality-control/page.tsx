@@ -2,6 +2,7 @@ import { DashboardLayout } from '@/components/layout/dashboard-layout';
 import { Card, CardHeader, CardTitle, CardDescription, CardContent } from '@/components/ui/card';
 import ProductionReport from '@/components/produksi/production-report';
 import { Separator } from '@/components/ui/separator';
+import FundingRequestForm from '@/components/shared/funding-request-form';
 
 export default function QualityControlPage() {
   return (
@@ -19,8 +20,13 @@ export default function QualityControlPage() {
             </CardContent>
           </Card>
         </div>
-        <div id="production-report" data-section className="overflow-hidden">
-          <ProductionReport />
+        <div className="space-y-8">
+            <div id="funding-request" data-section>
+                <FundingRequestForm />
+            </div>
+            <div id="production-report" data-section className="overflow-hidden">
+              <ProductionReport />
+            </div>
         </div>
       </div>
     </DashboardLayout>

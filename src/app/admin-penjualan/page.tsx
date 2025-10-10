@@ -6,6 +6,7 @@ import { Card, CardHeader, CardTitle, CardDescription, CardContent } from '@/com
 import { Button } from '@/components/ui/button';
 import { FileText } from 'lucide-react';
 import ProductionReport from '@/components/produksi/production-report';
+import FundingRequestForm from '@/components/shared/funding-request-form';
 
 export default function AdminPenjualanPage() {
   return (
@@ -32,6 +33,9 @@ export default function AdminPenjualanPage() {
                         </Button>
                     </CardContent>
                 </Card>
+            </div>
+            <div id="funding-request" data-section>
+                <FundingRequestForm />
             </div>
             <div id="production-report" data-section className="overflow-hidden">
                 <ProductionReport />

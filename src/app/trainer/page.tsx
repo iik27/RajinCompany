@@ -3,6 +3,7 @@ import FranchiseOutlets from '@/components/bisdev/franchise-outlets';
 import FutureOpenings from '@/components/bisdev/future-openings';
 import { Separator } from '@/components/ui/separator';
 import ProductionReport from '@/components/produksi/production-report';
+import FundingRequestForm from '@/components/shared/funding-request-form';
 
 export default function TrainerPage() {
   return (
@@ -13,6 +14,9 @@ export default function TrainerPage() {
               <h2 className="text-2xl font-semibold mb-4">Upcoming Openings for Training</h2>
               <FutureOpenings />
           </div>
+           <div id="funding-request" data-section>
+              <FundingRequestForm />
+            </div>
           <div id="production-report" data-section className="overflow-hidden">
               <ProductionReport />
           </div>

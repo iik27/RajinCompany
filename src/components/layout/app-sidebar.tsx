@@ -48,7 +48,6 @@ import {
   SidebarMenuItem,
   SidebarMenuSub,
   SidebarMenuSubButton,
-  SidebarMenuSubItem,
   SidebarSeparator,
 } from '@/components/ui/sidebar';
 import { cn } from '@/lib/utils';
@@ -87,11 +86,13 @@ const navItems: Record<string, NavItem[]> = {
         { href: '#production-output', label: 'Production Output' },
         { href: '#incoming-orders', label: 'Incoming Orders' },
         { href: '#supplier-list', label: 'Supplier List' },
+        { href: '#funding-request', label: 'Funding Request' },
         { href: '#production-report', label: 'Production Report' },
       ]
     },
     { href: '/logistik', icon: Truck, label: 'Logistik', subItems: [
         { href: '#delivery-list', label: 'Delivery List' },
+        { href: '#funding-request', label: 'Funding Request' },
         { href: '#production-report', label: 'Production Report' },
     ] },
     { href: '/bisdev', icon: LineChart, label: 'Bisdev', subItems: [
@@ -99,28 +100,35 @@ const navItems: Record<string, NavItem[]> = {
         { href: '#data-analysis', label: 'Data Analysis' },
         { href: '#franchise-outlets', label: 'Franchise Outlets' },
         { href: '#future-openings', label: 'Future Openings' },
+        { href: '#funding-request', label: 'Funding Request' },
         { href: '#production-report', label: 'Production Report' },
     ] },
     { href: '/admin-penjualan', icon: ShoppingCart, label: 'Admin Penjualan', subItems: [
         { href: '#pre-order', label: 'Pre-Order Form' },
         { href: '#order-history', label: 'Order History' },
         { href: '#document-printing', label: 'Print Documents' },
+        { href: '#funding-request', label: 'Funding Request' },
         { href: '#production-report', label: 'Production Report' },
     ] },
-    { href: '/finance', icon: Landmark, label: 'Finance' },
+    { href: '/finance', icon: Landmark, label: 'Finance', subItems: [
+        { href: '#funding-requests', label: 'Funding Requests' }
+    ] },
     { href: '/inventory', icon: BrainCircuit, label: 'Inventory AI' },
     { href: '/warehouse', icon: Warehouse, label: 'Warehouse', subItems: [
         { href: '#inventory-status', label: 'Inventory Status' },
         { href: '#upcoming-openings', label: 'Upcoming Openings' },
+        { href: '#funding-request', label: 'Funding Request' },
         { href: '#production-report', label: 'Production Report' },
     ] },
     { href: '/quality-control', icon: ShieldCheck, label: 'Quality Control', subItems: [
         { href: '#product-inspection', label: 'Product Inspection' },
+        { href: '#funding-request', label: 'Funding Request' },
         { href: '#production-report', label: 'Production Report' },
     ] },
     { href: '/trainer', icon: BookUser, label: 'Trainer', subItems: [
         { href: '#upcoming-trainings', label: 'Upcoming Trainings' },
         { href: '#existing-outlets', label: 'Existing Outlets' },
+        { href: '#funding-request', label: 'Funding Request' },
         { href: '#production-report', label: 'Production Report' },
     ] },
   ],
@@ -134,6 +142,7 @@ const navItems: Record<string, NavItem[]> = {
         { href: '#production-output', label: 'Production Output' },
         { href: '#incoming-orders', label: 'Incoming Orders' },
         { href: '#supplier-list', label: 'Supplier List' },
+        { href: '#funding-request', label: 'Funding Request' },
         { href: '#production-report', label: 'Production Report' },
       ]
     },
@@ -142,6 +151,7 @@ const navItems: Record<string, NavItem[]> = {
   Logistik: [
     { href: '/logistik', icon: Truck, label: 'Logistik', subItems: [
         { href: '#delivery-list', label: 'Delivery List' },
+        { href: '#funding-request', label: 'Funding Request' },
         { href: '#production-report', label: 'Production Report' },
     ] },
     { href: '/inventory', icon: BrainCircuit, label: 'Inventory AI' },
@@ -152,6 +162,7 @@ const navItems: Record<string, NavItem[]> = {
         { href: '#data-analysis', label: 'Data Analysis' },
         { href: '#franchise-outlets', label: 'Franchise Outlets' },
         { href: '#future-openings', label: 'Future Openings' },
+        { href: '#funding-request', label: 'Funding Request' },
         { href: '#production-report', label: 'Production Report' },
     ] },
   ],
@@ -160,22 +171,27 @@ const navItems: Record<string, NavItem[]> = {
         { href: '#pre-order', label: 'Pre-Order Form' },
         { href: '#order-history', label: 'Order History' },
         { href: '#document-printing', label: 'Print Documents' },
+        { href: '#funding-request', label: 'Funding Request' },
         { href: '#production-report', label: 'Production Report' },
     ] },
   ],
   Finance: [
-    { href: '/finance', icon: Landmark, label: 'Finance Dashboard' },
+    { href: '/finance', icon: Landmark, label: 'Finance Dashboard', subItems: [
+        { href: '#funding-requests', label: 'Funding Requests' }
+    ] },
   ],
   Warehouse: [
       { href: '/warehouse', icon: Warehouse, label: 'Warehouse', subItems: [
         { href: '#inventory-status', label: 'Inventory Status' },
         { href: '#upcoming-openings', label: 'Upcoming Openings' },
+        { href: '#funding-request', label: 'Funding Request' },
         { href: '#production-report', label: 'Production Report' },
     ] },
   ],
   'Quality Control': [
       { href: '/quality-control', icon: ShieldCheck, label: 'Quality Control', subItems: [
         { href: '#product-inspection', label: 'Product Inspection' },
+        { href: '#funding-request', label: 'Funding Request' },
         { href: '#production-report', label: 'Production Report' },
     ] },
   ],
@@ -183,6 +199,7 @@ const navItems: Record<string, NavItem[]> = {
       { href: '/trainer', icon: BookUser, label: 'Training Schedule', subItems: [
         { href: '#upcoming-trainings', label: 'Upcoming Trainings' },
         { href: '#existing-outlets', label: 'Existing Outlets' },
+        { href: '#funding-request', label: 'Funding Request' },
         { href: '#production-report', label: 'Production Report' },
     ] },
   ]

@@ -3,6 +3,7 @@ import FutureOpenings from '@/components/bisdev/future-openings';
 import { Card, CardHeader, CardTitle, CardDescription, CardContent } from '@/components/ui/card';
 import { Separator } from '@/components/ui/separator';
 import ProductionReport from '@/components/produksi/production-report';
+import FundingRequestForm from '@/components/shared/funding-request-form';
 
 export default function WarehousePage() {
   return (
@@ -19,6 +20,9 @@ export default function WarehousePage() {
                     <p>Warehouse inventory details will be displayed here.</p>
                   </CardContent>
                 </Card>
+            </div>
+            <div id="funding-request" data-section>
+                <FundingRequestForm />
             </div>
             <div id="production-report" data-section className="overflow-hidden">
                 <ProductionReport />

@@ -5,6 +5,7 @@ import IncomingOrders from '@/components/produksi/incoming-orders';
 import SupplierList from '@/components/produksi/supplier-list';
 import { Separator } from '@/components/ui/separator';
 import ProductionReport from '@/components/produksi/production-report';
+import FundingRequestForm from '@/components/shared/funding-request-form';
 
 export default function ProduksiPage() {
   return (
@@ -26,8 +27,13 @@ export default function ProduksiPage() {
             <ProductionReport />
           </div>
         </div>
-        <div id="supplier-list" data-section>
-          <SupplierList />
+        <div className="space-y-8">
+            <div id="supplier-list" data-section>
+              <SupplierList />
+            </div>
+            <div id="funding-request" data-section>
+              <FundingRequestForm />
+            </div>
         </div>
       </div>
     </DashboardLayout>
