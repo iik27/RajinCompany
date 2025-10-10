@@ -1,16 +1,29 @@
 "use client"
 
 import * as React from 'react';
-import Image from 'next/image';
 
-export function Logo(props: React.ComponentProps<typeof Image>) {
+export function Logo(props: React.SVGProps<SVGSVGElement>) {
   return (
-    <Image
-      src="/logo.svg"
-      alt="Baker Old Logo"
-      width={100}
-      height={100}
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      viewBox="0 0 100 100"
+      width="100"
+      height="100"
       {...props}
-    />
+    >
+      <rect width="100" height="100" rx="20" fill="hsl(var(--sidebar-primary))" />
+      <text
+        x="50"
+        y="55"
+        fontFamily="Arial, sans-serif"
+        fontSize="50"
+        fill="hsl(var(--sidebar-primary-foreground))"
+        textAnchor="middle"
+        dominantBaseline="middle"
+        fontWeight="bold"
+      >
+        BO
+      </text>
+    </svg>
   );
 }
