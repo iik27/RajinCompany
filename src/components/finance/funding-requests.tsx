@@ -18,47 +18,49 @@ export default function FundingRequests() {
                 <CardDescription>Review and manage funding requests from other divisions.</CardDescription>
             </CardHeader>
             <CardContent>
-                <Table>
-                    <TableHeader>
-                        <TableRow>
-                            <TableHead>Division</TableHead>
-                            <TableHead>Amount</TableHead>
-                            <TableHead>Purpose</TableHead>
-                            <TableHead>Status</TableHead>
-                            <TableHead className="text-right">Actions</TableHead>
-                        </TableRow>
-                    </TableHeader>
-                    <TableBody>
-                        {requests.map((request) => (
-                            <TableRow key={request.id}>
-                                <TableCell className="font-medium">{request.division}</TableCell>
-                                <TableCell>{request.amount}</TableCell>
-                                <TableCell>{request.purpose}</TableCell>
-                                <TableCell>
-                                    <Badge variant={request.status === 'Pending' ? 'destructive' : request.status === 'Approved' ? 'secondary' : 'outline'}>
-                                        {request.status}
-                                    </Badge>
-                                </TableCell>
-                                <TableCell className="text-right">
-                                    {request.status === 'Pending' ? (
-                                        <div className="flex gap-2 justify-end">
-                                            <Button variant="outline" size="icon" className="h-8 w-8">
-                                                <Check className="h-4 w-4" />
-                                                <span className="sr-only">Approve</span>
-                                            </Button>
-                                            <Button variant="destructive" size="icon" className="h-8 w-8">
-                                                <X className="h-4 w-4" />
-                                                <span className="sr-only">Reject</span>
-                                            </Button>
-                                        </div>
-                                    ) : (
-                                        <span className="text-sm text-muted-foreground">Processed</span>
-                                    )}
-                                </TableCell>
+                <div className="overflow-x-auto">
+                    <Table>
+                        <TableHeader>
+                            <TableRow>
+                                <TableHead>Division</TableHead>
+                                <TableHead>Amount</TableHead>
+                                <TableHead>Purpose</TableHead>
+                                <TableHead>Status</TableHead>
+                                <TableHead className="text-right">Actions</TableHead>
                             </TableRow>
-                        ))}
-                    </TableBody>
-                </Table>
+                        </TableHeader>
+                        <TableBody>
+                            {requests.map((request) => (
+                                <TableRow key={request.id}>
+                                    <TableCell className="font-medium">{request.division}</TableCell>
+                                    <TableCell>{request.amount}</TableCell>
+                                    <TableCell className="min-w-[250px]">{request.purpose}</TableCell>
+                                    <TableCell>
+                                        <Badge variant={request.status === 'Pending' ? 'destructive' : request.status === 'Approved' ? 'secondary' : 'outline'}>
+                                            {request.status}
+                                        </Badge>
+                                    </TableCell>
+                                    <TableCell className="text-right">
+                                        {request.status === 'Pending' ? (
+                                            <div className="flex gap-2 justify-end">
+                                                <Button variant="outline" size="icon" className="h-8 w-8">
+                                                    <Check className="h-4 w-4" />
+                                                    <span className="sr-only">Approve</span>
+                                                </Button>
+                                                <Button variant="destructive" size="icon" className="h-8 w-8">
+                                                    <X className="h-4 w-4" />
+                                                    <span className="sr-only">Reject</span>
+                                                </Button>
+                                            </div>
+                                        ) : (
+                                            <span className="text-sm text-muted-foreground">Processed</span>
+                                        )}
+                                    </TableCell>
+                                </TableRow>
+                            ))}
+                        </TableBody>
+                    </Table>
+                </div>
             </CardContent>
         </Card>
     )

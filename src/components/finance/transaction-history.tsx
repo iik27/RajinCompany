@@ -26,33 +26,35 @@ export default function TransactionHistory() {
                 </Button>
             </CardHeader>
             <CardContent>
-                <Table>
-                    <TableHeader>
-                        <TableRow>
-                            <TableHead>Date</TableHead>
-                            <TableHead>Description</TableHead>
-                            <TableHead className="text-right">Amount</TableHead>
-                        </TableRow>
-                    </TableHeader>
-                    <TableBody>
-                        {transactions.map((transaction) => (
-                            <TableRow key={transaction.id}>
-                                <TableCell className="text-muted-foreground">{transaction.date}</TableCell>
-                                <TableCell>
-                                    <div className="flex items-center gap-2">
-                                        <div className={`h-8 w-8 flex items-center justify-center rounded-full ${transaction.type === 'in' ? 'bg-green-100 text-green-700' : 'bg-red-100 text-red-700'}`}>
-                                            {transaction.type === 'in' ? <ArrowDown className="h-4 w-4"/> : <ArrowUp className="h-4 w-4"/>}
-                                        </div>
-                                        <span>{transaction.description}</span>
-                                    </div>
-                                </TableCell>
-                                <TableCell className={`text-right font-medium ${transaction.type === 'in' ? 'text-green-600' : 'text-red-600'}`}>
-                                    {transaction.type === 'out' && '- '}{transaction.amount}
-                                </TableCell>
+                <div className="overflow-x-auto">
+                    <Table>
+                        <TableHeader>
+                            <TableRow>
+                                <TableHead>Date</TableHead>
+                                <TableHead>Description</TableHead>
+                                <TableHead className="text-right">Amount</TableHead>
                             </TableRow>
-                        ))}
-                    </TableBody>
-                </Table>
+                        </TableHeader>
+                        <TableBody>
+                            {transactions.map((transaction) => (
+                                <TableRow key={transaction.id}>
+                                    <TableCell className="text-muted-foreground whitespace-nowrap">{transaction.date}</TableCell>
+                                    <TableCell className="min-w-[300px]">
+                                        <div className="flex items-center gap-2">
+                                            <div className={`h-8 w-8 flex items-center justify-center rounded-full flex-shrink-0 ${transaction.type === 'in' ? 'bg-green-100 text-green-700' : 'bg-red-100 text-red-700'}`}>
+                                                {transaction.type === 'in' ? <ArrowDown className="h-4 w-4"/> : <ArrowUp className="h-4 w-4"/>}
+                                            </div>
+                                            <span>{transaction.description}</span>
+                                        </div>
+                                    </TableCell>
+                                    <TableCell className={`text-right font-medium whitespace-nowrap ${transaction.type === 'in' ? 'text-green-600' : 'text-red-600'}`}>
+                                        {transaction.type === 'out' && '- '}{transaction.amount}
+                                    </TableCell>
+                                </TableRow>
+                            ))}
+                        </TableBody>
+                    </Table>
+                </div>
             </CardContent>
         </Card>
     )
