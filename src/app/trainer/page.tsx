@@ -13,7 +13,7 @@ export default function TrainerPage() {
               <h2 className="text-2xl font-semibold mb-4">Upcoming Openings for Training</h2>
               <FutureOpenings />
           </div>
-          <div id="production-report" data-section>
+          <div id="production-report" data-section className="overflow-hidden">
               <ProductionReport />
           </div>
         </div>

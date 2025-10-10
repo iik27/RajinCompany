@@ -10,7 +10,7 @@ export default function LogistikPage() {
         <div id="delivery-list" data-section className="lg:col-span-2">
           <DeliveryList />
         </div>
-        <div id="production-report" data-section>
+        <div id="production-report" data-section className="overflow-hidden">
           <ProductionReport />
         </div>
       </div>

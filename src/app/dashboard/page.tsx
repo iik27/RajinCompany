@@ -18,7 +18,7 @@ export default function DashboardPage() {
             <div id="order-approval" data-section>
               <MitraOrderApproval />
             </div>
-            <div id="production-report" data-section>
+            <div id="production-report" data-section className="overflow-hidden">
               <ProductionReport />
             </div>
           </div>

@@ -22,7 +22,7 @@ export default function ProduksiPage() {
           <div id="incoming-orders" data-section>
             <IncomingOrders />
           </div>
-          <div id="production-report" data-section>
+          <div id="production-report" data-section className="overflow-hidden">
             <ProductionReport />
           </div>
         </div>

@@ -25,7 +25,7 @@ export default function BisdevPage() {
           <div id="future-openings" data-section>
             <FutureOpenings />
           </div>
-          <div id="production-report" data-section>
+          <div id="production-report" data-section className="overflow-hidden">
             <ProductionReport />
           </div>
         </div>

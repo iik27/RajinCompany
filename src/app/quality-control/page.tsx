@@ -19,7 +19,7 @@ export default function QualityControlPage() {
             </CardContent>
           </Card>
         </div>
-        <div id="production-report" data-section>
+        <div id="production-report" data-section className="overflow-hidden">
           <ProductionReport />
         </div>
       </div>
