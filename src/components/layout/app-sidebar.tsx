@@ -261,8 +261,8 @@ export function AppSidebar() {
                     </SidebarMenuSubButton>
                   </SidebarMenuSubItem>
                   <SidebarMenuSubItem>
-                    <SidebarMenuSubButton asChild icon={<Bell />}>
-                        <Link href="#">
+                    <SidebarMenuSubButton asChild icon={<Bell />} isActive={pathname === '/notifications'}>
+                        <Link href="/notifications">
                             Notifications
                         </Link>
                     </SidebarMenuSubButton>

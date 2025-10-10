@@ -1,7 +1,7 @@
 'use client';
 
 import { Bell } from 'lucide-react';
-
+import Link from 'next/link';
 import { Button } from '@/components/ui/button';
 import { SidebarTrigger } from '@/components/ui/sidebar';
 
@@ -15,9 +15,11 @@ export function Header({ pageTitle }: { pageTitle: string }) {
       <h1 className="text-xl font-semibold md:text-2xl font-headline">{pageTitle}</h1>
 
       <div className="ml-auto flex items-center gap-2">
-        <Button variant="ghost" size="icon" className="rounded-full">
-          <Bell className="h-5 w-5" />
-          <span className="sr-only">Toggle notifications</span>
+        <Button asChild variant="ghost" size="icon" className="rounded-full">
+          <Link href="/notifications">
+            <Bell className="h-5 w-5" />
+            <span className="sr-only">Toggle notifications</span>
+          </Link>
         </Button>
       </div>
     </header>
