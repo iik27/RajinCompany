@@ -30,6 +30,7 @@ const roleToHomePath: Record<UserRole, string> = {
     'Bisdev': '/bisdev',
     'Admin Penjualan': '/admin-penjualan',
     'Finance': '/finance',
+    'IT': '/it',
     'Warehouse': '/warehouse',
     'Quality Control': '/quality-control',
     'Trainer': '/trainer',
@@ -70,8 +71,8 @@ export function AppBreadcrumb() {
           const href = `/${segments.slice(0, index + 1).join('/')}`;
           const isLast = index === segments.length - 1;
           
-          // Don't show the root segment if it's the home path
-          if (`/${segment}` === homePath && segments.length > 1) {
+          const homeSegment = homePath.replace('/', '');
+          if (index === 0 && segment === homeSegment) {
               return null;
           }
 
