@@ -57,66 +57,74 @@ export default function BisdevPage() {
 
       <div className="grid grid-cols-1 xl:grid-cols-2 gap-8 items-start">
         <div className="space-y-8">
-            <Card id="data-analysis" data-section>
-                <CardHeader>
-                    <CardTitle>Analisis Pertumbuhan</CardTitle>
-                    <CardDescription>Visualisasi data penjualan dan akuisisi pelanggan.</CardDescription>
-                </CardHeader>
-                <CardContent>
-                    <DataAnalysisCharts />
-                </CardContent>
-            </Card>
-            <Card id="franchise-outlets" data-section>
-                <CardHeader className="flex flex-row items-center justify-between">
-                    <div>
-                        <CardTitle>Manajemen Outlet Franchise</CardTitle>
-                        <CardDescription>Kelola data semua outlet franchise yang aktif dan nonaktif.</CardDescription>
-                    </div>
-                    <Button asChild variant="outline" size="sm">
-                        <Link href="/bisdev/outlets">
-                            Lihat Semua <ArrowRight className="ml-2 h-4 w-4"/>
-                        </Link>
-                    </Button>
-                </CardHeader>
-                <CardContent>
-                    <FranchiseOutlets />
-                </CardContent>
-            </Card>
+            <div id="data-analysis" data-section>
+                <Card>
+                    <CardHeader>
+                        <CardTitle>Analisis Pertumbuhan</CardTitle>
+                        <CardDescription>Visualisasi data penjualan dan akuisisi pelanggan.</CardDescription>
+                    </CardHeader>
+                    <CardContent>
+                        <DataAnalysisCharts />
+                    </CardContent>
+                </Card>
+            </div>
+            <div id="franchise-outlets" data-section>
+                <Card>
+                    <CardHeader className="flex flex-row items-center justify-between">
+                        <div>
+                            <CardTitle>Manajemen Outlet Franchise</CardTitle>
+                            <CardDescription>Kelola data semua outlet franchise yang aktif dan nonaktif.</CardDescription>
+                        </div>
+                        <Button asChild variant="outline" size="sm">
+                            <Link href="/bisdev/outlets">
+                                Lihat Semua <ArrowRight className="ml-2 h-4 w-4"/>
+                            </Link>
+                        </Button>
+                    </CardHeader>
+                    <CardContent>
+                        <FranchiseOutlets />
+                    </CardContent>
+                </Card>
+            </div>
         </div>
         
         <div className="space-y-8">
-            <Card id="partner-pipeline" data-section>
-                <CardHeader className="flex flex-row items-center justify-between">
-                    <div>
-                        <CardTitle>Partner Pipeline</CardTitle>
-                        <CardDescription>Lacak progres calon mitra franchise.</CardDescription>
-                    </div>
-                     <Button asChild variant="outline" size="sm">
-                        <Link href="/bisdev/pipeline">
-                            Kelola Pipeline <ArrowRight className="ml-2 h-4 w-4"/>
-                        </Link>
-                    </Button>
-                </CardHeader>
-                <CardContent>
-                    <PartnerPipeline />
-                </CardContent>
-            </Card>
-            <Card id="market-survey" data-section>
-                <CardHeader className="flex flex-row items-center justify-between">
-                    <div>
-                        <CardTitle>Market Survey</CardTitle>
-                        <CardDescription>Kelola data riset pasar dan kompetitor.</CardDescription>
-                    </div>
-                    <Button asChild variant="outline" size="sm">
-                        <Link href="/bisdev/surveys">
-                            Kelola Dokumen <ArrowRight className="ml-2 h-4 w-4"/>
-                        </Link>
-                    </Button>
-                </CardHeader>
-                <CardContent>
-                    <p className="text-sm text-muted-foreground">Upload dan lihat dokumen riset pasar untuk pengambilan keputusan strategis.</p>
-                </CardContent>
-            </Card>
+            <div id="partner-pipeline" data-section>
+                <Card>
+                    <CardHeader className="flex flex-row items-center justify-between">
+                        <div>
+                            <CardTitle>Partner Pipeline</CardTitle>
+                            <CardDescription>Lacak progres calon mitra franchise.</CardDescription>
+                        </div>
+                         <Button asChild variant="outline" size="sm">
+                            <Link href="/bisdev/pipeline">
+                                Kelola Pipeline <ArrowRight className="ml-2 h-4 w-4"/>
+                            </Link>
+                        </Button>
+                    </CardHeader>
+                    <CardContent>
+                        <PartnerPipeline />
+                    </CardContent>
+                </Card>
+            </div>
+            <div id="market-survey" data-section>
+                <Card>
+                    <CardHeader className="flex flex-row items-center justify-between">
+                        <div>
+                            <CardTitle>Market Survey</CardTitle>
+                            <CardDescription>Kelola data riset pasar dan kompetitor.</CardDescription>
+                        </div>
+                        <Button asChild variant="outline" size="sm">
+                            <Link href="/bisdev/surveys">
+                                Kelola Dokumen <ArrowRight className="ml-2 h-4 w-4"/>
+                            </Link>
+                        </Button>
+                    </CardHeader>
+                    <CardContent>
+                        <p className="text-sm text-muted-foreground">Upload dan lihat dokumen riset pasar untuk pengambilan keputusan strategis.</p>
+                    </CardContent>
+                </Card>
+            </div>
         </div>
       </div>
     </DashboardLayout>

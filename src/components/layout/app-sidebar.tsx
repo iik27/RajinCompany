@@ -34,7 +34,7 @@ import {
   Container,
   History,
   Factory,
-  FileSearch
+  FileSearch,
 } from 'lucide-react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
@@ -64,7 +64,6 @@ import {
   SidebarSeparator,
 } from '@/components/ui/sidebar';
 import { cn } from '@/lib/utils';
-import { useSidebar } from './dashboard-layout';
 
 type NavSubItem = {
   href: string;
