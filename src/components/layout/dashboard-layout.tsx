@@ -14,18 +14,19 @@ export function DashboardLayout({ children, pageTitle }: { children: React.React
   const router = useRouter();
   
   React.useEffect(() => {
+    // A small delay to allow the auth context to initialize from localStorage
     const timer = setTimeout(() => {
       if (!user) {
         router.push('/login');
       }
-    }, 100);
+    }, 200); // Increased delay slightly
     return () => clearTimeout(timer);
   }, [user, router]);
 
 
   if (!user) {
     return (
-      <div className="flex h-screen w-full items-center justify-center">
+      <div className="flex h-screen w-full items-center justify-center bg-background">
         <div className="flex flex-col items-center gap-4">
           <Skeleton className="h-12 w-12 rounded-full" />
           <div className="space-y-2">

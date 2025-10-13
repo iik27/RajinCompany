@@ -2,7 +2,7 @@
 
 import type { User, UserRole } from '@/lib/auth';
 import { users } from '@/lib/auth';
-import { useRouter } from 'next/navigation';
+import { useRouter, usePathname } from 'next/navigation';
 import * as React from 'react';
 
 interface AuthContextType {
@@ -16,10 +16,44 @@ const AuthContext = React.createContext<AuthContextType | null>(null);
 export function AuthProvider({ children }: { children: React.ReactNode }) {
   const [user, setUser] = React.useState<User | null>(null);
   const router = useRouter();
+  const pathname = usePathname();
+
+  React.useEffect(() => {
+    try {
+      const storedUserRole = localStorage.getItem('userRole') as UserRole | null;
+      if (storedUserRole) {
+        const userToLogin = users.find(u => u.role === storedUserRole);
+        if (userToLogin) {
+          setUser(userToLogin);
+        } else {
+          // If role is invalid, clear storage and redirect
+          localStorage.removeItem('userRole');
+          if (pathname !== '/login') {
+            router.push('/login');
+          }
+        }
+      } else {
+         if (pathname !== '/login') {
+            router.push('/login');
+         }
+      }
+    } catch (error) {
+        console.error("Could not access localStorage:", error);
+        if (pathname !== '/login') {
+            router.push('/login');
+        }
+    }
+  }, [router, pathname]);
+
 
   const login = (role: UserRole) => {
     const userToLogin = users.find(u => u.role === role);
     if (userToLogin) {
+      try {
+        localStorage.setItem('userRole', role);
+      } catch (error) {
+        console.error("Could not access localStorage:", error);
+      }
       setUser(userToLogin);
       // Redirect based on role
       switch(role) {
@@ -61,6 +95,11 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
 
   const logout = () => {
     setUser(null);
+    try {
+        localStorage.removeItem('userRole');
+    } catch (error) {
+        console.error("Could not access localStorage:", error);
+    }
     router.push('/login');
   };
 
