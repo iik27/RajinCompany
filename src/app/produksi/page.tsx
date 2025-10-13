@@ -1,11 +1,14 @@
+'use client';
+
 import { DashboardLayout } from '@/components/layout/dashboard-layout';
-import MaterialPurchaseForm from '@/components/produksi/material-purchase-form';
-import ProductionOutputForm from '@/components/produksi/production-output-form';
 import ProductionTracking from '@/components/produksi/incoming-orders';
 import SupplierList from '@/components/produksi/supplier-list';
-import FundingRequestForm from '@/components/shared/funding-request-form';
 import ProductionPlanGenerator from '@/components/produksi/production-plan-generator';
-import MachineRepairForm from '@/components/produksi/machine-repair-form';
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
+import { Button } from '@/components/ui/button';
+import Link from 'next/link';
+import { ArrowRight, Wrench, Boxes, Truck, Users } from 'lucide-react';
+
 
 export default function ProduksiPage() {
   return (
@@ -14,30 +17,106 @@ export default function ProduksiPage() {
         {/* Kolom Kiri (Lebih Lebar) */}
         <div className="lg:col-span-2 grid gap-8">
           <div id="production-monitoring" data-section>
-            <ProductionTracking />
+            <Card>
+                <CardHeader className="flex-row items-center justify-between">
+                    <div>
+                        <CardTitle>Monitoring Produksi</CardTitle>
+                        <CardDescription>Lacak status real-time dari batch produksi.</CardDescription>
+                    </div>
+                     <Button asChild size="sm" variant="outline">
+                        <Link href="/produksi/monitoring">
+                           <Boxes className="mr-2 h-4 w-4" /> Lihat Semua
+                        </Link>
+                    </Button>
+                </CardHeader>
+                <CardContent>
+                    <ProductionTracking />
+                </CardContent>
+            </Card>
           </div>
           <div id="production-plan" data-section>
             <ProductionPlanGenerator />
           </div>
            <div id="supplier-list" data-section>
-            <SupplierList />
+            <Card>
+                 <CardHeader className="flex-row items-center justify-between">
+                    <div>
+                        <CardTitle>Daftar Supplier</CardTitle>
+                        <CardDescription>Kelola supplier bahan baku Anda.</CardDescription>
+                    </div>
+                     <Button asChild size="sm" variant="outline">
+                        <Link href="/produksi/suppliers">
+                           <Users className="mr-2 h-4 w-4" /> Kelola Supplier
+                        </Link>
+                    </Button>
+                </CardHeader>
+                <CardContent>
+                    <SupplierList />
+                </CardContent>
+            </Card>
           </div>
         </div>
         
         {/* Kolom Kanan (Lebih Ramping) */}
         <div className="space-y-8">
           <div id="production-output" data-section>
-            <ProductionOutputForm />
+            <Card>
+                <CardHeader>
+                    <CardTitle>Catat Output Produksi</CardTitle>
+                    <CardDescription>Log produk jadi baru dengan batch dan kadaluarsa.</CardDescription>
+                </CardHeader>
+                 <CardContent>
+                    <Button asChild className='w-full'>
+                        <Link href="/produksi/record-output">
+                           <Boxes className="mr-2 h-4 w-4" /> Catat Output
+                        </Link>
+                    </Button>
+                </CardContent>
+            </Card>
           </div>
           <div id="material-purchase" data-section>
-            <MaterialPurchaseForm />
+             <Card>
+                <CardHeader>
+                    <CardTitle>Catat Pembelian Bahan</CardTitle>
+                    <CardDescription>Log bahan baku baru yang masuk.</CardDescription>
+                </CardHeader>
+                 <CardContent>
+                    <Button asChild className='w-full'>
+                        <Link href="/produksi/record-purchase">
+                           <Truck className="mr-2 h-4 w-4" /> Catat Pembelian
+                        </Link>
+                    </Button>
+                </CardContent>
+            </Card>
           </div>
           <div id="machine-repair" data-section>
-              <MachineRepairForm />
+              <Card>
+                <CardHeader>
+                    <CardTitle>Permintaan Perbaikan Mesin</CardTitle>
+                    <CardDescription>Laporkan masalah pada mesin produksi.</CardDescription>
+                </CardHeader>
+                 <CardContent>
+                    <Button asChild className='w-full'>
+                        <Link href="/produksi/request-repair">
+                           <Wrench className="mr-2 h-4 w-4" /> Buat Tiket
+                        </Link>
+                    </Button>
+                </CardContent>
+            </Card>
           </div>
-          <div id="funding-request" data-section>
-              <FundingRequestForm />
-          </div>
+           <div id="funding-request" data-section>
+                 <Card>
+                    <CardHeader>
+                        <CardTitle>Ajukan Dana</CardTitle>
+                        <CardDescription>Kirim permintaan dana ke divisi Keuangan.</CardDescription>
+                    </CardHeader>
+                    <CardContent>
+                        <Button asChild className="w-full">
+                           <Link href="/produksi/funding-request">Ajukan Permintaan Dana</Link>
+                        </Button>
+                    </CardContent>
+                </Card>
+            </div>
         </div>
       </div>
     </DashboardLayout>

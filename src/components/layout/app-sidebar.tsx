@@ -24,6 +24,16 @@ import {
   PackageSearch,
   Landmark,
   MonitorSmartphone,
+  PieChart,
+  UserCog,
+  Wrench,
+  FileSignature,
+  DollarSign,
+  TicketPercent,
+  CreditCard,
+  Container,
+  History,
+  Factory
 } from 'lucide-react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
@@ -55,184 +65,195 @@ import {
 import { cn } from '@/lib/utils';
 import { useSidebar } from './dashboard-layout';
 
-type NavItem = {
+type NavSubItem = {
   href: string;
+  label: string;
+  icon: React.ElementType;
+};
+
+type NavItem = {
+  href?: string;
   icon: React.ElementType;
   label: string;
-  subItems?: {
-    href: string;
-    label: string;
-  }[];
+  subItems?: NavSubItem[];
 };
 
 const navItems: Record<string, NavItem[]> = {
   'Master Admin': [
+    { href: '/dashboard', icon: LayoutDashboard, label: 'Dashboard' },
     { 
-      href: '/dashboard', 
-      icon: LayoutDashboard, 
-      label: 'Dashboard',
-      subItems: [
-        { href: '#overview-stats', label: 'Overview' },
-        { href: '#order-approval', label: 'Order Approval' },
-        { href: '#production-report', label: 'Production Report' },
-        { href: '#recent-activity', label: 'Recent Activity' },
-        { href: '#user-management', label: 'User Management' },
-      ]
-    },
-    { 
-      href: '/produksi', 
-      icon: Boxes, 
+      icon: Factory, 
       label: 'Produksi',
       subItems: [
-        { href: '#production-monitoring', label: 'Monitoring' },
-        { href: '#production-plan', label: 'Production Plan' },
-        { href: '#supplier-list', label: 'Suppliers' },
-        { href: '#production-output', label: 'Record Output' },
-        { href: '#material-purchase', label: 'Record Purchase' },
-        { href: '#machine-repair', label: 'Machine Repair' },
-        { href: '#funding-request', label: 'Funding Request' },
+        { href: '/produksi', label: 'Dashboard Produksi', icon: PieChart },
+        { href: '/produksi/monitoring', label: 'Monitoring', icon: Boxes },
+        { href: '/produksi/suppliers', label: 'Suppliers', icon: Users },
+        { href: '/produksi/request-repair', label: 'Perbaikan Mesin', icon: Wrench },
+        { href: '/produksi/reports', label: 'Laporan', icon: FileText },
       ]
     },
-    { href: '/logistik', icon: Truck, label: 'Logistik', subItems: [
-        { href: '#delivery-list', label: 'Delivery List' },
-        { href: '#funding-request', label: 'Funding Request' },
-        { href: '#production-report', label: 'Production Report' },
-    ] },
-    { href: '/bisdev', icon: LineChart, label: 'Bisdev', subItems: [
-        { href: '#add-outlet', label: 'Add Outlet' },
-        { href: '#sales-analysis', label: 'Sales Analysis' },
-        { href: '#data-analysis', label: 'Data Analysis' },
-        { href: '#franchise-outlets', label: 'Franchise Outlets' },
-        { href: '#partner-pipeline', label: 'Partner Pipeline' },
-        { href: '#outlet-rewards', label: 'Outlet Rewards' },
-        { href: '#market-survey', label: 'Market Survey' },
-        { href: '#funding-request', label: 'Funding Request' },
-        { href: '#production-report', label: 'Production Report' },
-    ] },
-    { href: '/admin-penjualan', icon: ShoppingCart, label: 'Admin Penjualan', subItems: [
-        { href: '#pre-order', label: 'Pre-Order Form' },
-        { href: '#document-printing', label: 'Print Documents' },
-        { href: '#funding-request', label: 'Funding Request' },
-        { href: '#production-report', label: 'Production Report' },
-        { href: '#order-history', label: 'Order History' },
-    ] },
-    { href: '/finance', icon: Landmark, label: 'Finance', subItems: [
-        { href: '#funding-requests', label: 'Funding Requests' }
-    ] },
-     { href: '/it', icon: MonitorSmartphone, label: 'IT (POS)' },
+    { 
+      icon: Truck, 
+      label: 'Logistik', 
+      subItems: [
+        { href: '/logistik', label: 'Dashboard Logistik', icon: PieChart },
+        { href: '/logistik/deliveries', label: 'Pengiriman', icon: Truck },
+      ] 
+    },
+    { 
+      icon: LineChart, 
+      label: 'Bisdev', 
+      subItems: [
+        { href: '/bisdev', label: 'Dashboard Bisdev', icon: PieChart },
+        { href: '/bisdev/outlets', label: 'Manajemen Outlet', icon: Building },
+        { href: '/bisdev/pipeline', label: 'Partner Pipeline', icon: UserPlus },
+        { href: '/bisdev/surveys', label: 'Survei Pasar', icon: FileSearch },
+      ] 
+    },
+    { 
+      icon: ShoppingCart, 
+      label: 'Admin Penjualan', 
+      subItems: [
+        { href: '/admin-penjualan', label: 'Dashboard Penjualan', icon: PieChart },
+        { href: '/admin-penjualan/pre-order/new', label: 'Buat Pre-Order', icon: FileSignature },
+        { href: '/admin-penjualan/orders', label: 'Riwayat Order', icon: History },
+      ]
+    },
+    { 
+      icon: Landmark, 
+      label: 'Finance', 
+      subItems: [
+        { href: '/finance', label: 'Dashboard Finance', icon: PieChart },
+        { href: '/finance/funding-requests', label: 'Permintaan Dana', icon: DollarSign },
+        { href: '/finance/transactions', label: 'Riwayat Transaksi', icon: History },
+        { href: '/finance/budgeting', label: 'Anggaran', icon: Container },
+      ] 
+    },
+    { 
+      icon: MonitorSmartphone, 
+      label: 'IT (POS)',
+      subItems: [
+        { href: '/it', label: 'Dashboard IT', icon: PieChart },
+        { href: '/it/menu', label: 'Manajemen Menu', icon: ClipboardList },
+        { href: '/it/employees', label: 'Karyawan POS', icon: Users },
+        { href: '/it/vouchers', label: 'Voucher', icon: TicketPercent },
+        { href: '/it/payments', label: 'Metode Pembayaran', icon: CreditCard },
+      ]
+    },
     { href: '/inventory', icon: BrainCircuit, label: 'Inventory AI' },
-    { href: '/warehouse', icon: Warehouse, label: 'Warehouse', subItems: [
-        { href: '#inventory-status', label: 'Inventory Status' },
-        { href: '#upcoming-openings', label: 'Upcoming Openings' },
-        { href: '#funding-request', label: 'Funding Request' },
-        { href: '#production-report', label: 'Production Report' },
-    ] },
-    { href: '/quality-control', icon: ShieldCheck, label: 'Quality Control', subItems: [
-        { href: '#product-inspection', label: 'Product Inspection' },
-        { href: '#funding-request', label: 'Funding Request' },
-        { href: '#production-report', label: 'Production Report' },
-    ] },
-    { href: '/trainer', icon: BookUser, label: 'Trainer', subItems: [
-        { href: '#upcoming-trainings', label: 'Upcoming Trainings' },
-        { href: '#funding-request', label: 'Funding Request' },
-        { href: '#production-report', label: 'Production Report' },
-        { href: '#existing-outlets', label: 'Existing Outlets' },
-    ] },
+    { 
+      icon: Warehouse, 
+      label: 'Warehouse', 
+      subItems: [
+        { href: '/warehouse', label: 'Dashboard Gudang', icon: PieChart },
+        { href: '/warehouse/inventory', label: 'Status Inventaris', icon: PackageSearch },
+        { href: '/warehouse/openings', label: 'Jadwal Outlet Baru', icon: Calendar },
+      ] 
+    },
+    { 
+      icon: ShieldCheck, 
+      label: 'Quality Control',
+       subItems: [
+        { href: '/quality-control', label: 'Dashboard QC', icon: PieChart },
+        { href: '/quality-control/inspections', label: 'Inspeksi Produk', icon: PackageSearch },
+      ]
+    },
+    { 
+      icon: BookUser, 
+      label: 'Trainer',
+      subItems: [
+        { href: '/trainer', label: 'Dashboard Trainer', icon: PieChart },
+        { href: '/trainer/trainings', label: 'Jadwal Training', icon: Calendar },
+        { href: '/trainer/outlets', label: 'Data Outlet', icon: Building },
+      ]
+    },
   ],
   Produksi: [
-    { 
-      href: '/produksi', 
-      icon: Boxes, 
-      label: 'Produksi',
-      subItems: [
-        { href: '#production-monitoring', label: 'Monitoring' },
-        { href: '#production-plan', label: 'Production Plan' },
-        { href: '#supplier-list', label: 'Suppliers' },
-        { href: '#production-output', label: 'Record Output' },
-        { href: '#material-purchase', label: 'Record Purchase' },
-        { href: '#machine-repair', label: 'Machine Repair' },
-        { href: '#funding-request', label: 'Funding Request' },
-      ]
-    },
+    { href: '/produksi', label: 'Dashboard', icon: PieChart },
+    { href: '/produksi/monitoring', label: 'Monitoring', icon: Boxes },
+    { href: '/produksi/suppliers', label: 'Suppliers', icon: Users },
+    { href: '/produksi/request-repair', label: 'Perbaikan Mesin', icon: Wrench },
+    { href: '/produksi/reports', label: 'Laporan', icon: FileText },
     { href: '/inventory', icon: BrainCircuit, label: 'Inventory AI' },
+    { href: '/produksi/funding-request', label: 'Ajukan Dana', icon: DollarSign },
   ],
   Logistik: [
-    { href: '/logistik', icon: Truck, label: 'Logistik', subItems: [
-        { href: '#delivery-list', label: 'Delivery List' },
-        { href: '#funding-request', label: 'Funding Request' },
-        { href: '#production-report', label: 'Production Report' },
-    ] },
+    { href: '/logistik', label: 'Dashboard', icon: PieChart },
+    { href: '/logistik/deliveries', label: 'Pengiriman', icon: Truck },
     { href: '/inventory', icon: BrainCircuit, label: 'Inventory AI' },
+    { href: '/logistik/funding-request', label: 'Ajukan Dana', icon: DollarSign },
   ],
   Bisdev: [
-    { href: '/bisdev', icon: LineChart, label: 'Bisdev', subItems: [
-        { href: '#add-outlet', label: 'Add Outlet' },
-        { href: '#sales-analysis', label: 'Sales Analysis' },
-        { href: '#data-analysis', label: 'Data Analysis' },
-        { href: '#franchise-outlets', label: 'Franchise Outlets' },
-        { href: '#partner-pipeline', label: 'Partner Pipeline' },
-        { href: '#outlet-rewards', label: 'Outlet Rewards' },
-        { href: '#market-survey', label: 'Market Survey' },
-        { href: '#funding-request', label: 'Funding Request' },
-        { href: '#production-report', label: 'Production Report' },
-    ] },
+    { href: '/bisdev', label: 'Dashboard', icon: PieChart },
+    { href: '/bisdev/outlets', label: 'Manajemen Outlet', icon: Building },
+    { href: '/bisdev/pipeline', label: 'Partner Pipeline', icon: UserPlus },
+    { href: '/bisdev/surveys', label: 'Survei Pasar', icon: FileSearch },
+    { href: '/bisdev/funding-request', label: 'Ajukan Dana', icon: DollarSign },
   ],
   'Admin Penjualan': [
-      { href: '/admin-penjualan', icon: ShoppingCart, label: 'Manajemen Order', subItems: [
-        { href: '#pre-order', label: 'Pre-Order Form' },
-        { href: '#document-printing', label: 'Print Documents' },
-        { href: '#funding-request', label: 'Funding Request' },
-        { href: '#production-report', label: 'Production Report' },
-        { href: '#order-history', label: 'Order History' },
-    ] },
+    { href: '/admin-penjualan', label: 'Dashboard', icon: PieChart },
+    { href: '/admin-penjualan/pre-order/new', label: 'Buat Pre-Order', icon: FileSignature },
+    { href: '/admin-penjualan/orders', label: 'Riwayat Order', icon: History },
+    { href: '/admin-penjualan/funding-request', label: 'Ajukan Dana', icon: DollarSign },
   ],
   Finance: [
-    { href: '/finance', icon: Landmark, label: 'Finance Dashboard', subItems: [
-        { href: '#funding-requests', label: 'Funding Requests' }
-    ] },
+    { href: '/finance', label: 'Dashboard', icon: PieChart },
+    { href: '/finance/funding-requests', label: 'Permintaan Dana', icon: DollarSign },
+    { href: '/finance/transactions', label: 'Riwayat Transaksi', icon: History },
+    { href: '/finance/budgeting', label: 'Anggaran', icon: Container },
   ],
   IT: [
-    { href: '/it', icon: MonitorSmartphone, label: 'POS Management', subItems: [
-        { href: '#menu-management', label: 'Menu Management' },
-        { href: '#employee-management', label: 'Employee Management' },
-        { href: '#voucher-management', label: 'Voucher Management' },
-        { href: '#payment-management', label: 'Payment Methods' },
-    ] },
+    { href: '/it', label: 'Dashboard', icon: PieChart },
+    { href: '/it/menu', label: 'Manajemen Menu', icon: ClipboardList },
+    { href: '/it/employees', label: 'Karyawan POS', icon: Users },
+    { href: '/it/vouchers', label: 'Voucher', icon: TicketPercent },
+    { href: '/it/payments', label: 'Metode Pembayaran', icon: CreditCard },
   ],
   Warehouse: [
-      { href: '/warehouse', icon: Warehouse, label: 'Warehouse', subItems: [
-        { href: '#inventory-status', label: 'Inventory Status' },
-        { href: '#upcoming-openings', label: 'Upcoming Openings' },
-        { href: '#funding-request', label: 'Funding Request' },
-        { href: '#production-report', label: 'Production Report' },
-    ] },
+    { href: '/warehouse', label: 'Dashboard', icon: PieChart },
+    { href: '/warehouse/inventory', label: 'Status Inventaris', icon: PackageSearch },
+    { href: '/warehouse/openings', label: 'Jadwal Outlet Baru', icon: Calendar },
+    { href: '/warehouse/funding-request', label: 'Ajukan Dana', icon: DollarSign },
   ],
   'Quality Control': [
-      { href: '/quality-control', icon: ShieldCheck, label: 'Quality Control', subItems: [
-        { href: '#product-inspection', label: 'Product Inspection' },
-        { href: '#funding-request', label: 'Funding Request' },
-        { href: '#production-report', label: 'Production Report' },
-    ] },
+    { href: '/quality-control', label: 'Dashboard', icon: PieChart },
+    { href: '/quality-control/inspections', label: 'Inspeksi Produk', icon: PackageSearch },
+    { href: '/quality-control/funding-request', label: 'Ajukan Dana', icon: DollarSign },
   ],
   Trainer: [
-      { href: '/trainer', icon: BookUser, label: 'Training Schedule', subItems: [
-        { href: '#upcoming-trainings', label: 'Upcoming Trainings' },
-        { href: '#funding-request', label: 'Funding Request' },
-        { href: '#production-report', label: 'Production Report' },
-        { href: '#existing-outlets', label: 'Existing Outlets' },
-    ] },
+    { href: '/trainer', label: 'Dashboard', icon: PieChart },
+    { href: '/trainer/trainings', label: 'Jadwal Training', icon: Calendar },
+    { href: '/trainer/outlets', label: 'Data Outlet', icon: Building },
+    { href: '/trainer/funding-request', label: 'Ajukan Dana', icon: DollarSign },
   ]
 };
 
 export function AppSidebar() {
   const { user, logout } = useAuth();
   const pathname = usePathname();
-  const { activeSection } = useSidebar();
-  const [open, setOpen] = React.useState({ settings: false });
+  const [openItems, setOpenItems] = React.useState<Record<string, boolean>>({});
+
+  React.useEffect(() => {
+    if (user && navItems[user.role]) {
+      const newOpenItems: Record<string, boolean> = {};
+      navItems[user.role].forEach(item => {
+        if (item.subItems && item.subItems.some(sub => pathname.startsWith(sub.href))) {
+          newOpenItems[item.label] = true;
+        } else if (item.href && pathname.startsWith(item.href) && item.subItems) {
+           newOpenItems[item.label] = true;
+        }
+      });
+      setOpenItems(newOpenItems);
+    }
+  }, [pathname, user]);
 
   if (!user) return null;
 
   const userNavItems = navItems[user.role] || [];
+  
+  const toggleItem = (label: string) => {
+    setOpenItems(prev => ({...prev, [label]: !prev[label]}));
+  }
 
   return (
     <>
@@ -250,7 +271,44 @@ export function AppSidebar() {
       <SidebarContent>
         <SidebarMenu>
           {userNavItems.map((item) => {
-            const isPageActive = pathname === item.href;
+            const isPageActive = item.href === pathname;
+            const isParentActive = item.subItems?.some(sub => pathname.startsWith(sub.href));
+            const isOpen = openItems[item.label] || isParentActive;
+
+            if (item.subItems) {
+              return (
+                <SidebarMenuItem key={item.label}>
+                  <SidebarMenuButton
+                    icon={<item.icon />}
+                    onClick={() => toggleItem(item.label)}
+                    data-state={isOpen ? 'open' : 'closed'}
+                    isActive={isParentActive}
+                    tooltip={item.label}
+                  >
+                    {item.label}
+                    <ChevronDown className="ml-auto size-4 transition-transform group-data-[collapsible=icon]:hidden" />
+                  </SidebarMenuButton>
+                  {isOpen && (
+                    <SidebarMenuSub>
+                      {item.subItems.map(subItem => (
+                        <SidebarMenuSubItem key={subItem.href}>
+                           <SidebarMenuSubButton 
+                              asChild
+                              isActive={pathname === subItem.href}
+                              icon={<subItem.icon />}
+                            >
+                             <Link href={subItem.href}>
+                               {subItem.label}
+                             </Link>
+                           </SidebarMenuSubButton>
+                        </SidebarMenuSubItem>
+                      ))}
+                    </SidebarMenuSub>
+                  )}
+                </SidebarMenuItem>
+              )
+            }
+
             return (
               <SidebarMenuItem key={item.href}>
                 <SidebarMenuButton
@@ -259,59 +317,45 @@ export function AppSidebar() {
                   icon={<item.icon />}
                   tooltip={item.label}
                 >
-                  <Link href={item.href}>
+                  <Link href={item.href!}>
                     {item.label}
                   </Link>
                 </SidebarMenuButton>
-                {isPageActive && item.subItems && (
-                  <SidebarMenuSub>
-                    {item.subItems.map(subItem => (
-                      <SidebarMenuSubItem key={subItem.href}>
-                         <SidebarMenuSubButton 
-                            asChild
-                            isActive={activeSection === subItem.href.substring(1)}
-                          >
-                           <Link href={subItem.href}>
-                             {subItem.label}
-                           </Link>
-                         </SidebarMenuSubButton>
-                      </SidebarMenuSubItem>
-                    ))}
-                  </SidebarMenuSub>
-                )}
               </SidebarMenuItem>
             )
           })}
 
           {user.role === 'Master Admin' && (
-            <SidebarMenuItem>
-              <SidebarMenuButton
-                icon={<Settings />}
-                onClick={() => setOpen((p) => ({ ...p, settings: !p.settings }))}
-                data-state={open.settings ? 'open' : 'closed'}
-                isActive={pathname.startsWith('/settings')}
-              >
-                Settings
-                <ChevronDown className="ml-auto size-4 transition-transform group-data-[collapsible=icon]:hidden" />
-              </SidebarMenuButton>
-              {(open.settings || pathname.startsWith('/settings')) && (
-                <SidebarMenuSub>
-                  <SidebarMenuSubItem>
-                    <SidebarMenuSubButton asChild icon={<Users />} isActive={pathname.startsWith('/settings/permissions')}>
-                        <Link href="/settings/permissions">
-                            Permissions
-                        </Link>
-                    </SidebarMenuSubButton>
-                  </SidebarMenuSubItem>
-                  <SidebarMenuSubItem>
-                    <SidebarMenuSubButton asChild icon={<Bell />} isActive={pathname === '/notifications'}>
-                        <Link href="/notifications">
-                            Notifications
-                        </Link>
-                    </SidebarMenuSubButton>
-                  </SidebarMenuSubItem>
-                </SidebarMenuSub>
-              )}
+             <SidebarMenuItem>
+                <SidebarMenuButton
+                    icon={<Settings />}
+                    onClick={() => toggleItem('settings')}
+                    data-state={openItems['settings'] ? 'open' : 'closed'}
+                    isActive={pathname.startsWith('/settings')}
+                    tooltip="Settings"
+                >
+                    Settings
+                    <ChevronDown className="ml-auto size-4 transition-transform group-data-[collapsible=icon]:hidden" />
+                </SidebarMenuButton>
+                {(openItems['settings'] || pathname.startsWith('/settings')) && (
+                    <SidebarMenuSub>
+                        <SidebarMenuSubItem>
+                            <SidebarMenuSubButton asChild icon={<UserCog />} isActive={pathname.startsWith('/settings/permissions')}>
+                                <Link href="/settings/permissions">Permissions</Link>
+                            </SidebarMenuSubButton>
+                        </SidebarMenuSubItem>
+                        <SidebarMenuSubItem>
+                            <SidebarMenuSubButton asChild icon={<Users />} isActive={pathname.startsWith('/settings/users')}>
+                                <Link href="/settings/users">Users</Link>
+                            </SidebarMenuSubButton>
+                        </SidebarMenuSubItem>
+                        <SidebarMenuSubItem>
+                            <SidebarMenuSubButton asChild icon={<Bell />} isActive={pathname === '/notifications'}>
+                                <Link href="/notifications">Notifications</Link>
+                            </SidebarMenuSubButton>
+                        </SidebarMenuSubItem>
+                    </SidebarMenuSub>
+                )}
             </SidebarMenuItem>
           )}
         </SidebarMenu>
