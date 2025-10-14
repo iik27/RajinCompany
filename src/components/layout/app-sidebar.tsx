@@ -136,6 +136,7 @@ const navItems: Record<string, NavItem[]> = {
       label: 'IT (POS)',
       subItems: [
         { href: '/it', label: 'Dashboard IT', icon: PieChart },
+        { href: '/it/outlets', label: 'Manajemen Outlet', icon: Building },
         { href: '/it/menu', label: 'Manajemen Menu', icon: ClipboardList },
         { href: '/it/employees', label: 'Karyawan POS', icon: Users },
         { href: '/it/vouchers', label: 'Voucher', icon: TicketPercent },
@@ -206,6 +207,7 @@ const navItems: Record<string, NavItem[]> = {
   ],
   IT: [
     { href: '/it', label: 'Dashboard', icon: PieChart },
+    { href: '/it/outlets', label: 'Manajemen Outlet', icon: Building },
     { href: '/it/menu', label: 'Manajemen Menu', icon: ClipboardList },
     { href: '/it/employees', label: 'Karyawan POS', icon: Users },
     { href: '/it/vouchers', label: 'Voucher', icon: TicketPercent },

@@ -7,7 +7,7 @@ import PosPaymentManagement from '@/components/it/pos-payment-management';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import Link from 'next/link';
-import { ArrowRight } from 'lucide-react';
+import { ArrowRight, Building } from 'lucide-react';
 
 
 export default function ITPage() {
@@ -33,6 +33,24 @@ export default function ITPage() {
           </Card>
         </div>
         <div className="space-y-8">
+           <div id="outlet-management" data-section>
+             <Card>
+                <CardHeader className="flex-row items-center justify-between">
+                    <div>
+                        <CardTitle>Manajemen Outlet</CardTitle>
+                        <CardDescription>Kelola koneksi outlet ke sistem POS.</CardDescription>
+                    </div>
+                     <Button asChild size="sm" variant="outline">
+                        <Link href="/it/outlets">
+                           <Building className="mr-2 h-4 w-4" /> Kelola
+                        </Link>
+                    </Button>
+                </CardHeader>
+                <CardContent>
+                    <p className="text-sm text-muted-foreground">Tambah atau edit outlet yang terhubung ke sistem kasir pusat.</p>
+                </CardContent>
+            </Card>
+          </div>
           <div id="employee-management" data-section>
              <Card>
                 <CardHeader className="flex-row items-center justify-between">
