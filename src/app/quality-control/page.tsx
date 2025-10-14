@@ -1,31 +1,61 @@
+
+'use client'
+
 import { DashboardLayout } from '@/components/layout/dashboard-layout';
 import { Card, CardHeader, CardTitle, CardDescription, CardContent } from '@/components/ui/card';
 import ProductionReport from '@/components/produksi/production-report';
-import { Separator } from '@/components/ui/separator';
-import FundingRequestForm from '@/components/shared/funding-request-form';
+import { Button } from '@/components/ui/button';
+import Link from 'next/link';
+import { ArrowRight, PackageSearch } from 'lucide-react';
 
 export default function QualityControlPage() {
   return (
     <DashboardLayout pageTitle="Quality Control Dashboard">
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
+      <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 items-start">
         <div id="product-inspection" data-section className="lg:col-span-2">
           <Card>
-            <CardHeader>
-              <CardTitle>Product Inspection</CardTitle>
-              <CardDescription>Recent quality control checks.</CardDescription>
+            <CardHeader className='flex-row items-center justify-between'>
+              <div>
+                <CardTitle>Inspeksi Produk</CardTitle>
+                <CardDescription>Lakukan pengecekan kualitas pada batch produksi.</CardDescription>
+              </div>
+              <Button asChild variant='outline' size='sm'>
+                <Link href="/quality-control/inspections">
+                  <PackageSearch className="mr-2 h-4 w-4" />
+                  Mulai Inspeksi
+                </Link>
+              </Button>
             </CardHeader>
             <CardContent>
-              <p>Quality control inspection details will be displayed here.</p>
-              {/* Placeholder for a more detailed inspection list/table */}
+              <ProductionReport />
             </CardContent>
           </Card>
         </div>
         <div className="space-y-8">
             <div id="funding-request" data-section>
-                <FundingRequestForm />
+                <Card>
+                    <CardHeader>
+                        <CardTitle>Ajukan Dana</CardTitle>
+                        <CardDescription>Kirim permintaan dana ke divisi Keuangan.</CardDescription>
+                    </CardHeader>
+                    <CardContent>
+                        <p className="text-sm text-muted-foreground mb-4">Butuh dana untuk operasional QC? Ajukan di halaman khusus.</p>
+                        <Button asChild>
+                           <Link href="/quality-control/funding-request">Ajukan Permintaan Dana</Link>
+                        </Button>
+                    </CardContent>
+                </Card>
             </div>
             <div id="production-report" data-section className="overflow-hidden">
-              <ProductionReport />
+                <Card>
+                    <CardHeader>
+                        <CardTitle>Laporan Produksi</CardTitle>
+                        <CardDescription>Lihat catatan produksi & pembelian.</CardDescription>
+                    </CardHeader>
+                    <CardContent>
+                      <ProductionReport />
+                    </CardContent>
+                </Card>
             </div>
         </div>
       </div>
