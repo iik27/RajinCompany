@@ -5,11 +5,11 @@ import { FileDown } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 
 const reports = [
-    { id: 'PROD-001', item: 'Roti Coklat (+ Keju)', quantity: 150, date: '2023-10-26', status: 'Completed' },
-    { id: 'PUR-005', item: 'Tepung Terigu', quantity: 100, date: '2023-10-25', status: 'Purchased' },
-    { id: 'PROD-002', item: 'Ice Cream Vanilla', quantity: 200, date: '2023-10-24', status: 'Completed' },
-    { id: 'PUR-006', item: 'Gula Pasir', quantity: 50, date: '2023-10-23', status: 'Purchased' },
-    { id: 'PROD-003', item: 'Roti Original', quantity: 500, date: '2023-10-22', status: 'Completed' },
+    { id: 'PROD-001', item: 'Roti Coklat (+ Keju)', quantity: 150, date: '2023-10-26', status: 'Completed', updatedBy: 'Produksi User', updatedAt: '2023-10-26 10:00' },
+    { id: 'PUR-005', item: 'Tepung Terigu', quantity: 100, date: '2023-10-25', status: 'Purchased', updatedBy: 'Admin User', updatedAt: '2023-10-25 15:00' },
+    { id: 'PROD-002', item: 'Ice Cream Vanilla', quantity: 200, date: '2023-10-24', status: 'Completed', updatedBy: 'Produksi User', updatedAt: '2023-10-24 11:30' },
+    { id: 'PUR-006', item: 'Gula Pasir', quantity: 50, date: '2023-10-23', status: 'Purchased', updatedBy: 'Admin User', updatedAt: '2023-10-23 09:15' },
+    { id: 'PROD-003', item: 'Roti Original', quantity: 500, date: '2023-10-22', status: 'Completed', updatedBy: 'Produksi User', updatedAt: '2023-10-22 14:00' },
 ];
 
 export default function ProductionReport() {
@@ -32,7 +32,7 @@ export default function ProductionReport() {
                             <TableHead>ID</TableHead>
                             <TableHead>Item</TableHead>
                             <TableHead>Quantity</TableHead>
-                            <TableHead>Date</TableHead>
+                            <TableHead>Last Update</TableHead>
                             <TableHead className="text-right">Status</TableHead>
                         </TableRow>
                     </TableHeader>
@@ -42,7 +42,10 @@ export default function ProductionReport() {
                                 <TableCell className="font-medium">{report.id}</TableCell>
                                 <TableCell>{report.item}</TableCell>
                                 <TableCell>{report.quantity}</TableCell>
-                                <TableCell>{report.date}</TableCell>
+                                <TableCell>
+                                    <div>{report.updatedAt}</div>
+                                    <div className="text-xs text-muted-foreground">by {report.updatedBy}</div>
+                                </TableCell>
                                 <TableCell className="text-right">
                                     <Badge variant={report.status === 'Completed' ? 'default' : 'secondary'}>
                                         {report.status}
@@ -56,3 +59,5 @@ export default function ProductionReport() {
         </Card>
     )
 }
+
+    

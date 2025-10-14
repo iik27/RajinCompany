@@ -6,11 +6,11 @@ import { MoreHorizontal, PlusCircle, FileText } from 'lucide-react';
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuLabel, DropdownMenuTrigger } from '@/components/ui/dropdown-menu';
 
 const deliveries = [
-    { id: '#8291', customer: 'Cafe Bahagia', date: '2023-10-26', status: 'In Transit' },
-    { id: '#8290', customer: 'Kopi Kenangan', date: '2023-10-25', status: 'Delivered' },
-    { id: '#8289', customer: 'Supermarket Sejahtera', date: '2023-10-25', status: 'Preparing' },
-    { id: '#8288', customer: 'Warung Pojok', date: '2023-10-24', status: 'Delivered' },
-    { id: '#8287', customer: 'Toko Roti Enak', date: '2023-10-23', status: 'Canceled' },
+    { id: '#8291', customer: 'Cafe Bahagia', date: '2023-10-26', status: 'In Transit', updatedBy: 'Logistik User', updatedAt: '2023-10-26 14:30' },
+    { id: '#8290', customer: 'Kopi Kenangan', date: '2023-10-25', status: 'Delivered', updatedBy: 'Logistik User', updatedAt: '2023-10-25 18:00' },
+    { id: '#8289', customer: 'Supermarket Sejahtera', date: '2023-10-25', status: 'Preparing', updatedBy: 'Admin Penjualan', updatedAt: '2023-10-25 09:00' },
+    { id: '#8288', customer: 'Warung Pojok', date: '2023-10-24', status: 'Delivered', updatedBy: 'Logistik User', updatedAt: '2023-10-24 16:45' },
+    { id: '#8287', customer: 'Toko Roti Enak', date: '2023-10-23', status: 'Canceled', updatedBy: 'Master Admin', updatedAt: '2023-10-23 11:00' },
 ];
 
 export default function DeliveryList() {
@@ -42,7 +42,7 @@ export default function DeliveryList() {
                         <TableRow>
                             <TableHead>Order ID</TableHead>
                             <TableHead>Customer</TableHead>
-                            <TableHead>Date</TableHead>
+                            <TableHead>Last Update</TableHead>
                             <TableHead>Status</TableHead>
                             <TableHead><span className="sr-only">Actions</span></TableHead>
                         </TableRow>
@@ -52,7 +52,10 @@ export default function DeliveryList() {
                             <TableRow key={delivery.id}>
                                 <TableCell className="font-medium">{delivery.id}</TableCell>
                                 <TableCell>{delivery.customer}</TableCell>
-                                <TableCell>{delivery.date}</TableCell>
+                                <TableCell>
+                                    <div>{delivery.updatedAt}</div>
+                                    <div className="text-xs text-muted-foreground">by {delivery.updatedBy}</div>
+                                </TableCell>
                                 <TableCell>
                                     <Badge variant={getStatusVariant(delivery.status)}>
                                         {delivery.status}
@@ -84,3 +87,5 @@ export default function DeliveryList() {
         </Card>
     )
 }
+
+    

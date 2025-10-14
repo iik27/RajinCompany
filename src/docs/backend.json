@@ -1,0 +1,573 @@
+{
+  "entities": {
+    "User": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "User",
+      "type": "object",
+      "description": "Represents a user in the Rajin Company system.",
+      "properties": {
+        "name": {
+          "type": "string",
+          "description": "The user's full name."
+        },
+        "role": {
+          "type": "string",
+          "description": "The user's assigned role."
+        },
+        "avatar": {
+          "type": "string",
+          "description": "URL to the user's avatar image."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Timestamp when the user was created."
+        },
+        "createdBy": {
+          "type": "string",
+          "description": "User who created this user."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Timestamp when the user was last updated."
+        },
+        "updatedBy": {
+          "type": "string",
+          "description": "User who last updated this user."
+        }
+      },
+      "required": [
+        "name",
+        "role",
+        "avatar"
+      ]
+    },
+    "Role": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "Role",
+      "type": "object",
+      "description": "Represents a user role (e.g., Master Admin, Produksi, Logistik, Bisdev).",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the Role entity."
+        },
+        "name": {
+          "type": "string",
+          "description": "The name of the role (e.g., Master Admin)."
+        },
+        "description": {
+          "type": "string",
+          "description": "A description of the role."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Timestamp when the role was created."
+        },
+        "createdBy": {
+          "type": "string",
+          "description": "User who created this role."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Timestamp when the role was last updated."
+        },
+        "updatedBy": {
+          "type": "string",
+          "description": "User who last updated this role."
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "description"
+      ]
+    },
+    "RawMaterialPurchase": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "RawMaterialPurchase",
+      "type": "object",
+      "description": "Represents a purchase of raw materials.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the RawMaterialPurchase entity."
+        },
+        "materialId": {
+          "type": "string",
+          "description": "Reference to RawMaterial. (Relationship: RawMaterial 1:N RawMaterialPurchase)"
+        },
+        "purchaseDate": {
+          "type": "string",
+          "description": "The date of the purchase.",
+          "format": "date-time"
+        },
+        "quantity": {
+          "type": "number",
+          "description": "The quantity of raw material purchased."
+        },
+        "supplierId": {
+          "type": "string",
+          "description": "Reference to Supplier. (Relationship: Supplier 1:N RawMaterialPurchase)"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Timestamp when the purchase was created."
+        },
+        "createdBy": {
+          "type": "string",
+          "description": "User who created this purchase."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Timestamp when the purchase was last updated."
+        },
+        "updatedBy": {
+          "type": "string",
+          "description": "User who last updated this purchase."
+        }
+      },
+      "required": [
+        "id",
+        "materialId",
+        "purchaseDate",
+        "quantity",
+        "supplierId"
+      ]
+    },
+    "RawMaterial": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "RawMaterial",
+      "type": "object",
+      "description": "Represents a raw material used in production.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the RawMaterial entity."
+        },
+        "name": {
+          "type": "string",
+          "description": "The name of the raw material."
+        },
+        "description": {
+          "type": "string",
+          "description": "A description of the raw material."
+        },
+        "expirationDate": {
+          "type": "string",
+          "description": "The expiration date of the raw material.",
+          "format": "date-time"
+        },
+        "unitOfMeasure": {
+          "type": "string",
+          "description": "The unit of measure for the raw material (e.g., kg, liter)."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Timestamp when the material was created."
+        },
+        "createdBy": {
+          "type": "string",
+          "description": "User who created this material."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Timestamp when the material was last updated."
+        },
+        "updatedBy": {
+          "type": "string",
+          "description": "User who last updated this material."
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "description",
+        "unitOfMeasure"
+      ]
+    },
+    "ProductionOutput": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "ProductionOutput",
+      "type": "object",
+      "description": "Represents the output of a production process.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the ProductionOutput entity."
+        },
+        "productId": {
+          "type": "string",
+          "description": "Reference to Product. (Relationship: Product 1:N ProductionOutput)"
+        },
+        "productionDate": {
+          "type": "string",
+          "description": "The date of production.",
+          "format": "date-time"
+        },
+        "quantity": {
+          "type": "number",
+          "description": "The quantity of product produced."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Timestamp when the output was recorded."
+        },
+        "createdBy": {
+          "type": "string",
+          "description": "User who recorded this output."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Timestamp when the output was last updated."
+        },
+        "updatedBy": {
+          "type": "string",
+          "description": "User who last updated this output."
+        }
+      },
+      "required": [
+        "id",
+        "productId",
+        "productionDate",
+        "quantity"
+      ]
+    },
+    "Product": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "Product",
+      "type": "object",
+      "description": "Represents a finished product.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the Product entity."
+        },
+        "name": {
+          "type": "string",
+          "description": "The name of the product."
+        },
+        "description": {
+          "type": "string",
+          "description": "A description of the product."
+        },
+        "unitPrice": {
+          "type": "number",
+          "description": "The unit price of the product."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Timestamp when the product was created."
+        },
+        "createdBy": {
+          "type": "string",
+          "description": "User who created this product."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Timestamp when the product was last updated."
+        },
+        "updatedBy": {
+          "type": "string",
+          "description": "User who last updated this product."
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "description",
+        "unitPrice"
+      ]
+    },
+    "Delivery": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "Delivery",
+      "type": "object",
+      "description": "Represents a delivery of products to a customer.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the Delivery entity."
+        },
+        "customerId": {
+          "type": "string",
+          "description": "Reference to Customer. (Relationship: Customer 1:N Delivery)"
+        },
+        "deliveryDate": {
+          "type": "string",
+          "description": "The date of the delivery.",
+          "format": "date-time"
+        },
+        "status": {
+          "type": "string",
+          "description": "The status of the delivery (e.g., Shipped, Delivered)."
+        },
+        "productId": {
+          "type": "string",
+          "description": "Reference to Product. (Relationship: Product 1:N Delivery)"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Timestamp when the delivery was created."
+        },
+        "createdBy": {
+          "type": "string",
+          "description": "User who created this delivery record."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Timestamp when the delivery was last updated."
+        },
+        "updatedBy": {
+          "type": "string",
+          "description": "User who last updated this delivery record."
+        }
+      },
+      "required": [
+        "id",
+        "customerId",
+        "deliveryDate",
+        "status",
+        "productId"
+      ]
+    },
+    "Customer": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "Customer",
+      "type": "object",
+      "description": "Represents a customer.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the Customer entity."
+        },
+        "name": {
+          "type": "string",
+          "description": "The name of the customer."
+        },
+        "address": {
+          "type": "string",
+          "description": "The address of the customer."
+        },
+        "contactPerson": {
+          "type": "string",
+          "description": "The contact person for the customer."
+        },
+        "phoneNumber": {
+          "type": "string",
+          "description": "The phone number of the customer."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Timestamp when the customer was created."
+        },
+        "createdBy": {
+          "type": "string",
+          "description": "User who created this customer."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Timestamp when the customer was last updated."
+        },
+        "updatedBy": {
+          "type": "string",
+          "description": "User who last updated this customer."
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "address",
+        "contactPerson",
+        "phoneNumber"
+      ]
+    },
+    "Supplier": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "Supplier",
+      "type": "object",
+      "description": "Represents a supplier of raw materials.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the Supplier entity."
+        },
+        "name": {
+          "type": "string",
+          "description": "The name of the supplier."
+        },
+        "address": {
+          "type": "string",
+          "description": "The address of the supplier."
+        },
+        "contactPerson": {
+          "type": "string",
+          "description": "The contact person for the supplier."
+        },
+        "phoneNumber": {
+          "type": "string",
+          "description": "The phone number of the supplier."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Timestamp when the supplier was created."
+        },
+        "createdBy": {
+          "type": "string",
+          "description": "User who created this supplier."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Timestamp when the supplier was last updated."
+        },
+        "updatedBy": {
+          "type": "string",
+          "description": "User who last updated this supplier."
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "address",
+        "contactPerson",
+        "phoneNumber"
+      ]
+    },
+    "StockLevelRecommendation": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "StockLevelRecommendation",
+      "type": "object",
+      "description": "Represents a stock level recommendation generated by the AI tool.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the StockLevelRecommendation entity."
+        },
+        "materialId": {
+          "type": "string",
+          "description": "Reference to RawMaterial. (Relationship: RawMaterial 1:N StockLevelRecommendation)"
+        },
+        "recommendedStockLevel": {
+          "type": "number",
+          "description": "The recommended stock level for the raw material."
+        },
+        "recommendationDate": {
+          "type": "string",
+          "description": "The date the recommendation was generated.",
+          "format": "date-time"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Timestamp when the recommendation was created."
+        },
+        "createdBy": {
+          "type": "string",
+          "description": "User who created this recommendation."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Timestamp when the recommendation was last updated."
+        },
+        "updatedBy": {
+          "type": "string",
+          "description": "User who last updated this recommendation."
+        }
+      },
+      "required": [
+        "id",
+        "materialId",
+        "recommendedStockLevel",
+        "recommendationDate"
+      ]
+    }
+  },
+  "auth": {
+    "providers": [
+      "password",
+      "anonymous"
+    ]
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": {
+        "$ref": "#/entities/User"
+      },
+      "description": "Stores user data with userId as the document ID. Includes role for role-based access control."
+    },
+    "/roles/{roleId}": {
+      "schema": {
+        "$ref": "#/entities/Role"
+      },
+      "description": "Stores user roles with roleId as the document ID."
+    },
+    "/raw_material_purchases/{rawMaterialPurchaseId}": {
+      "schema": {
+        "$ref": "#/entities/RawMaterialPurchase"
+      },
+      "description": "Stores raw material purchase data with rawMaterialPurchaseId as the document ID."
+    },
+    "/raw_materials/{rawMaterialId}": {
+      "schema": {
+        "$ref": "#/entities/RawMaterial"
+      },
+      "description": "Stores raw material data with rawMaterialId as the document ID."
+    },
+    "/production_outputs/{productionOutputId}": {
+      "schema": {
+        "$ref": "#/entities/ProductionOutput"
+      },
+      "description": "Stores production output data with productionOutputId as the document ID."
+    },
+    "/products/{productId}": {
+      "schema": {
+        "$ref": "#/entities/Product"
+      },
+      "description": "Stores product data with productId as the document ID."
+    },
+    "/deliveries/{deliveryId}": {
+      "schema": {
+        "$ref": "#/entities/Delivery"
+      },
+      "description": "Stores delivery data with deliveryId as the document ID."
+    },
+    "/customers/{customerId}": {
+      "schema": {
+        "$ref": "#/entities/Customer"
+      },
+      "description": "Stores customer data with customerId as the document ID."
+    },
+    "/suppliers/{supplierId}": {
+      "schema": {
+        "$ref": "#/entities/Supplier"
+      },
+      "description": "Stores supplier data with supplierId as the document ID."
+    },
+    "/stock_level_recommendations/{stockLevelRecommendationId}": {
+      "schema": {
+        "$ref": "#/entities/StockLevelRecommendation"
+      },
+      "description": "Stores stock level recommendation data with stockLevelRecommendationId as the document ID."
+    }
+  }
+}
+
+    
