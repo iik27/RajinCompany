@@ -35,6 +35,8 @@ import {
   History,
   Factory,
   FileSearch,
+  Building2,
+  UserRoundCog,
 } from 'lucide-react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
@@ -236,13 +238,23 @@ export function AppSidebar() {
   React.useEffect(() => {
     if (user && navItems[user.role]) {
       const newOpenItems: Record<string, boolean> = {};
-      navItems[user.role].forEach(item => {
+      const allNavItems = [...navItems[user.role], ...(user.role === 'Master Admin' ? [{label: 'Settings', subItems: [
+        { href: '/settings/general', label: 'General', icon: Building2 },
+        { href: '/settings/users', label: 'Users', icon: Users },
+        { href: '/settings/roles', label: 'Roles & Permissions', icon: UserRoundCog },
+        { href: '/settings/notifications', label: 'Notifications', icon: Bell },
+      ]}] : [])];
+
+      allNavItems.forEach(item => {
         if (item.subItems && item.subItems.some(sub => pathname.startsWith(sub.href))) {
           newOpenItems[item.label] = true;
         } else if (item.href && pathname.startsWith(item.href) && item.subItems) {
            newOpenItems[item.label] = true;
         }
       });
+      if (pathname.startsWith('/settings')) {
+        newOpenItems['Settings'] = true;
+      }
       setOpenItems(newOpenItems);
     }
   }, [pathname, user]);
@@ -329,19 +341,19 @@ export function AppSidebar() {
              <SidebarMenuItem>
                 <SidebarMenuButton
                     icon={<Settings />}
-                    onClick={() => toggleItem('settings')}
-                    data-state={openItems['settings'] ? 'open' : 'closed'}
+                    onClick={() => toggleItem('Settings')}
+                    data-state={openItems['Settings'] ? 'open' : 'closed'}
                     isActive={pathname.startsWith('/settings')}
                     tooltip="Settings"
                 >
                     Settings
                     <ChevronDown className="ml-auto size-4 transition-transform group-data-[collapsible=icon]:hidden" />
                 </SidebarMenuButton>
-                {(openItems['settings'] || pathname.startsWith('/settings')) && (
+                {(openItems['Settings'] || pathname.startsWith('/settings')) && (
                     <SidebarMenuSub>
                         <SidebarMenuSubItem>
-                            <SidebarMenuSubButton asChild icon={<UserCog />} isActive={pathname.startsWith('/settings/permissions')}>
-                                <Link href="/settings/permissions">Permissions</Link>
+                            <SidebarMenuSubButton asChild icon={<Building2 />} isActive={pathname.startsWith('/settings/general')}>
+                                <Link href="/settings/general">General</Link>
                             </SidebarMenuSubButton>
                         </SidebarMenuSubItem>
                         <SidebarMenuSubItem>
@@ -350,8 +362,13 @@ export function AppSidebar() {
                             </SidebarMenuSubButton>
                         </SidebarMenuSubItem>
                         <SidebarMenuSubItem>
-                            <SidebarMenuSubButton asChild icon={<Bell />} isActive={pathname === '/notifications'}>
-                                <Link href="/notifications">Notifications</Link>
+                            <SidebarMenuSubButton asChild icon={<UserRoundCog />} isActive={pathname.startsWith('/settings/roles')}>
+                                <Link href="/settings/roles">Roles & Permissions</Link>
+                            </SidebarMenuSubButton>
+                        </SidebarMenuSubItem>
+                         <SidebarMenuSubItem>
+                            <SidebarMenuSubButton asChild icon={<Bell />} isActive={pathname.startsWith('/settings/notifications')}>
+                                <Link href="/settings/notifications">Notifications</Link>
                             </SidebarMenuSubButton>
                         </SidebarMenuSubItem>
                     </SidebarMenuSub>
