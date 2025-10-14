@@ -5,7 +5,7 @@ import { useForm } from "react-hook-form"
 import { z } from "zod"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle, CardFooter } from '@/components/ui/card';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
-import { users, type UserRole } from '@/lib/auth';
+import { users as staticUsers, type UserRole } from '@/lib/auth';
 import { Button } from '@/components/ui/button';
 import { UserPlus } from 'lucide-react';
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, DialogTrigger, DialogFooter, DialogClose } from "@/components/ui/dialog";
@@ -14,11 +14,48 @@ import { Input } from "../ui/input";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "../ui/select";
 import React from "react";
 import { ScrollArea } from "../ui/scroll-area";
+import { useCollection, useFirestore, useMemoFirebase } from "@/firebase";
+import { collection } from "firebase/firestore";
+import type { User } from "@/lib/auth";
+import { Skeleton } from "../ui/skeleton";
 
 const formSchema = z.object({
     name: z.string().min(3, "Name must be at least 3 characters."),
     role: z.string().nonempty({ message: 'Please select a role.' }),
 })
+
+function UserRow({ user }: { user: User }) {
+    return (
+        <div className="flex items-center justify-between">
+            <div className="flex items-center gap-4">
+                <Avatar>
+                    <AvatarImage src={user.avatar} alt={user.name} />
+                    <AvatarFallback>{user.name.charAt(0)}</AvatarFallback>
+                </Avatar>
+                <div>
+                    <p className="font-medium">{user.name}</p>
+                    <p className="text-sm text-muted-foreground">{user.role}</p>
+                </div>
+            </div>
+            <Button variant="ghost" size="sm">Edit</Button>
+        </div>
+    )
+}
+
+function UserRowSkeleton() {
+    return (
+        <div className="flex items-center justify-between">
+            <div className="flex items-center gap-4">
+                <Skeleton className="h-10 w-10 rounded-full" />
+                <div className="space-y-2">
+                    <Skeleton className="h-4 w-[100px]" />
+                    <Skeleton className="h-3 w-[70px]" />
+                </div>
+            </div>
+            <Skeleton className="h-8 w-[50px]" />
+        </div>
+    )
+}
 
 export default function UserManagement() {
     const [isOpen, setIsOpen] = React.useState(false);
@@ -31,13 +68,17 @@ export default function UserManagement() {
         },
     });
 
+    const firestore = useFirestore();
+    const usersCollection = useMemoFirebase(() => collection(firestore, 'users'), [firestore]);
+    const { data: users, isLoading } = useCollection<User>(usersCollection);
+
     function onSubmit(values: z.infer<typeof formSchema>) {
         console.log("New User:", values);
         form.reset();
         setIsOpen(false);
     }
     
-    const availableRoles = users.map(u => u.role);
+    const availableRoles = staticUsers.map(u => u.role);
 
     return (
         <Card className="shadow-sm h-full flex flex-col">
@@ -48,20 +89,9 @@ export default function UserManagement() {
             <CardContent className="flex-1">
                 <ScrollArea className="h-[250px] pr-4">
                     <div className="space-y-4">
-                        {users.map((user) => (
-                            <div key={user.name} className="flex items-center justify-between">
-                                <div className="flex items-center gap-4">
-                                    <Avatar>
-                                        <AvatarImage src={user.avatar} alt={user.name} />
-                                        <AvatarFallback>{user.name.charAt(0)}</AvatarFallback>
-                                    </Avatar>
-                                    <div>
-                                        <p className="font-medium">{user.name}</p>
-                                        <p className="text-sm text-muted-foreground">{user.role}</p>
-                                    </div>
-                                </div>
-                                <Button variant="ghost" size="sm">Edit</Button>
-                            </div>
+                        {isLoading && Array.from({ length: 5 }).map((_, i) => <UserRowSkeleton key={i} />)}
+                        {!isLoading && users?.map((user) => (
+                            <UserRow key={user.id} user={user} />
                         ))}
                     </div>
                 </ScrollArea>

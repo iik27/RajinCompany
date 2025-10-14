@@ -6,39 +6,23 @@
       "type": "object",
       "description": "Represents a user in the Rajin Company system.",
       "properties": {
-        "id": {
+        "name": {
           "type": "string",
-          "description": "Unique identifier for the User entity."
+          "description": "The user's full name."
         },
-        "username": {
+        "role": {
           "type": "string",
-          "description": "The user's username."
+          "description": "The user's assigned role."
         },
-        "email": {
+        "avatar": {
           "type": "string",
-          "description": "The user's email address.",
-          "format": "email"
-        },
-        "firstName": {
-          "type": "string",
-          "description": "The user's first name."
-        },
-        "lastName": {
-          "type": "string",
-          "description": "The user's last name."
-        },
-        "roleId": {
-          "type": "string",
-          "description": "Reference to Role. (Relationship: Role 1:N User)"
+          "description": "URL to the user's avatar image."
         }
       },
       "required": [
-        "id",
-        "username",
-        "email",
-        "firstName",
-        "lastName",
-        "roleId"
+        "name",
+        "role",
+        "avatar"
       ]
     },
     "Role": {
@@ -343,168 +327,65 @@
     ]
   },
   "firestore": {
-    "structure": [
-      {
-        "path": "/roles/{roleId}",
-        "definition": {
-          "entityName": "Role",
-          "schema": {
-            "$ref": "#/backend/entities/Role"
-          },
-          "description": "Stores user roles with roleId as the document ID.",
-          "params": [
-            {
-              "name": "roleId",
-              "description": "Unique identifier for the role."
-            }
-          ]
-        }
+    "/users/{userId}": {
+      "schema": {
+        "$ref": "#/entities/User"
       },
-      {
-        "path": "/users/{userId}",
-        "definition": {
-          "entityName": "User",
-          "schema": {
-            "$ref": "#/backend/entities/User"
-          },
-          "description": "Stores user data with userId as the document ID. Includes roleId for role-based access control.",
-          "params": [
-            {
-              "name": "userId",
-              "description": "Unique identifier for the user."
-            }
-          ]
-        }
+      "description": "Stores user data with userId as the document ID. Includes role for role-based access control."
+    },
+    "/roles/{roleId}": {
+      "schema": {
+        "$ref": "#/entities/Role"
       },
-      {
-        "path": "/raw_material_purchases/{rawMaterialPurchaseId}",
-        "definition": {
-          "entityName": "RawMaterialPurchase",
-          "schema": {
-            "$ref": "#/backend/entities/RawMaterialPurchase"
-          },
-          "description": "Stores raw material purchase data with rawMaterialPurchaseId as the document ID.",
-          "params": [
-            {
-              "name": "rawMaterialPurchaseId",
-              "description": "Unique identifier for the raw material purchase."
-            }
-          ]
-        }
+      "description": "Stores user roles with roleId as the document ID."
+    },
+    "/raw_material_purchases/{rawMaterialPurchaseId}": {
+      "schema": {
+        "$ref": "#/entities/RawMaterialPurchase"
       },
-      {
-        "path": "/raw_materials/{rawMaterialId}",
-        "definition": {
-          "entityName": "RawMaterial",
-          "schema": {
-            "$ref": "#/backend/entities/RawMaterial"
-          },
-          "description": "Stores raw material data with rawMaterialId as the document ID.",
-          "params": [
-            {
-              "name": "rawMaterialId",
-              "description": "Unique identifier for the raw material."
-            }
-          ]
-        }
+      "description": "Stores raw material purchase data with rawMaterialPurchaseId as the document ID."
+    },
+    "/raw_materials/{rawMaterialId}": {
+      "schema": {
+        "$ref": "#/entities/RawMaterial"
       },
-      {
-        "path": "/production_outputs/{productionOutputId}",
-        "definition": {
-          "entityName": "ProductionOutput",
-          "schema": {
-            "$ref": "#/backend/entities/ProductionOutput"
-          },
-          "description": "Stores production output data with productionOutputId as the document ID.",
-          "params": [
-            {
-              "name": "productionOutputId",
-              "description": "Unique identifier for the production output."
-            }
-          ]
-        }
+      "description": "Stores raw material data with rawMaterialId as the document ID."
+    },
+    "/production_outputs/{productionOutputId}": {
+      "schema": {
+        "$ref": "#/entities/ProductionOutput"
       },
-      {
-        "path": "/products/{productId}",
-        "definition": {
-          "entityName": "Product",
-          "schema": {
-            "$ref": "#/backend/entities/Product"
-          },
-          "description": "Stores product data with productId as the document ID.",
-          "params": [
-            {
-              "name": "productId",
-              "description": "Unique identifier for the product."
-            }
-          ]
-        }
+      "description": "Stores production output data with productionOutputId as the document ID."
+    },
+    "/products/{productId}": {
+      "schema": {
+        "$ref": "#/entities/Product"
       },
-      {
-        "path": "/deliveries/{deliveryId}",
-        "definition": {
-          "entityName": "Delivery",
-          "schema": {
-            "$ref": "#/backend/entities/Delivery"
-          },
-          "description": "Stores delivery data with deliveryId as the document ID.",
-          "params": [
-            {
-              "name": "deliveryId",
-              "description": "Unique identifier for the delivery."
-            }
-          ]
-        }
+      "description": "Stores product data with productId as the document ID."
+    },
+    "/deliveries/{deliveryId}": {
+      "schema": {
+        "$ref": "#/entities/Delivery"
       },
-      {
-        "path": "/customers/{customerId}",
-        "definition": {
-          "entityName": "Customer",
-          "schema": {
-            "$ref": "#/backend/entities/Customer"
-          },
-          "description": "Stores customer data with customerId as the document ID.",
-          "params": [
-            {
-              "name": "customerId",
-              "description": "Unique identifier for the customer."
-            }
-          ]
-        }
+      "description": "Stores delivery data with deliveryId as the document ID."
+    },
+    "/customers/{customerId}": {
+      "schema": {
+        "$ref": "#/entities/Customer"
       },
-      {
-        "path": "/suppliers/{supplierId}",
-        "definition": {
-          "entityName": "Supplier",
-          "schema": {
-            "$ref": "#/backend/entities/Supplier"
-          },
-          "description": "Stores supplier data with supplierId as the document ID.",
-          "params": [
-            {
-              "name": "supplierId",
-              "description": "Unique identifier for the supplier."
-            }
-          ]
-        }
+      "description": "Stores customer data with customerId as the document ID."
+    },
+    "/suppliers/{supplierId}": {
+      "schema": {
+        "$ref": "#/entities/Supplier"
       },
-      {
-        "path": "/stock_level_recommendations/{stockLevelRecommendationId}",
-        "definition": {
-          "entityName": "StockLevelRecommendation",
-          "schema": {
-            "$ref": "#/backend/entities/StockLevelRecommendation"
-          },
-          "description": "Stores stock level recommendation data with stockLevelRecommendationId as the document ID.",
-          "params": [
-            {
-              "name": "stockLevelRecommendationId",
-              "description": "Unique identifier for the stock level recommendation."
-            }
-          ]
-        }
-      }
-    ],
-    "reasoning": "The Firestore structure is designed to support the Rajin Company application's features, focusing on role-based access control and efficient data management. The structure emphasizes authorization independence through denormalization of role information where necessary, particularly for collaborative data. Each collection is designed with a homogeneous security posture, ensuring simplified security rules. Path-based ownership is used extensively for user-related data, enhancing security and rule efficiency.\n\nRoles are stored in the `/roles/{roleId}` collection. User data is stored under `/users/{userId}`, enabling path-based ownership for user-specific resources. Raw materials, production outputs, products, deliveries, customers, suppliers, and stock level recommendations are stored in separate collections at the root level. This design facilitates clear separation of concerns and simplifies querying and data management.\n\nTo achieve Authorization Independence (Strategy A), the `roleId` is stored within the User document itself, thus avoiding the need to `get()` the Role document during authentication checks. For collaborative scenarios or list operations, where direct ownership is not applicable, consider membership maps within relevant documents or subcollections, especially if group-level access control is needed in the future. For now, given the entities, this isn't strictly necessary.\n\nThe QAPs are supported via structural segregation (Strategy B).  Each entity type resides in its own top-level collection (e.g., /raw_materials, /production_outputs), ensuring that security rules can be applied consistently across all documents of the same type. List operations are secured using these collection-level rules, preventing unauthorized access to entire datasets. Role-based access control, implemented through the `/roles/{roleId}` collection and the `roleId` field in the `User` document, ensures that only authorized users can perform specific actions on different data entities."
+      "description": "Stores supplier data with supplierId as the document ID."
+    },
+    "/stock_level_recommendations/{stockLevelRecommendationId}": {
+      "schema": {
+        "$ref": "#/entities/StockLevelRecommendation"
+      },
+      "description": "Stores stock level recommendation data with stockLevelRecommendationId as the document ID."
+    }
   }
 }
