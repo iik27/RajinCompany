@@ -3,6 +3,17 @@ import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Check, X } from 'lucide-react';
+import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+  AlertDialogTrigger,
+} from "@/components/ui/alert-dialog"
 
 const pendingOrders = [
     { id: '#PO-0752', mitra: 'Mitra Baru Sejahtera', item: 'Roti Pisang (x30), Roti Vanila (x30)', date: '2023-11-06', status: 'Pending Approval' },
@@ -42,14 +53,46 @@ export default function MitraOrderApproval() {
                                 <TableCell className="text-right">
                                     {order.status === 'Pending Approval' ? (
                                         <div className="flex gap-2 justify-end">
-                                            <Button variant="outline" size="icon" className="h-8 w-8">
-                                                <Check className="h-4 w-4" />
-                                                <span className="sr-only">Approve</span>
-                                            </Button>
-                                            <Button variant="destructive" size="icon" className="h-8 w-8">
-                                                <X className="h-4 w-4" />
-                                                <span className="sr-only">Reject</span>
-                                            </Button>
+                                            <AlertDialog>
+                                                <AlertDialogTrigger asChild>
+                                                    <Button variant="outline" size="icon" className="h-8 w-8">
+                                                        <Check className="h-4 w-4" />
+                                                        <span className="sr-only">Approve</span>
+                                                    </Button>
+                                                </AlertDialogTrigger>
+                                                <AlertDialogContent>
+                                                    <AlertDialogHeader>
+                                                        <AlertDialogTitle>Are you sure you want to approve?</AlertDialogTitle>
+                                                        <AlertDialogDescription>
+                                                            This action will approve the order {order.id} from {order.mitra}. This cannot be undone.
+                                                        </AlertDialogDescription>
+                                                    </AlertDialogHeader>
+                                                    <AlertDialogFooter>
+                                                        <AlertDialogCancel>Cancel</AlertDialogCancel>
+                                                        <AlertDialogAction>Approve</AlertDialogAction>
+                                                    </AlertDialogFooter>
+                                                </AlertDialogContent>
+                                            </AlertDialog>
+                                            <AlertDialog>
+                                                <AlertDialogTrigger asChild>
+                                                    <Button variant="destructive" size="icon" className="h-8 w-8">
+                                                        <X className="h-4 w-4" />
+                                                        <span className="sr-only">Reject</span>
+                                                    </Button>
+                                                </AlertDialogTrigger>
+                                                <AlertDialogContent>
+                                                     <AlertDialogHeader>
+                                                        <AlertDialogTitle>Are you sure you want to reject?</AlertDialogTitle>
+                                                        <AlertDialogDescription>
+                                                            This action will reject the order {order.id} from {order.mitra}. This cannot be undone.
+                                                        </AlertDialogDescription>
+                                                    </AlertDialogHeader>
+                                                    <AlertDialogFooter>
+                                                        <AlertDialogCancel>Cancel</AlertDialogCancel>
+                                                        <AlertDialogAction className="bg-destructive hover:bg-destructive/90">Reject</AlertDialogAction>
+                                                    </AlertDialogFooter>
+                                                </AlertDialogContent>
+                                            </AlertDialog>
                                         </div>
                                     ) : (
                                         <span className="text-sm text-muted-foreground">Processed</span>
