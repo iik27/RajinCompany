@@ -1,0 +1,174 @@
+/**
+ * @fileoverview Firestore Security Rules for Rajin Company Application
+ *
+ * Core Philosophy:
+ * This ruleset enforces a user-ownership model for user profiles and provides general read/write access to other data collections.
+ * It prioritizes secure access control and avoids complex queries within the rules.
+ *
+ * Data Structure:
+ * - /roles/{roleId}: Stores role definitions.
+ * - /users/{userId}: Stores user profiles, with userId as the document ID.
+ * - /raw_material_purchases/{rawMaterialPurchaseId}: Stores raw material purchase records.
+ * - /raw_materials/{rawMaterialId}: Stores raw material information.
+ * - /production_outputs/{productionOutputId}: Stores production output data.
+ * - /products/{productId}: Stores product details.
+ * - /deliveries/{deliveryId}: Stores delivery records.
+ * - /customers/{customerId}: Stores customer information.
+ * - /suppliers/{supplierId}: Stores supplier information.
+ * - /stock_level_recommendations/{stockLevelRecommendationId}: Stores stock level recommendations.
+ *
+ * Key Security Decisions:
+ * - User profiles are secured with strict ownership: only the authenticated user can read or write their own profile.
+ * - Other collections (raw materials, products, etc.) are open for read and write to any authenticated user.
+ * - Listing of users is disallowed to protect user privacy.
+ * - Data validation is minimal in this prototyping phase, focusing on ownership checks and relational integrity where necessary.
+ *
+ * Denormalization for Authorization:
+ * - The `roleId` is stored within the User document itself to avoid needing to query the `roles` collection during authorization checks.
+ *
+ * Structural Segregation:
+ * - Each entity type is stored in its own top-level collection, which simplifies the application of consistent security rules.
+ */
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    /**
+     * @description Manages user roles.  Anyone can read/write role data.
+     * @path /roles/{roleId}
+     * @allow (get, create, update, delete) - Any authenticated user.
+     * @deny (create, update, delete) - Unauthenticated users.
+     * @principle Open access for authenticated users.
+     */
+    match /roles/{roleId} {
+      allow get, list: if isSignedIn();
+      allow create, update, delete: if isSignedIn();
+    }
+
+    /**
+     * @description Manages user profiles. Only the authenticated user can read/write their own profile.
+     * @path /users/{userId}
+     * @allow (create) - Authenticated user can create their own profile.
+     * @allow (get, update, delete) - Only the user with the matching userId.
+     * @deny (create) - If the userId in the path does not match the authenticated user's ID.
+     * @deny (get, update, delete) - If the userId in the path does not match the authenticated user's ID.
+     * @principle Enforces document ownership for user profiles.
+     */
+    match /users/{userId} {
+      allow get: if isOwner(userId);
+      allow list: if false;
+      allow create: if isOwner(userId);
+      allow update: if isExistingOwner(userId);
+      allow delete: if isExistingOwner(userId);
+    }
+
+    /**
+     * @description Manages raw material purchase records. Anyone can read/write.
+     * @path /raw_material_purchases/{rawMaterialPurchaseId}
+     * @allow (get, list, create, update, delete) - Any authenticated user.
+     * @deny (create, update, delete) - Unauthenticated users.
+     * @principle Open access for authenticated users.
+     */
+    match /raw_material_purchases/{rawMaterialPurchaseId} {
+      allow get, list: if isSignedIn();
+      allow create, update, delete: if isSignedIn();
+    }
+
+    /**
+     * @description Manages raw material data. Anyone can read/write.
+     * @path /raw_materials/{rawMaterialId}
+     * @allow (get, list, create, update, delete) - Any authenticated user.
+     * @deny (create, update, delete) - Unauthenticated users.
+     * @principle Open access for authenticated users.
+     */
+    match /raw_materials/{rawMaterialId} {
+      allow get, list: if isSignedIn();
+      allow create, update, delete: if isSignedIn();
+    }
+
+    /**
+     * @description Manages production output data. Anyone can read/write.
+     * @path /production_outputs/{productionOutputId}
+     * @allow (get, list, create, update, delete) - Any authenticated user.
+     * @deny (create, update, delete) - Unauthenticated users.
+     * @principle Open access for authenticated users.
+     */
+    match /production_outputs/{productionOutputId} {
+      allow get, list: if isSignedIn();
+      allow create, update, delete: if isSignedIn();
+    }
+
+    /**
+     * @description Manages product data. Anyone can read/write.
+     * @path /products/{productId}
+     * @allow (get, list, create, update, delete) - Any authenticated user.
+     * @deny (create, update, delete) - Unauthenticated users.
+     * @principle Open access for authenticated users.
+     */
+    match /products/{productId} {
+      allow get, list: if isSignedIn();
+      allow create, update, delete: if isSignedIn();
+    }
+
+    /**
+     * @description Manages delivery data. Anyone can read/write.
+     * @path /deliveries/{deliveryId}
+     * @allow (get, list, create, update, delete) - Any authenticated user.
+     * @deny (create, update, delete) - Unauthenticated users.
+     * @principle Open access for authenticated users.
+     */
+    match /deliveries/{deliveryId} {
+      allow get, list: if isSignedIn();
+      allow create, update, delete: if isSignedIn();
+    }
+
+    /**
+     * @description Manages customer data. Anyone can read/write.
+     * @path /customers/{customerId}
+     * @allow (get, list, create, update, delete) - Any authenticated user.
+     * @deny (create, update, delete) - Unauthenticated users.
+     * @principle Open access for authenticated users.
+     */
+    match /customers/{customerId} {
+      allow get, list: if isSignedIn();
+      allow create, update, delete: if isSignedIn();
+    }
+
+    /**
+     * @description Manages supplier data. Anyone can read/write.
+     * @path /suppliers/{supplierId}
+     * @allow (get, list, create, update, delete) - Any authenticated user.
+     * @deny (create, update, delete) - Unauthenticated users.
+     * @principle Open access for authenticated users.
+     */
+    match /suppliers/{supplierId} {
+      allow get, list: if isSignedIn();
+      allow create, update, delete: if isSignedIn();
+    }
+
+    /**
+     * @description Manages stock level recommendation data. Anyone can read/write.
+     * @path /stock_level_recommendations/{stockLevelRecommendationId}
+     * @allow (get, list, create, update, delete) - Any authenticated user.
+     * @deny (create, update, delete) - Unauthenticated users.
+     * @principle Open access for authenticated users.
+     */
+    match /stock_level_recommendations/{stockLevelRecommendationId} {
+      allow get, list: if isSignedIn();
+      allow create, update, delete: if isSignedIn();
+    }
+
+    // ----- Helper Functions -----
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isOwner(userId) {
+      return request.auth.uid == userId;
+    }
+
+    function isExistingOwner(userId) {
+      return isSignedIn() && isOwner(userId) && resource != null;
+    }
+  }
+}
