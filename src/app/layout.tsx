@@ -8,8 +8,8 @@ import { FirebaseClientProvider } from '@/firebase';
 const inter = Inter({ subsets: ['latin'], variable: '--font-body' });
 
 export const metadata: Metadata = {
-  title: 'Baker Old',
-  description: 'Internal Management System for Baker Old',
+  title: 'Rajin Company',
+  description: 'Internal Management System for Rajin Company',
 };
 
 export default function RootLayout({

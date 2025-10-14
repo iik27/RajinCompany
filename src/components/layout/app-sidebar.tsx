@@ -262,7 +262,7 @@ export function AppSidebar() {
             <div className="flex items-center gap-3">
               <Logo className="w-10 h-10" />
               <span className="text-xl font-semibold text-white group-data-[collapsible=icon]:hidden">
-                Baker Old
+                Rajin Company
               </span>
             </div>
         </div>

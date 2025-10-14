@@ -16,7 +16,7 @@ export default function LoginPage() {
       >
         <Logo className="h-24 w-24 drop-shadow-[0_2px_4px_hsl(var(--primary)/0.4)]" />
         <h1 className="text-4xl font-bold text-primary tracking-tight">
-          Welcome to Baker Old
+          Welcome to Rajin Company
         </h1>
         <p className="text-lg text-muted-foreground">Select a role to access your dashboard</p>
       </div>
