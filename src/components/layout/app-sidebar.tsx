@@ -365,7 +365,7 @@ export function AppSidebar() {
                         </SidebarMenuSubItem>
                         <SidebarMenuSubItem>
                             <SidebarMenuSubButton asChild icon={<UserRoundCog />} isActive={pathname.startsWith('/settings/roles')}>
-                                <Link href="/settings/roles">Roles & Permissions</Link>
+                                <Link href="/settings/roles">Roles &amp; Permissions</Link>
                             </SidebarMenuSubButton>
                         </SidebarMenuSubItem>
                          <SidebarMenuSubItem>
