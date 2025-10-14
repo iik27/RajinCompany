@@ -44,7 +44,7 @@ export function DashboardLayout({ children, pageTitle }: { children: React.React
         <Sidebar>
           <AppSidebar />
         </Sidebar>
-        <SidebarInset className="flex flex-col">
+        <SidebarInset className="flex flex-col flex-1 h-screen">
           <Header pageTitle={pageTitle} />
           <main className="flex-1 overflow-y-auto p-4 md:p-6 lg:p-8 scroll-smooth">
             {children}

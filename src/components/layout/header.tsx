@@ -8,7 +8,7 @@ import { AppBreadcrumb } from './app-breadcrumb';
 
 export function Header({ pageTitle }: { pageTitle: string }) {
   return (
-    <header className="sticky top-0 z-10 flex h-auto min-h-14 flex-col items-start gap-1 border-b bg-background px-4 py-2 sm:static sm:border-0 sm:bg-transparent sm:px-6">
+    <header className="sticky top-0 z-30 flex h-auto min-h-14 flex-col items-start gap-1 border-b bg-background px-4 py-2 sm:px-6">
       <div className="flex w-full items-center gap-2">
         <SidebarTrigger className="md:hidden" />
         <h1 className="text-xl font-semibold md:text-2xl font-headline">{pageTitle}</h1>
