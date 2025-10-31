@@ -7,10 +7,11 @@ import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle }
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from '@/components/ui/form';
 import { Input } from '@/components/ui/input';
 import { Button } from '@/components/ui/button';
-import { Send, Wrench } from 'lucide-react';
+import { Info, Send, Wrench } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
 import { Textarea } from '../ui/textarea';
 import { Select, SelectTrigger, SelectValue, SelectContent, SelectItem } from '../ui/select';
+import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '../ui/tooltip';
 
 const formSchema = z.object({
   machineName: z.string().nonempty('Machine name is required'),
@@ -43,9 +44,25 @@ export default function MachineRepairForm() {
 
   return (
     <Card className="shadow-sm">
-      <CardHeader>
-        <CardTitle>Machine Repair Request</CardTitle>
-        <CardDescription>Report a problem with a production machine.</CardDescription>
+      <CardHeader className="flex-row items-start justify-between">
+        <div>
+            <CardTitle>Machine Repair Request</CardTitle>
+            <CardDescription>Report a problem with a production machine.</CardDescription>
+        </div>
+        <TooltipProvider>
+            <Tooltip>
+                <TooltipTrigger asChild>
+                    <Button variant="ghost" size="icon" className="h-8 w-8">
+                        <Info className="h-4 w-4" />
+                    </Button>
+                </TooltipTrigger>
+                <TooltipContent>
+                    <p className="text-sm text-muted-foreground">
+                        No previous record.
+                    </p>
+                </TooltipContent>
+            </Tooltip>
+        </TooltipProvider>
       </CardHeader>
       <Form {...form}>
         <form onSubmit={form.handleSubmit(onSubmit)}>

@@ -14,9 +14,10 @@ import {
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from '@/components/ui/form';
 import { Input } from '@/components/ui/input';
 import { Button } from '@/components/ui/button';
-import { Send } from 'lucide-react';
+import { Info, Send } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
 import { Textarea } from '../ui/textarea';
+import { TooltipProvider, Tooltip, TooltipTrigger, TooltipContent } from '../ui/tooltip';
 
 const formSchema = z.object({
   amount: z.coerce.number().positive('Amount must be a positive number.'),
@@ -44,9 +45,25 @@ export default function FundingRequestForm() {
 
   return (
     <Card className="shadow-sm">
-      <CardHeader>
-        <CardTitle>Request Funding</CardTitle>
-        <CardDescription>Submit a funding request to the Finance division.</CardDescription>
+      <CardHeader className="flex-row items-start justify-between">
+        <div>
+            <CardTitle>Request Funding</CardTitle>
+            <CardDescription>Submit a funding request to the Finance division.</CardDescription>
+        </div>
+        <TooltipProvider>
+            <Tooltip>
+                <TooltipTrigger asChild>
+                    <Button variant="ghost" size="icon" className="h-8 w-8">
+                        <Info className="h-4 w-4" />
+                    </Button>
+                </TooltipTrigger>
+                <TooltipContent>
+                    <p className="text-sm text-muted-foreground">
+                        No previous record.
+                    </p>
+                </TooltipContent>
+            </Tooltip>
+        </TooltipProvider>
       </CardHeader>
       <Form {...form}>
         <form onSubmit={form.handleSubmit(onSubmit)}>

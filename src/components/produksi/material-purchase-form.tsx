@@ -7,7 +7,8 @@ import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle }
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form"
 import { Input } from "@/components/ui/input"
 import { Button } from "@/components/ui/button"
-import { PlusCircle } from "lucide-react"
+import { Info, PlusCircle } from "lucide-react"
+import { TooltipProvider, Tooltip, TooltipTrigger, TooltipContent } from "../ui/tooltip"
 
 const formSchema = z.object({
   materialName: z.string().min(2, "Material name is too short"),
@@ -34,9 +35,25 @@ export default function MaterialPurchaseForm() {
 
     return (
         <Card className="shadow-sm">
-            <CardHeader>
-                <CardTitle>Record Raw Material Purchase</CardTitle>
-                <CardDescription>Log new incoming raw materials.</CardDescription>
+            <CardHeader className="flex-row items-start justify-between">
+                <div>
+                    <CardTitle>Record Raw Material Purchase</CardTitle>
+                    <CardDescription>Log new incoming raw materials.</CardDescription>
+                </div>
+                 <TooltipProvider>
+                    <Tooltip>
+                        <TooltipTrigger asChild>
+                            <Button variant="ghost" size="icon" className="h-8 w-8">
+                                <Info className="h-4 w-4" />
+                            </Button>
+                        </TooltipTrigger>
+                        <TooltipContent>
+                            <p className="text-sm text-muted-foreground">
+                                No previous record.
+                            </p>
+                        </TooltipContent>
+                    </Tooltip>
+                </TooltipProvider>
             </CardHeader>
             <Form {...form}>
                 <form onSubmit={form.handleSubmit(onSubmit)}>

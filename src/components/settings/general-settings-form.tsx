@@ -7,9 +7,10 @@ import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle }
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form"
 import { Input } from "@/components/ui/input"
 import { Button } from "@/components/ui/button"
-import { Save } from "lucide-react"
+import { Info, Save } from "lucide-react"
 import { useToast } from "@/hooks/use-toast"
 import { Textarea } from "../ui/textarea"
+import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "../ui/tooltip"
 
 const formSchema = z.object({
   companyName: z.string().min(3, "Company name is too short"),
@@ -40,9 +41,25 @@ export default function GeneralSettingsForm() {
 
     return (
         <Card>
-            <CardHeader>
-                <CardTitle>General Company Settings</CardTitle>
-                <CardDescription>Manage your company's basic information.</CardDescription>
+            <CardHeader className="flex-row items-start justify-between">
+                <div>
+                    <CardTitle>General Company Settings</CardTitle>
+                    <CardDescription>Manage your company's basic information.</CardDescription>
+                </div>
+                 <TooltipProvider>
+                    <Tooltip>
+                        <TooltipTrigger asChild>
+                            <Button variant="ghost" size="icon" className="h-8 w-8">
+                                <Info className="h-4 w-4" />
+                            </Button>
+                        </TooltipTrigger>
+                        <TooltipContent>
+                            <p className="text-sm text-muted-foreground">
+                                Last Updated by <span className="font-semibold text-foreground">Admin User</span> on 2024-07-28
+                            </p>
+                        </TooltipContent>
+                    </Tooltip>
+                </TooltipProvider>
             </CardHeader>
             <Form {...form}>
                 <form onSubmit={form.handleSubmit(onSubmit)}>

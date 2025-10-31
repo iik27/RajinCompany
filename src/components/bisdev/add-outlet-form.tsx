@@ -7,9 +7,10 @@ import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle }
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form"
 import { Input } from "@/components/ui/input"
 import { Button } from "@/components/ui/button"
-import { CalendarIcon, PlusCircle } from "lucide-react"
+import { CalendarIcon, Info, PlusCircle } from "lucide-react"
 import { DatePicker } from "../ui/date-picker"
 import { useToast } from "@/hooks/use-toast"
+import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "../ui/tooltip"
 
 const formSchema = z.object({
   outletName: z.string().min(3, "Outlet name must be at least 3 characters"),
@@ -43,9 +44,25 @@ export default function AddOutletForm() {
 
     return (
         <Card className="shadow-sm">
-            <CardHeader>
-                <CardTitle>Add New Outlet</CardTitle>
-                <CardDescription>Fill in the details to register a new franchise outlet.</CardDescription>
+            <CardHeader className="flex-row items-start justify-between">
+                <div>
+                    <CardTitle>Add New Outlet</CardTitle>
+                    <CardDescription>Fill in the details to register a new franchise outlet.</CardDescription>
+                </div>
+                <TooltipProvider>
+                    <Tooltip>
+                        <TooltipTrigger asChild>
+                            <Button variant="ghost" size="icon" className="h-8 w-8">
+                                <Info className="h-4 w-4" />
+                            </Button>
+                        </TooltipTrigger>
+                        <TooltipContent>
+                            <p className="text-sm text-muted-foreground">
+                               No previous record.
+                            </p>
+                        </TooltipContent>
+                    </Tooltip>
+                </TooltipProvider>
             </CardHeader>
             <Form {...form}>
                 <form onSubmit={form.handleSubmit(onSubmit)}>
