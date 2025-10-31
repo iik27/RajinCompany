@@ -4,7 +4,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/com
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
-import { MoreHorizontal, PlusCircle, Trash2, Edit } from 'lucide-react';
+import { MoreHorizontal, PlusCircle, Trash2, Edit, Upload, Download } from 'lucide-react';
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from '@/components/ui/dropdown-menu';
 
 const menuItems = [
@@ -18,15 +18,29 @@ const menuItems = [
 export default function PosMenuManagement() {
   return (
     <Card>
-      <CardHeader className="flex flex-row items-center justify-between">
-        <div>
-          <CardTitle>Menu Management</CardTitle>
-          <CardDescription>Manage products available on the POS system.</CardDescription>
+      <CardHeader>
+        <div className='flex flex-row items-center justify-between'>
+            <div>
+                <CardTitle>Menu Management</CardTitle>
+                <CardDescription>Manage products available on the POS system.</CardDescription>
+            </div>
+            <div className="flex items-center gap-2">
+                 <Button size="sm" variant="outline">
+                    <Upload className="mr-2 h-4 w-4" />
+                    Import Menu
+                </Button>
+                <Button size="sm" variant="outline">
+                    <Download className="mr-2 h-4 w-4" />
+                    Export Menu
+                </Button>
+            </div>
         </div>
-        <Button size="sm">
-          <PlusCircle className="mr-2 h-4 w-4" />
-          Add Menu Item
-        </Button>
+        <div className="mt-4 flex justify-end">
+            <Button size="sm">
+            <PlusCircle className="mr-2 h-4 w-4" />
+            Add Menu Item
+            </Button>
+        </div>
       </CardHeader>
       <CardContent>
         <Table>

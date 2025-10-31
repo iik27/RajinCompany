@@ -3,7 +3,7 @@
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table"
 import { Badge } from "@/components/ui/badge"
-import { MoreHorizontal } from "lucide-react"
+import { MoreHorizontal, Download } from "lucide-react"
 import { Button } from "../ui/button"
 import { DropdownMenu, DropdownMenuTrigger, DropdownMenuContent, DropdownMenuItem } from "../ui/dropdown-menu"
 import { ScrollArea } from "../ui/scroll-area"
@@ -18,9 +18,15 @@ const outlets = [
 export default function FranchiseOutlets() {
     return (
         <Card>
-            <CardHeader>
-                <CardTitle>Franchise Outlets</CardTitle>
-                <CardDescription>List of all active and inactive franchise outlets.</CardDescription>
+            <CardHeader className="flex flex-row items-center justify-between">
+                <div>
+                    <CardTitle>Franchise Outlets</CardTitle>
+                    <CardDescription>List of all active and inactive franchise outlets.</CardDescription>
+                </div>
+                 <Button variant="outline" size="sm">
+                    <Download className="mr-2 h-4 w-4" />
+                    Export List
+                </Button>
             </CardHeader>
             <CardContent>
                  <ScrollArea className="h-[250px]">

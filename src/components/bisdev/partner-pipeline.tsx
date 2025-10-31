@@ -2,7 +2,8 @@
 
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
 import { Badge } from "@/components/ui/badge"
-import { Calendar, MapPin, User, BarChart } from "lucide-react"
+import { Calendar, MapPin, User, Download } from "lucide-react"
+import { Button } from "../ui/button"
 
 const pipelineProspects = [
     { id: 'FUT-001', location: 'Semarang, Jawa Tengah', contact: 'Rina Wijaya', targetDate: '2024-09-15', status: 'Negotiation' },
@@ -24,9 +25,15 @@ const getStatusBadge = (status: string) => {
 export default function PartnerPipeline() {
     return (
         <Card>
-            <CardHeader>
-                <CardTitle>Partner Pipeline</CardTitle>
-                <CardDescription>Tracking potential franchise partners.</CardDescription>
+            <CardHeader className="flex flex-row items-center justify-between">
+                <div>
+                    <CardTitle>Partner Pipeline</CardTitle>
+                    <CardDescription>Tracking potential franchise partners.</CardDescription>
+                </div>
+                 <Button variant="outline" size="sm">
+                    <Download className="mr-2 h-4 w-4" />
+                    Export
+                </Button>
             </CardHeader>
             <CardContent>
                 <div className="space-y-4">

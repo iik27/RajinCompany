@@ -22,7 +22,7 @@ export default function ProductionReport() {
                 </div>
                  <Button size="sm" variant="outline">
                     <FileDown className="mr-2 h-4 w-4"/>
-                    Generate Report
+                    Export Report
                 </Button>
             </CardHeader>
             <CardContent>

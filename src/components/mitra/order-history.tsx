@@ -1,7 +1,7 @@
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 import { Badge } from '@/components/ui/badge';
-import { FileText } from 'lucide-react';
+import { FileText, Download } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 
 const orders = [
@@ -22,9 +22,15 @@ export default function OrderHistory() {
 
     return (
         <Card className="shadow-sm">
-            <CardHeader>
-                <CardTitle>Order History</CardTitle>
-                <CardDescription>Your past pre-order records.</CardDescription>
+            <CardHeader className="flex flex-row items-center justify-between">
+                <div>
+                    <CardTitle>Order History</CardTitle>
+                    <CardDescription>Your past pre-order records.</CardDescription>
+                </div>
+                <Button variant="outline" size="sm">
+                    <Download className="mr-2 h-4 w-4" />
+                    Export History
+                </Button>
             </CardHeader>
             <CardContent>
                 <Table>
