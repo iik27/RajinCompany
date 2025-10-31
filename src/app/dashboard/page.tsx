@@ -25,22 +25,7 @@ export default function DashboardPage() {
               <MitraOrderApproval />
             </div>
             <div id="production-report" data-section>
-              <Card>
-                <CardHeader className='flex-row items-center justify-between'>
-                    <div>
-                        <CardTitle>Laporan Produksi</CardTitle>
-                        <CardDescription>Catatan produksi dan pembelian terbaru.</CardDescription>
-                    </div>
-                    <Button asChild size="sm" variant="outline">
-                        <Link href="/produksi/reports">
-                            Lihat Laporan <ArrowRight className="ml-2 h-4 w-4"/>
-                        </Link>
-                    </Button>
-                </CardHeader>
-                <CardContent>
-                    <ProductionReport />
-                </CardContent>
-              </Card>
+              <ProductionReport />
             </div>
           </div>
           <div className="grid gap-8 auto-rows-min">

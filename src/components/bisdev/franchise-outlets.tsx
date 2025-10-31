@@ -9,10 +9,10 @@ import { DropdownMenu, DropdownMenuTrigger, DropdownMenuContent, DropdownMenuIte
 import { ScrollArea } from "../ui/scroll-area"
 
 const outlets = [
-    { id: 'OUT-001', name: 'Outlet Jakarta Pusat', pic: 'Budi Santoso', tier: 'Gold', status: 'Active', contractEnd: '2025-12-31', royalty: '5%' },
-    { id: 'OUT-002', name: 'Outlet Bandung Kota', pic: 'Citra Lestari', tier: 'Silver', status: 'Active', contractEnd: '2026-06-30', royalty: '5%' },
-    { id: 'OUT-003', name: 'Outlet Surabaya Barat', pic: 'Dewi Anggraini', tier: 'Gold', status: 'Active', contractEnd: '2025-08-15', royalty: '5%' },
-    { id: 'OUT-004', name: 'Outlet Medan Baru', pic: 'Eko Prasetyo', tier: 'Bronze', status: 'Inactive', contractEnd: '2024-09-01', royalty: '7%' },
+    { id: 'OUT-001', name: 'Outlet Jakarta Pusat', pic: 'Budi Santoso', tier: 'Gold', status: 'Active', contractEnd: '2025-12-31', royalty: '5%', updatedBy: 'Bisdev User' },
+    { id: 'OUT-002', name: 'Outlet Bandung Kota', pic: 'Citra Lestari', tier: 'Silver', status: 'Active', contractEnd: '2026-06-30', royalty: '5%', updatedBy: 'Master Admin' },
+    { id: 'OUT-003', name: 'Outlet Surabaya Barat', pic: 'Dewi Anggraini', tier: 'Gold', status: 'Active', contractEnd: '2025-08-15', royalty: '5%', updatedBy: 'Bisdev User' },
+    { id: 'OUT-004', name: 'Outlet Medan Baru', pic: 'Eko Prasetyo', tier: 'Bronze', status: 'Inactive', contractEnd: '2024-09-01', royalty: '7%', updatedBy: 'Master Admin' },
 ]
 
 export default function FranchiseOutlets() {
@@ -42,7 +42,7 @@ export default function FranchiseOutlets() {
                                     </TableCell>
                                     <TableCell>
                                         <div>{outlet.contractEnd}</div>
-                                        <div className="text-xs text-muted-foreground">Royalty: {outlet.royalty}</div>
+                                        <div className="text-xs text-muted-foreground">by {outlet.updatedBy}</div>
                                     </TableCell>
                                     <TableCell>
                                         <Badge variant={outlet.status === 'Active' ? 'secondary' : 'destructive'} className={outlet.status === 'Active' ? 'text-green-600 border-green-600' : ''}>{outlet.status}</Badge>
