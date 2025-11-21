@@ -3,10 +3,10 @@
 
 import { DashboardLayout } from '@/components/layout/dashboard-layout';
 import { Card, CardHeader, CardTitle, CardDescription, CardContent } from '@/components/ui/card';
-import ProductionReport from '@/components/produksi/production-report';
+import ProductionTracking from '@/components/produksi/production-tracking';
 import { Button } from '@/components/ui/button';
 import Link from 'next/link';
-import { ArrowRight, PackageSearch } from 'lucide-react';
+import { ArrowRight, PackageSearch, DollarSign } from 'lucide-react';
 
 export default function QualityControlPage() {
   return (
@@ -16,18 +16,18 @@ export default function QualityControlPage() {
           <Card>
             <CardHeader className='flex-row items-center justify-between'>
               <div>
-                <CardTitle>Inspeksi Produk</CardTitle>
-                <CardDescription>Lakukan pengecekan kualitas pada batch produksi.</CardDescription>
+                <CardTitle>Daftar Tunggu Inspeksi</CardTitle>
+                <CardDescription>Lakukan pengecekan kualitas pada batch produksi yang telah selesai.</CardDescription>
               </div>
               <Button asChild variant='outline' size='sm'>
                 <Link href="/quality-control/inspections">
                   <PackageSearch className="mr-2 h-4 w-4" />
-                  Mulai Inspeksi
+                  Lihat Semua Batch
                 </Link>
               </Button>
             </CardHeader>
             <CardContent>
-              <ProductionReport />
+              <ProductionTracking />
             </CardContent>
           </Card>
         </div>
@@ -40,20 +40,12 @@ export default function QualityControlPage() {
                     </CardHeader>
                     <CardContent>
                         <p className="text-sm text-muted-foreground mb-4">Butuh dana untuk operasional QC? Ajukan di halaman khusus.</p>
-                        <Button asChild>
-                           <Link href="/quality-control/funding-request">Ajukan Permintaan Dana</Link>
+                        <Button asChild className="w-full">
+                           <Link href="/quality-control/funding-request">
+                            <DollarSign className="mr-2 h-4 w-4" />
+                            Ajukan Permintaan Dana
+                           </Link>
                         </Button>
-                    </CardContent>
-                </Card>
-            </div>
-            <div id="production-report" data-section className="overflow-hidden">
-                <Card>
-                    <CardHeader>
-                        <CardTitle>Laporan Produksi</CardTitle>
-                        <CardDescription>Lihat batch yang siap untuk inspeksi.</CardDescription>
-                    </CardHeader>
-                    <CardContent>
-                      <ProductionReport />
                     </CardContent>
                 </Card>
             </div>
