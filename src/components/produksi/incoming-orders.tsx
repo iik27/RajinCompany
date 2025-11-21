@@ -14,7 +14,7 @@ const orders = [
     { id: '#PO-0747', mitra: 'Cafe Kenangan', item: 'Roti Pisang', batch: 'B-240712-02', expiry: '2024-07-19', status: 'Completed' },
 ];
 
-const productionStatuses = ['Planned', 'In Production', 'Completed', 'Quality Checked', 'Stored'];
+const productionStatuses = ['Planned', 'In Production', 'Completed', 'Ready for QC', 'Quality Checked', 'Stored'];
 
 export default function ProductionTracking() {
     const getStatusVariant = (status: string) => {
