@@ -5,7 +5,7 @@ import { useForm } from "react-hook-form"
 import { z } from "zod"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle, CardFooter } from '@/components/ui/card';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
-import { users as staticUsers, type UserRole } from '@/lib/auth';
+import { users as staticUsers, type User, type UserRole } from '@/lib/auth';
 import { Button } from '@/components/ui/button';
 import { UserPlus } from 'lucide-react';
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, DialogTrigger, DialogFooter, DialogClose } from "@/components/ui/dialog";
@@ -14,9 +14,6 @@ import { Input } from "../ui/input";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "../ui/select";
 import React from "react";
 import { ScrollArea } from "../ui/scroll-area";
-import { useCollection, useFirestore, useMemoFirebase } from "@/firebase";
-import { collection, addDoc, serverTimestamp } from "firebase/firestore";
-import type { User } from "@/lib/auth";
 import { Skeleton } from "../ui/skeleton";
 import { useToast } from "@/hooks/use-toast";
 import { useAuth } from "@/contexts/auth-context";
@@ -61,6 +58,8 @@ function UserRowSkeleton() {
 
 export default function UserManagement() {
     const [isOpen, setIsOpen] = React.useState(false);
+    const [users, setUsers] = React.useState<User[]>(staticUsers);
+    const [isLoading, setIsLoading] = React.useState(false);
     const { user: currentUser } = useAuth();
     const { toast } = useToast();
     
@@ -72,46 +71,23 @@ export default function UserManagement() {
         },
     });
 
-    const firestore = useFirestore();
-    const usersCollection = useMemoFirebase(() => collection(firestore, 'users'), [firestore]);
-    const { data: users, isLoading } = useCollection<User>(usersCollection);
-
-    async function onSubmit(values: z.infer<typeof formSchema>) {
-        if (!usersCollection) {
-            toast({
-                variant: 'destructive',
-                title: 'Error',
-                description: 'Firestore connection is not available.',
-            });
-            return;
-        }
-
-        const newUser: Omit<User, 'id'> = {
+    function onSubmit(values: z.infer<typeof formSchema>) {
+        const newUser: User = {
+            id: `user-${Date.now()}`,
             name: values.name,
             role: values.role as UserRole,
             avatar: `https://i.pravatar.cc/150?u=${values.name}`,
-            createdAt: serverTimestamp(),
-            createdBy: currentUser?.name || 'Master Admin',
-            updatedAt: serverTimestamp(),
-            updatedBy: currentUser?.name || 'Master Admin',
         };
-
-        try {
-            await addDoc(usersCollection, newUser);
-            toast({
-                title: 'User Created',
-                description: `${values.name} has been added to the system.`,
-            });
-            form.reset();
-            setIsOpen(false);
-        } catch (error) {
-            console.error("Error adding user:", error);
-            toast({
-                variant: 'destructive',
-                title: 'Failed to create user',
-                description: 'Could not add user to the database. See console for details.',
-            });
-        }
+        
+        setUsers(prevUsers => [...prevUsers, newUser]);
+        
+        toast({
+            title: 'User Created (Simulation)',
+            description: `${values.name} has been added to the local list.`,
+        });
+        
+        form.reset();
+        setIsOpen(false);
     }
     
     const availableRoles = staticUsers.map(u => u.role);
@@ -120,14 +96,14 @@ export default function UserManagement() {
         <Card className="shadow-sm h-full flex flex-col">
             <CardHeader>
                 <CardTitle>User Management</CardTitle>
-                <CardDescription>Manage system users.</CardDescription>
+                <CardDescription>Manage system users (local data).</CardDescription>
             </CardHeader>
             <CardContent className="flex-1">
                 <ScrollArea className="h-[250px] pr-4">
                     <div className="space-y-4">
                         {isLoading && Array.from({ length: 5 }).map((_, i) => <UserRowSkeleton key={i} />)}
                         {!isLoading && users?.map((user) => (
-                            <UserRow key={user.id} user={user} />
+                            <UserRow key={user.id || user.name} user={user} />
                         ))}
                     </div>
                 </ScrollArea>
@@ -144,7 +120,7 @@ export default function UserManagement() {
                         <DialogHeader>
                             <DialogTitle>Add New User</DialogTitle>
                             <DialogDescription>
-                                Fill in the details to create a new user account.
+                                Fill in the details to create a new user account. This is a simulation.
                             </DialogDescription>
                         </DialogHeader>
                         <Form {...form}>
