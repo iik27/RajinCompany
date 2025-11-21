@@ -20,8 +20,8 @@ export default function SuppliersPage() {
             </div>
              <Card>
                 <CardHeader>
-                    <CardTitle>Daftar Supplier</CardTitle>
-                    <CardDescription>Kelola supplier bahan baku Anda.</CardDescription>
+                    <CardTitle>Daftar Lengkap Supplier</CardTitle>
+                    <CardDescription>Kelola semua data supplier bahan baku Anda di sini.</CardDescription>
                 </CardHeader>
                 <CardContent>
                     <SupplierList />

@@ -1,10 +1,8 @@
 'use client'
 
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table"
 import { Button } from "@/components/ui/button"
-import { PlusCircle, MoreHorizontal, Upload, Download } from "lucide-react"
-import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu"
+import { PlusCircle, Upload, Download } from "lucide-react"
 import { Badge } from "../ui/badge"
 import { ScrollArea } from "../ui/scroll-area"
 
@@ -32,7 +30,7 @@ export default function SupplierList() {
                     Add Supplier
                 </Button>
             </div>
-            <ScrollArea className="h-[250px] border rounded-md">
+            <ScrollArea className="h-[150px] border rounded-md">
                 <Table>
                     <TableHeader>
                         <TableRow>
@@ -47,7 +45,7 @@ export default function SupplierList() {
                                 <TableCell className="font-medium">{supplier.name}</TableCell>
                                 <TableCell>{supplier.material}</TableCell>
                                 <TableCell>
-                                    <Badge variant={supplier.status === 'Active' ? 'secondary' : 'outline'}>{supplier.status}</Badge>
+                                    <Badge variant={supplier.status === 'Active' ? 'secondary' : 'outline'} className={supplier.status === 'Active' ? 'text-green-600 border-green-500' : ''}>{supplier.status}</Badge>
                                 </TableCell>
                             </TableRow>
                         ))}

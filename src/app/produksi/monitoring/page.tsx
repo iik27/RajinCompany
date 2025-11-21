@@ -1,6 +1,6 @@
 'use client'
 
-import ProductionTracking from "@/components/produksi/incoming-orders";
+import ProductionTracking from "@/components/produksi/production-tracking";
 import { DashboardLayout } from "@/components/layout/dashboard-layout";
 import { Button } from "@/components/ui/button";
 import { ArrowLeft } from "lucide-react";
