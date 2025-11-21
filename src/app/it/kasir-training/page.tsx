@@ -11,7 +11,7 @@ export default function KasirTrainingPage() {
         <DashboardLayout pageTitle="Mode Latihan Kasir">
             <div className="flex items-center gap-4 mb-4">
                 <Button asChild variant="outline" size="sm">
-                    <Link href="/trainer">
+                    <Link href="/it">
                         <ArrowLeft className="mr-2 h-4 w-4" />
                         Kembali ke Dashboard
                     </Link>

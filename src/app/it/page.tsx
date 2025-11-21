@@ -7,7 +7,7 @@ import PosPaymentManagement from '@/components/it/pos-payment-management';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import Link from 'next/link';
-import { ArrowRight, Building } from 'lucide-react';
+import { ArrowRight, Building, BookOpenCheck } from 'lucide-react';
 
 
 export default function ITPage() {
@@ -48,6 +48,21 @@ export default function ITPage() {
                 </CardHeader>
                 <CardContent>
                     <p className="text-sm text-muted-foreground">Tambah atau edit outlet yang terhubung ke sistem kasir pusat.</p>
+                </CardContent>
+            </Card>
+          </div>
+          <div id="kasir-training" data-section>
+              <Card>
+                <CardHeader>
+                    <CardTitle>Mode Latihan Kasir</CardTitle>
+                    <CardDescription>Simulasikan penggunaan POS untuk training atau testing.</CardDescription>
+                </CardHeader>
+                 <CardContent>
+                    <Button asChild className='w-full'>
+                        <Link href="/it/kasir-training">
+                           <BookOpenCheck className="mr-2 h-4 w-4" /> Mulai Latihan
+                        </Link>
+                    </Button>
                 </CardContent>
             </Card>
           </div>

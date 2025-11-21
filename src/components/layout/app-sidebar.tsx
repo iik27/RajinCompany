@@ -63,7 +63,6 @@ import {
   SidebarMenuItem,
   SidebarMenuSub,
   SidebarMenuSubButton,
-  SidebarMenuSubItem,
   SidebarSeparator,
 } from '@/components/ui/sidebar';
 import { cn } from '@/lib/utils';
@@ -142,6 +141,7 @@ const navItems: Record<string, NavItem[]> = {
         { href: '/it/employees', label: 'Karyawan POS', icon: Users },
         { href: '/it/vouchers', label: 'Voucher', icon: TicketPercent },
         { href: '/it/payments', label: 'Metode Pembayaran', icon: CreditCard },
+        { href: '/it/kasir-training', label: 'Latihan Kasir', icon: BookOpenCheck },
       ]
     },
     { href: '/inventory', icon: BrainCircuit, label: 'Inventory AI' },
@@ -169,7 +169,6 @@ const navItems: Record<string, NavItem[]> = {
         { href: '/trainer', label: 'Dashboard Trainer', icon: PieChart },
         { href: '/trainer/trainings', label: 'Jadwal Training', icon: Calendar },
         { href: '/trainer/outlets', label: 'Data Outlet', icon: Building },
-        { href: '/trainer/kasir-training', label: 'Latihan Kasir', icon: BookOpenCheck },
       ]
     },
   ],
@@ -214,6 +213,7 @@ const navItems: Record<string, NavItem[]> = {
     { href: '/it/employees', label: 'Karyawan POS', icon: Users },
     { href: '/it/vouchers', label: 'Voucher', icon: TicketPercent },
     { href: '/it/payments', label: 'Metode Pembayaran', icon: CreditCard },
+    { href: '/it/kasir-training', label: 'Latihan Kasir', icon: BookOpenCheck },
   ],
   Warehouse: [
     { href: '/warehouse', label: 'Dashboard', icon: PieChart },
@@ -230,7 +230,6 @@ const navItems: Record<string, NavItem[]> = {
     { href: '/trainer', label: 'Dashboard', icon: PieChart },
     { href: '/trainer/trainings', label: 'Jadwal Training', icon: Calendar },
     { href: '/trainer/outlets', label: 'Data Outlet', icon: Building },
-    { href: '/trainer/kasir-training', label: 'Latihan Kasir', icon: BookOpenCheck },
     { href: '/trainer/funding-request', label: 'Ajukan Dana', icon: DollarSign },
   ]
 };

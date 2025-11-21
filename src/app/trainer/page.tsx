@@ -52,21 +52,6 @@ export default function TrainerPage() {
                 </CardContent>
             </Card>
           </div>
-          <div id="training-mode" data-section>
-              <Card>
-                <CardHeader>
-                    <CardTitle>Mode Latihan Kasir</CardTitle>
-                    <CardDescription>Simulasikan penggunaan POS untuk training.</CardDescription>
-                </CardHeader>
-                 <CardContent>
-                    <Button asChild className='w-full'>
-                        <Link href="/trainer/kasir-training">
-                           <BookOpenCheck className="mr-2 h-4 w-4" /> Mulai Latihan
-                        </Link>
-                    </Button>
-                </CardContent>
-            </Card>
-          </div>
           <div id="outlet-data-card" data-section>
               <Card>
                 <CardHeader>
