@@ -4,13 +4,16 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/com
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
-import { MoreHorizontal, PlusCircle, Trash2, Edit, Upload, Download, Store } from 'lucide-react';
+import { MoreHorizontal, PlusCircle, Trash2, Edit, Upload, Download, Store, Pencil, Check, X } from 'lucide-react';
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from '@/components/ui/dropdown-menu';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '../ui/select';
 import { Label } from '../ui/label';
 import React from 'react';
 import { Switch } from '../ui/switch';
 import { useToast } from '@/hooks/use-toast';
+import { cn } from '@/lib/utils';
+import { Popover, PopoverTrigger, PopoverContent } from '../ui/popover';
+import { Input } from '../ui/input';
 
 const menuItems = [
   { id: 'MENU-001', name: 'Roti Coklat', category: 'Roti', price: 12000, isGlobal: true },
@@ -35,9 +38,20 @@ const initialOutletMenus: Record<string, string[]> = {
     'OUT-003': ['MENU-001', 'MENU-002', 'MENU-003', 'MENU-007'],
 }
 
+// Simulasi data harga khusus per outlet
+const initialPriceOverrides: Record<string, Record<string, number>> = {
+    'OUT-001': { 'MENU-005': 20000 }, // Kopi di Jakarta lebih mahal
+    'OUT-003': { 'MENU-001': 11000 }, // Roti Coklat di Surabaya lebih murah
+};
+
+const formatCurrency = (value: number) => `Rp ${value.toLocaleString('id-ID')}`;
+
 export default function PosMenuManagement() {
   const [selectedOutlet, setSelectedOutlet] = React.useState<string | null>(null);
   const [outletMenus, setOutletMenus] = React.useState(initialOutletMenus);
+  const [priceOverrides, setPriceOverrides] = React.useState(initialPriceOverrides);
+  const [editingPrice, setEditingPrice] = React.useState<string | number>('');
+
   const { toast } = useToast();
 
   const handleToggleMenuItem = (menuItemId: string) => {
@@ -60,13 +74,36 @@ export default function PosMenuManagement() {
     });
   }
 
+  const handleSetPriceOverride = (menuItemId: string) => {
+    if (!selectedOutlet) return;
+    const newPrice = Number(editingPrice);
+    if (isNaN(newPrice) || newPrice <= 0) {
+        toast({ variant: 'destructive', title: "Invalid Price", description: "Please enter a valid positive number." });
+        return;
+    }
+    
+    setPriceOverrides(prev => {
+        const outletPrices = prev[selectedOutlet] || {};
+        const newOutletPrices = { ...outletPrices, [menuItemId]: newPrice };
+        toast({ title: "Price Updated", description: `Custom price set for item ${menuItemId} at this outlet.` });
+        return { ...prev, [selectedOutlet]: newOutletPrices };
+    });
+  }
+  
+  const getEffectivePrice = (menuItem: typeof menuItems[0]): number => {
+    if (selectedOutlet && priceOverrides[selectedOutlet] && priceOverrides[selectedOutlet][menuItem.id]) {
+        return priceOverrides[selectedOutlet][menuItem.id];
+    }
+    return menuItem.price;
+  }
+
   return (
     <Card>
       <CardHeader>
         <div className='flex flex-col md:flex-row items-start md:items-center justify-between gap-4'>
             <div>
                 <CardTitle>POS Menu Management</CardTitle>
-                <CardDescription>Manage products for a specific outlet or add new global items.</CardDescription>
+                <CardDescription>Manage products, availability, and pricing for each outlet.</CardDescription>
             </div>
             <div className="flex items-center gap-2">
                 <Button size="sm" variant="outline">
@@ -108,28 +145,32 @@ export default function PosMenuManagement() {
                 <TableHeader>
                     <TableRow>
                     <TableHead>Product Name</TableHead>
-                    <TableHead>Category</TableHead>
-                    <TableHead>Type</TableHead>
-                    <TableHead className="text-right">Active in this Outlet?</TableHead>
+                    <TableHead>Price</TableHead>
+                    <TableHead className="text-center">Active</TableHead>
+                    <TableHead className="text-right">Actions</TableHead>
                     </TableRow>
                 </TableHeader>
                 <TableBody>
                     {menuItems.map((item) => {
                         const isItemActive = outletMenus[selectedOutlet]?.includes(item.id) || item.isGlobal;
+                        const effectivePrice = getEffectivePrice(item);
+                        const hasOverride = effectivePrice !== item.price;
+
                         return (
                             <TableRow key={item.id} className={!isItemActive ? 'text-muted-foreground' : ''}>
-                                <TableCell className="font-medium">{item.name}</TableCell>
-                                <TableCell>{item.category}</TableCell>
-                                <TableCell>
-                                    <Badge variant={item.isGlobal ? "secondary" : "outline"}>
-                                        {item.isGlobal ? 'Global' : 'Spesifik'}
-                                    </Badge>
+                                <TableCell className="font-medium">
+                                    {item.name}
+                                    <div className="text-xs text-muted-foreground">{item.category} - <Badge variant={item.isGlobal ? "secondary" : "outline"} className="h-auto py-0 px-1">{item.isGlobal ? 'Global' : 'Spesifik'}</Badge></div>
                                 </TableCell>
-                                <TableCell className="text-right">
-                                    <div className='flex items-center justify-end gap-2'>
-                                        <Label htmlFor={`switch-${item.id}`} className={cn("text-sm", item.isGlobal && "text-muted-foreground")}>
-                                            {isItemActive ? 'Aktif' : 'Non-Aktif'}
-                                        </Label>
+                                <TableCell>
+                                    <div className='flex items-center gap-2'>
+                                        <span className={cn(hasOverride && "font-bold text-primary")}>{formatCurrency(effectivePrice)}</span>
+                                        {hasOverride && <Badge variant="default" className='h-auto py-0 px-1'>Custom</Badge>}
+                                    </div>
+                                    {hasOverride && <div className="text-xs text-muted-foreground">Base: {formatCurrency(item.price)}</div>}
+                                </TableCell>
+                                <TableCell className="text-center">
+                                    <div className='flex items-center justify-center'>
                                         <Switch
                                             id={`switch-${item.id}`}
                                             checked={isItemActive}
@@ -137,6 +178,35 @@ export default function PosMenuManagement() {
                                             disabled={item.isGlobal}
                                         />
                                     </div>
+                                </TableCell>
+                                <TableCell className="text-right">
+                                    <Popover onOpenChange={(open) => !open && setEditingPrice('')}>
+                                        <PopoverTrigger asChild>
+                                            <Button variant="outline" size="sm" disabled={!isItemActive}>
+                                                <Pencil className="mr-2 h-3 w-3" />
+                                                Edit Harga
+                                            </Button>
+                                        </PopoverTrigger>
+                                        <PopoverContent className="w-60">
+                                            <div className="grid gap-4">
+                                                <div className="space-y-2">
+                                                    <h4 className="font-medium leading-none">Set Custom Price</h4>
+                                                    <p className="text-sm text-muted-foreground">
+                                                        Enter a new price for <strong>{item.name}</strong> at this outlet.
+                                                    </p>
+                                                </div>
+                                                <Input
+                                                    type="number"
+                                                    defaultValue={effectivePrice}
+                                                    onChange={(e) => setEditingPrice(e.target.value)}
+                                                    className="h-8"
+                                                />
+                                                <Button size="sm" onClick={() => handleSetPriceOverride(item.id)}>
+                                                    <Check className="mr-2 h-4 w-4" /> Save
+                                                </Button>
+                                            </div>
+                                        </PopoverContent>
+                                    </Popover>
                                 </TableCell>
                             </TableRow>
                         )
