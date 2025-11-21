@@ -119,7 +119,6 @@ const navItems: Record<string, NavItem[]> = {
       label: 'Admin Penjualan', 
       subItems: [
         { href: '/admin-penjualan', label: 'Dashboard Penjualan', icon: PieChart },
-        { href: '/admin-penjualan/pre-order/new', label: 'Buat Pre-Order', icon: FileSignature },
         { href: '/admin-penjualan/orders', label: 'Riwayat Order', icon: History },
       ]
     },
@@ -199,7 +198,6 @@ const navItems: Record<string, NavItem[]> = {
   ],
   'Admin Penjualan': [
     { href: '/admin-penjualan', label: 'Dashboard', icon: PieChart },
-    { href: '/admin-penjualan/pre-order/new', label: 'Buat Pre-Order', icon: FileSignature },
     { href: '/admin-penjualan/orders', label: 'Riwayat Order', icon: History },
     { href: '/admin-penjualan/funding-request', label: 'Ajukan Dana', icon: DollarSign },
   ],
