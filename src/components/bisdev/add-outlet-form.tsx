@@ -16,6 +16,7 @@ const formSchema = z.object({
   outletName: z.string().min(3, "Outlet name must be at least 3 characters"),
   address: z.string().min(10, "Address is too short"),
   partnerOwner: z.string().min(3, "Partner name is too short"),
+  partnershipFee: z.coerce.number().positive("Partnership fee must be a positive number"),
   installationDate: z.date({ required_error: "Installation date is required."}),
   trainingDate: z.date({ required_error: "Training date is required."}),
   grandOpeningDate: z.date({ required_error: "Grand opening date is required."}),
@@ -29,6 +30,7 @@ export default function AddOutletForm() {
             outletName: "",
             address: "",
             partnerOwner: "",
+            partnershipFee: 0,
         },
     })
 
@@ -68,26 +70,33 @@ export default function AddOutletForm() {
                 <form onSubmit={form.handleSubmit(onSubmit)}>
                     <CardContent className="grid gap-6">
                         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                            <div className="space-y-4">
-                                <FormField control={form.control} name="outletName" render={({ field }) => (
-                                    <FormItem>
-                                        <FormLabel>Outlet Name</FormLabel>
-                                        <FormControl><Input placeholder="e.g., Outlet Jakarta Selatan" {...field} /></FormControl>
-                                        <FormMessage />
-                                    </FormItem>
-                                )} />
-                                 <FormField control={form.control} name="partnerOwner" render={({ field }) => (
-                                    <FormItem>
-                                        <FormLabel>Partner / Owner</FormLabel>
-                                        <FormControl><Input placeholder="e.g., Budi Santoso" {...field} /></FormControl>
-                                        <FormMessage />
-                                    </FormItem>
-                                )} />
-                            </div>
+                            <FormField control={form.control} name="outletName" render={({ field }) => (
+                                <FormItem>
+                                    <FormLabel>Outlet Name</FormLabel>
+                                    <FormControl><Input placeholder="e.g., Outlet Jakarta Selatan" {...field} /></FormControl>
+                                    <FormMessage />
+                                </FormItem>
+                            )} />
                             <FormField control={form.control} name="address" render={({ field }) => (
                                 <FormItem>
                                     <FormLabel>Full Address</FormLabel>
                                     <FormControl><Input placeholder="e.g., Jl. Jend. Sudirman No. 123, Jakarta" {...field} /></FormControl>
+                                    <FormMessage />
+                                </FormItem>
+                            )} />
+                        </div>
+                        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                             <FormField control={form.control} name="partnerOwner" render={({ field }) => (
+                                <FormItem>
+                                    <FormLabel>Partner / Owner</FormLabel>
+                                    <FormControl><Input placeholder="e.g., Budi Santoso" {...field} /></FormControl>
+                                    <FormMessage />
+                                </FormItem>
+                            )} />
+                             <FormField control={form.control} name="partnershipFee" render={({ field }) => (
+                                <FormItem>
+                                    <FormLabel>Partnership Fee (Rp)</FormLabel>
+                                    <FormControl><Input type="number" placeholder="e.g., 100000000" {...field} /></FormControl>
                                     <FormMessage />
                                 </FormItem>
                             )} />
