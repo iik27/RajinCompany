@@ -33,22 +33,7 @@ export default function DashboardPage() {
                 <RecentActivity />
             </div>
             <div id="user-management" data-section>
-              <Card>
-                 <CardHeader className='flex-row items-center justify-between'>
-                    <div>
-                        <CardTitle>Manajemen Pengguna</CardTitle>
-                        <CardDescription>Kelola pengguna sistem.</CardDescription>
-                    </div>
-                    <Button asChild size="sm" variant="outline">
-                        <Link href="/settings/users">
-                            <Users className="mr-2 h-4 w-4"/> Kelola
-                        </Link>
-                    </Button>
-                </CardHeader>
-                <CardContent>
-                    <UserManagement />
-                </CardContent>
-              </Card>
+                <UserManagement />
             </div>
           </div>
         </div>
