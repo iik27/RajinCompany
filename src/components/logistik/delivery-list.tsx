@@ -2,7 +2,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/com
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
-import { MoreHorizontal, PlusCircle, FileText } from 'lucide-react';
+import { MoreHorizontal, FileText, Download } from 'lucide-react';
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuLabel, DropdownMenuTrigger } from '@/components/ui/dropdown-menu';
 
 const deliveries = [
@@ -31,10 +31,16 @@ export default function DeliveryList() {
                     <CardTitle>Manage Deliveries</CardTitle>
                     <CardDescription>Track and manage all outgoing shipments.</CardDescription>
                 </div>
-                 <Button size="sm">
-                    <PlusCircle className="mr-2 h-4 w-4"/>
-                    New Delivery
-                </Button>
+                 <div className='flex gap-2'>
+                    <Button size="sm" variant='outline'>
+                        <Download className="mr-2 h-4 w-4"/>
+                        Export
+                    </Button>
+                    <Button size="sm">
+                        <FileText className="mr-2 h-4 w-4"/>
+                        Buat Surat Jalan
+                    </Button>
+                </div>
             </CardHeader>
             <CardContent>
                 <Table>
@@ -74,7 +80,7 @@ export default function DeliveryList() {
                                             <DropdownMenuItem>Track Delivery</DropdownMenuItem>
                                             <DropdownMenuItem>
                                                 <FileText className="mr-2 h-4 w-4" />
-                                                Generate Document
+                                                Print Surat Jalan
                                             </DropdownMenuItem>
                                         </DropdownMenuContent>
                                     </DropdownMenu>
