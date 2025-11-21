@@ -39,6 +39,7 @@ import {
   UserRoundCog,
   BookOpenCheck,
   TrendingUp,
+  Edit,
 } from 'lucide-react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
@@ -129,6 +130,7 @@ const navItems: Record<string, NavItem[]> = {
         { href: '/finance', label: 'Dashboard Finance', icon: PieChart },
         { href: '/finance/funding-requests', label: 'Permintaan Dana', icon: DollarSign },
         { href: '/finance/transactions', label: 'Riwayat Transaksi', icon: History },
+        { href: '/finance/record-transaction', label: 'Catat Transaksi', icon: Edit },
         { href: '/finance/budgeting', label: 'Anggaran', icon: Container },
       ] 
     },
@@ -205,6 +207,7 @@ const navItems: Record<string, NavItem[]> = {
     { href: '/finance', label: 'Dashboard', icon: PieChart },
     { href: '/finance/funding-requests', label: 'Permintaan Dana', icon: DollarSign },
     { href: '/finance/transactions', label: 'Riwayat Transaksi', icon: History },
+    { href: '/finance/record-transaction', label: 'Catat Transaksi', icon: Edit },
     { href: '/finance/budgeting', label: 'Anggaran', icon: Container },
   ],
   IT: [
