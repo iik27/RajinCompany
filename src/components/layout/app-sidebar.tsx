@@ -38,6 +38,7 @@ import {
   Building2,
   UserRoundCog,
   BookOpenCheck,
+  TrendingUp,
 } from 'lucide-react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
@@ -107,6 +108,7 @@ const navItems: Record<string, NavItem[]> = {
       label: 'Bisdev', 
       subItems: [
         { href: '/bisdev', label: 'Dashboard Bisdev', icon: PieChart },
+        { href: '/bisdev/sales-analysis', label: 'Analisis Penjualan', icon: TrendingUp },
         { href: '/bisdev/outlets', label: 'Manajemen Outlet', icon: Building },
         { href: '/bisdev/pipeline', label: 'Partner Pipeline', icon: UserPlus },
         { href: '/bisdev/surveys', label: 'Survei Pasar', icon: FileSearch },
@@ -189,6 +191,7 @@ const navItems: Record<string, NavItem[]> = {
   ],
   Bisdev: [
     { href: '/bisdev', label: 'Dashboard', icon: PieChart },
+    { href: '/bisdev/sales-analysis', label: 'Analisis Penjualan', icon: TrendingUp },
     { href: '/bisdev/outlets', label: 'Manajemen Outlet', icon: Building },
     { href: '/bisdev/pipeline', label: 'Partner Pipeline', icon: UserPlus },
     { href: '/bisdev/surveys', label: 'Survei Pasar', icon: FileSearch },

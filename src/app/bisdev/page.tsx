@@ -1,12 +1,13 @@
 'use client';
 import { DashboardLayout } from '@/components/layout/dashboard-layout';
-import DataAnalysisCharts from '@/components/bisdev/data-analysis-charts';
 import FranchiseOutlets from '@/components/bisdev/franchise-outlets';
 import PartnerPipeline from '@/components/bisdev/partner-pipeline';
 import { Card, CardHeader, CardTitle, CardDescription, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import Link from 'next/link';
-import { Users, BarChart, Trophy, FileSearch, ArrowRight } from 'lucide-react';
+import { Users, BarChart, Trophy, FileSearch, ArrowRight, TrendingUp } from 'lucide-react';
+import OutletSalesAnalysis from '@/components/bisdev/outlet-sales-analysis';
+import OutletRewards from '@/components/bisdev/outlet-rewards';
 
 
 export default function BisdevPage() {
@@ -55,18 +56,10 @@ export default function BisdevPage() {
           </Card>
       </div>
 
-      <div className="grid grid-cols-1 xl:grid-cols-2 gap-8 items-start">
-        <div className="space-y-8">
-            <div id="data-analysis" data-section>
-                <Card>
-                    <CardHeader>
-                        <CardTitle>Analisis Pertumbuhan</CardTitle>
-                        <CardDescription>Visualisasi data penjualan dan akuisisi pelanggan.</CardDescription>
-                    </CardHeader>
-                    <CardContent>
-                        <DataAnalysisCharts />
-                    </CardContent>
-                </Card>
+      <div className="grid grid-cols-1 xl:grid-cols-3 gap-8 items-start">
+        <div className="xl:col-span-2 space-y-8">
+            <div id="sales-analysis" data-section>
+                <OutletSalesAnalysis />
             </div>
             <div id="franchise-outlets" data-section>
                 <Card>
@@ -89,6 +82,9 @@ export default function BisdevPage() {
         </div>
         
         <div className="space-y-8">
+            <div id="outlet-rewards" data-section>
+                <OutletRewards />
+            </div>
             <div id="partner-pipeline" data-section>
                 <Card>
                     <CardHeader className="flex flex-row items-center justify-between">
