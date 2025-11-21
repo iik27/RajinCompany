@@ -1,9 +1,16 @@
+import { FieldValue } from "firebase/firestore";
+
 export type UserRole = 'Master Admin' | 'Produksi' | 'Logistik' | 'Bisdev' | 'Warehouse' | 'Quality Control' | 'Trainer' | 'Admin Penjualan' | 'Finance' | 'IT';
 
 export interface User {
+  id?: string;
   name: string;
   role: UserRole;
   avatar: string;
+  createdAt?: FieldValue;
+  createdBy?: string;
+  updatedAt?: FieldValue;
+  updatedBy?: string;
 }
 
 export const users: User[] = [
