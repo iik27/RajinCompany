@@ -1,9 +1,10 @@
 'use client'
 
+import PartnerPipeline from "@/components/bisdev/partner-pipeline";
 import { DashboardLayout } from "@/components/layout/dashboard-layout";
 import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { ArrowLeft, Wrench } from "lucide-react";
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { ArrowLeft } from "lucide-react";
 import Link from "next/link";
 
 export default function OpeningsPage() {
@@ -19,12 +20,13 @@ export default function OpeningsPage() {
             </div>
             <Card>
                 <CardHeader>
-                    <CardTitle>Fitur Dalam Pengembangan</CardTitle>
+                    <CardTitle>Prospek Outlet untuk Persiapan</CardTitle>
+                    <CardDescription>
+                        Lacak progres calon mitra yang mendekati tahap pembukaan. Gudang harus bersiap untuk mengirimkan peralatan awal saat status mencapai "Deal".
+                    </CardDescription>
                 </CardHeader>
-                <CardContent className="flex flex-col items-center justify-center text-center min-h-[300px]">
-                    <Wrench className="h-16 w-16 text-muted-foreground mb-4" />
-                    <h2 className="text-2xl font-bold mb-2">Fitur akan segera hadir !</h2>
-                    <p className="text-muted-foreground">Kami sedang bekerja keras untuk menyelesaikan fitur ini untuk Anda.</p>
+                <CardContent>
+                    <PartnerPipeline />
                 </CardContent>
             </Card>
         </DashboardLayout>

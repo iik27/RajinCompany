@@ -1,9 +1,9 @@
 'use client'
 
 import { DashboardLayout } from "@/components/layout/dashboard-layout";
+import FundingRequestForm from "@/components/shared/funding-request-form";
 import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { ArrowLeft, Wrench } from "lucide-react";
+import { ArrowLeft } from "lucide-react";
 import Link from "next/link";
 
 export default function FundingRequestPage() {
@@ -17,16 +17,7 @@ export default function FundingRequestPage() {
                     </Link>
                 </Button>
             </div>
-            <Card>
-                <CardHeader>
-                    <CardTitle>Fitur Dalam Pengembangan</CardTitle>
-                </CardHeader>
-                <CardContent className="flex flex-col items-center justify-center text-center min-h-[300px]">
-                    <Wrench className="h-16 w-16 text-muted-foreground mb-4" />
-                    <h2 className="text-2xl font-bold mb-2">Fitur akan segera hadir !</h2>
-                    <p className="text-muted-foreground">Kami sedang bekerja keras untuk menyelesaikan fitur ini untuk Anda.</p>
-                </CardContent>
-            </Card>
+            <FundingRequestForm />
         </DashboardLayout>
     )
 }
