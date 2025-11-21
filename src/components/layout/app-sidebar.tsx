@@ -37,6 +37,7 @@ import {
   FileSearch,
   Building2,
   UserRoundCog,
+  BookOpenCheck,
 } from 'lucide-react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
@@ -168,6 +169,7 @@ const navItems: Record<string, NavItem[]> = {
         { href: '/trainer', label: 'Dashboard Trainer', icon: PieChart },
         { href: '/trainer/trainings', label: 'Jadwal Training', icon: Calendar },
         { href: '/trainer/outlets', label: 'Data Outlet', icon: Building },
+        { href: '/trainer/kasir-training', label: 'Latihan Kasir', icon: BookOpenCheck },
       ]
     },
   ],
@@ -228,6 +230,7 @@ const navItems: Record<string, NavItem[]> = {
     { href: '/trainer', label: 'Dashboard', icon: PieChart },
     { href: '/trainer/trainings', label: 'Jadwal Training', icon: Calendar },
     { href: '/trainer/outlets', label: 'Data Outlet', icon: Building },
+    { href: '/trainer/kasir-training', label: 'Latihan Kasir', icon: BookOpenCheck },
     { href: '/trainer/funding-request', label: 'Ajukan Dana', icon: DollarSign },
   ]
 };
