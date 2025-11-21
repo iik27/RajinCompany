@@ -5,7 +5,7 @@ import PartnerPipeline from '@/components/bisdev/partner-pipeline';
 import { Card, CardHeader, CardTitle, CardDescription, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import Link from 'next/link';
-import { Users, BarChart, Trophy, FileSearch, ArrowRight, TrendingUp } from 'lucide-react';
+import { Users, BarChart, Trophy, FileSearch, ArrowRight, TrendingUp, FileSignature } from 'lucide-react';
 import OutletSalesAnalysis from '@/components/bisdev/outlet-sales-analysis';
 import OutletRewards from '@/components/bisdev/outlet-rewards';
 
@@ -100,6 +100,24 @@ export default function BisdevPage() {
                     </CardHeader>
                     <CardContent>
                         <PartnerPipeline />
+                    </CardContent>
+                </Card>
+            </div>
+            <div id="contract-management" data-section>
+                <Card>
+                    <CardHeader className="flex flex-row items-center justify-between">
+                        <div>
+                            <CardTitle>Manajemen Kontrak</CardTitle>
+                            <CardDescription>Kelola dokumen legal kemitraan.</CardDescription>
+                        </div>
+                        <Button asChild variant="outline" size="sm">
+                            <Link href="/bisdev/contracts">
+                                Kelola Kontrak <ArrowRight className="ml-2 h-4 w-4"/>
+                            </Link>
+                        </Button>
+                    </CardHeader>
+                    <CardContent>
+                        <p className="text-sm text-muted-foreground">Upload, lacak status, dan arsipkan semua kontrak dengan mitra.</p>
                     </CardContent>
                 </Card>
             </div>

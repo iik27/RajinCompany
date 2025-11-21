@@ -112,6 +112,7 @@ const navItems: Record<string, NavItem[]> = {
         { href: '/bisdev/sales-analysis', label: 'Analisis Penjualan', icon: TrendingUp },
         { href: '/bisdev/outlets', label: 'Manajemen Outlet', icon: Building },
         { href: '/bisdev/pipeline', label: 'Partner Pipeline', icon: UserPlus },
+        { href: '/bisdev/contracts', label: 'Manajemen Kontrak', icon: FileSignature },
         { href: '/bisdev/surveys', label: 'Survei Pasar', icon: FileSearch },
       ] 
     },
@@ -195,6 +196,7 @@ const navItems: Record<string, NavItem[]> = {
     { href: '/bisdev/sales-analysis', label: 'Analisis Penjualan', icon: TrendingUp },
     { href: '/bisdev/outlets', label: 'Manajemen Outlet', icon: Building },
     { href: '/bisdev/pipeline', label: 'Partner Pipeline', icon: UserPlus },
+    { href: '/bisdev/contracts', label: 'Manajemen Kontrak', icon: FileSignature },
     { href: '/bisdev/surveys', label: 'Survei Pasar', icon: FileSearch },
     { href: '/bisdev/funding-request', label: 'Ajukan Dana', icon: DollarSign },
   ],
