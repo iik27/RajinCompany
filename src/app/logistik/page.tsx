@@ -50,7 +50,7 @@ export default function LogistikPage() {
                 <Card>
                     <CardHeader>
                         <CardTitle>Laporan Produksi</CardTitle>
-                        <CardDescription>Lihat catatan produksi & pembelian.</CardDescription>
+                        <CardDescription>Lihat status barang yang siap untuk dikirim.</CardDescription>
                     </CardHeader>
                     <CardContent>
                         <ProductionReport />

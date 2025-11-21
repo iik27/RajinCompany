@@ -50,7 +50,7 @@ export default function QualityControlPage() {
                 <Card>
                     <CardHeader>
                         <CardTitle>Laporan Produksi</CardTitle>
-                        <CardDescription>Lihat catatan produksi & pembelian.</CardDescription>
+                        <CardDescription>Lihat batch yang siap untuk inspeksi.</CardDescription>
                     </CardHeader>
                     <CardContent>
                       <ProductionReport />
